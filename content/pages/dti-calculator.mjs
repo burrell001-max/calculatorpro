@@ -115,7 +115,11 @@ export default {
   var say = function (s, now) {
     if (now !== undefined && window.CP && window.CP.announce) window.CP.announce(s, now);
   };
+  /* Deep links: ?income=7000&housing=1900&debts=450 fills the form. */
+  var PARAMS = [["income", "income"], ["housing", "housing"], ["debts", "debts"]];
+  if (window.CP && window.CP.url) window.CP.url.fill(PARAMS);
   function calc(now) {
+    if (window.CP && window.CP.url) window.CP.url.sync(PARAMS);
     var income = num("income"), housing = num("housing"), debts = num("debts");
     if (income <= 0) {
       var empty = T("Enter your gross monthly income to calculate the ratio.");

@@ -160,7 +160,14 @@ const script = `document.addEventListener("DOMContentLoaded", function () {
   var say = function (s, now) {
     if (now !== undefined && window.CP && window.CP.announce) window.CP.announce(s, now);
   };
+  /* Deep links: ?price=400000&down=20&term=30&rate=6.5 fills the form. */
+  var PARAMS = [["price", "price"], ["down", "down"], ["downunit", "downU"], ["term", "term"],
+    ["rate", "rate"], ["startmonth", "mo"], ["startyear", "yr"], ["includecosts", "inc"],
+    ["tax", "tax"], ["taxunit", "taxU"], ["insurance", "ins"], ["insunit", "insU"],
+    ["pmi", "pmi"], ["pmiunit", "pmiU"], ["hoa", "hoa"], ["hoaunit", "hoaU"],
+    ["other", "oth"], ["otherunit", "othU"], ["extra", "extra"]];
   function calc(now) {
+    if (window.CP && window.CP.url) window.CP.url.sync(PARAMS);
     var P = v("price");
     var dn = $("downU").value === "%" ? P * v("down") / 100 : v("down");
     var L = Math.max(0, P - dn);
@@ -273,6 +280,7 @@ const script = `document.addEventListener("DOMContentLoaded", function () {
     $("yr").value = NOW.getFullYear();
     calc(true);
   });
+  if (window.CP && window.CP.url) window.CP.url.fill(PARAMS);
   calc();
 });`;
 

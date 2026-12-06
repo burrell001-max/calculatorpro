@@ -101,6 +101,7 @@ const script = `document.addEventListener("DOMContentLoaded", function () {
   }
   window.addEventListener("load", function () { if (wantTrack) trackResult(); });
   function calc(now) {
+    if (window.CP && window.CP.url) window.CP.url.sync(PARAMS);
     var us = $("u").value === "us";
     $("h2").style.display = us ? "" : "none";
     $("hl").textContent = us ? T("Height (ft, in)") : T("Height (cm)");
@@ -120,6 +121,9 @@ const script = `document.addEventListener("DOMContentLoaded", function () {
     say(msg, now);
     if (user) trackResult();
   }
+  /* Deep links: ?units=metric&height=180&weight=80 fills the form. */
+  var PARAMS = [["units", "u"], ["age", "age"], ["height", "h1"], ["heightin", "h2"], ["weight", "w"]];
+  if (window.CP && window.CP.url) window.CP.url.fill(PARAMS);
   var run = function (now) { user = true; calc(now); };
   $("go").addEventListener("click", function () { run(true); });
   Array.prototype.forEach.call(document.querySelectorAll("input,select"), function (e) { e.addEventListener("input", function () { run(false); }); });

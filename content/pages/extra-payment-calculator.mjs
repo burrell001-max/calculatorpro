@@ -144,7 +144,11 @@ export default {
     if (yi > 0 || yp > 0) rows.push([Math.ceil(m / 12), yi, yp, Math.max(0, b)]);
     return { months: m, interest: interest, rows: rows, balance: Math.max(0, b) };
   }
+  /* Deep links: ?loan=320000&rate=6.5&term=30&extra=300 fills the form. */
+  var PARAMS = [["loan", "loan"], ["rate", "rate"], ["term", "term"], ["extra", "extra"]];
+  if (window.CP && window.CP.url) window.CP.url.fill(PARAMS);
   function calc(now) {
+    if (window.CP && window.CP.url) window.CP.url.sync(PARAMS);
     var L = num("loan"), rate = num("rate"), years = num("term"), extra = num("extra");
     var n = Math.max(12, Math.round(years * 12));
     var r = rate / 1200;

@@ -28,7 +28,11 @@ const script = `document.addEventListener("DOMContentLoaded", function () {
   var say = function (s, now) {
     if (now !== undefined && window.CP && window.CP.announce) window.CP.announce(s, now);
   };
+  /* Deep links: ?bill=85.50&tip=18&people=2 fills the form. */
+  var PARAMS = [["bill", "b"], ["tip", "t"], ["people", "p"]];
+  if (window.CP && window.CP.url) window.CP.url.fill(PARAMS);
   function calc(now) {
+    if (window.CP && window.CP.url) window.CP.url.sync(PARAMS);
     var b = n("b"), t = b * n("t") / 100, p = Math.max(1, Math.round(n("p")));
     var msg = T("Total: {0}", [m(b + t)]);
     $("out").textContent = msg;

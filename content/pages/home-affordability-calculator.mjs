@@ -133,7 +133,11 @@ export default {
     var total = pi + tax + ins / 12 + hoa;
     return { price: price, loan: loan, pi: pi, tax: tax, ins: ins / 12, hoa: hoa, total: total, maxTotal: maxTotal };
   }
+  /* Deep links: ?income=120000&down=60000&rate=6.5&dti=36 fills the form. */
+  var PARAMS = [["income", "income"], ["debts", "debts"], ["down", "down"], ["rate", "rate"], ["term", "term"], ["tax", "tax"], ["insurance", "ins"], ["hoa", "hoa"], ["dti", "dti"]];
+  if (window.CP && window.CP.url) window.CP.url.fill(PARAMS);
   function calc(now) {
+    if (window.CP && window.CP.url) window.CP.url.sync(PARAMS);
     var income = num("income"), debts = num("debts"), down = num("down"),
       rate = num("rate"), term = num("term"), taxPct = num("tax"),
       ins = num("ins"), hoa = num("hoa"), dti = Math.min(60, num("dti"));

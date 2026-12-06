@@ -353,6 +353,103 @@
     }, now ? 150 : 700);
   }
 
+  /* ---------- calculator state in the address bar ----------
+     A calculator can be linked with its inputs filled in, e.g.
+     loan-calculator.html?amount=400000&rate=6.5&term=30. fill() reads the query
+     once at load; sync() rewrites it as the visitor edits, leaving fields that
+     still hold their default out of the URL. Numbers go into the URL as plain
+     dot decimals, so 6,5 typed on a German keyboard travels as 6.5 and opens
+     as 6.5 anywhere; parseNumber() accepts either form in every language. */
+  var ORIG = {}, paramTimer = 0, paramLast = "";
+
+  function queryMap() {
+    var out = {}, s = "";
+    try { s = (location && location.search) || ""; } catch (e) { return out; }
+    if (!s || s.charAt(0) !== "?") return out;
+    s.slice(1).split("&").forEach(function (kv) {
+      if (!kv) return;
+      var i = kv.indexOf("="), k = i < 0 ? kv : kv.slice(0, i), v = i < 0 ? "" : kv.slice(i + 1);
+      try { k = decodeURIComponent(k.replace(/\+/g, " ")); v = decodeURIComponent(v.replace(/\+/g, " ")); } catch (e) { return; }
+      if (k && !Object.prototype.hasOwnProperty.call(out, k)) out[k] = v;
+    });
+    return out;
+  }
+
+  /* A single number in any of the site's input styles, as dot decimal; null for
+     anything else (a list, an expression, a currency code, a date). */
+  function plainNumber(v) {
+    var t = String(v == null ? "" : v).replace(/[\s\u00a0'\u2019]/g, "");
+    if (!/^-?[0-9]+([.,][0-9]+)?$/.test(t)) return null;
+    var n = parseNumber(t);
+    return isFinite(n) ? String(n) : null;
+  }
+
+  function paramValue(el) {
+    if (el.type === "checkbox") return el.checked ? "1" : "0";
+    var p = plainNumber(el.value);
+    return p !== null ? p : String(el.value == null ? "" : el.value);
+  }
+
+  /* pairs are [query name, element id]; the element defaults are remembered
+     here so sync() can tell a scenario from an untouched form. */
+  function fillParams(pairs) {
+    var q = queryMap(), seen = {}, touched = [];
+    pairs.forEach(function (p) {
+      var el = document.getElementById(p[1]);
+      if (!el) return;
+      if (!Object.prototype.hasOwnProperty.call(ORIG, p[1])) {
+        ORIG[p[1]] = el.type === "checkbox" ? (el.checked ? "1" : "0") : String(el.value);
+      }
+      if (!Object.prototype.hasOwnProperty.call(q, p[0]) || seen[p[0]]) return;
+      seen[p[0]] = 1;
+      var v = String(q[p[0]]).slice(0, 200);
+      if (v === "") return;
+      var was = el.type === "checkbox" ? (el.checked ? "1" : "0") : String(el.value);
+      if (el.type === "checkbox") {
+        el.checked = !(v === "0" || v === "false");
+      } else if (el.tagName === "SELECT") {
+        var want = plainNumber(v);
+        for (var i = 0; i < el.options.length; i++) {
+          var ov = String(el.options[i].value), own = plainNumber(ov);
+          if (ov === v || (want !== null && own !== null && want === own)) { el.value = ov; break; }
+        }
+      } else {
+        el.value = v;
+      }
+      var now = el.type === "checkbox" ? (el.checked ? "1" : "0") : String(el.value);
+      if (now !== was) touched.push(el);
+    });
+    /* Pages that show or hide a block from a checkbox or select hear about the
+       filled values the same way they hear about a click. */
+    touched.forEach(function (el) {
+      try { el.dispatchEvent(new Event("change", { bubbles: true })); } catch (e) {}
+    });
+  }
+
+  function syncParams(pairs) {
+    if (paramTimer) window.clearTimeout(paramTimer);
+    paramTimer = window.setTimeout(function () {
+      paramTimer = 0;
+      var q = queryMap(), names = {}, keep = [], next = [];
+      pairs.forEach(function (p) { names[p[0]] = 1; });
+      Object.keys(q).forEach(function (k) {
+        if (!names[k]) keep.push(k + "=" + encodeURIComponent(q[k])); /* ?c= , utm_* */
+      });
+      pairs.forEach(function (p) {
+        var el = document.getElementById(p[1]);
+        if (!el || !Object.prototype.hasOwnProperty.call(ORIG, p[1])) return;
+        var v = paramValue(el);
+        if (v === "" || v === ORIG[p[1]]) return;
+        next.push(p[0] + "=" + encodeURIComponent(v));
+      });
+      var search = keep.concat(next).join("&"), url;
+      try { url = location.pathname + (search ? "?" + search : "") + location.hash; } catch (e) { return; }
+      if (url === paramLast) return;
+      paramLast = url;
+      try { if (history && history.replaceState) history.replaceState(null, "", url); } catch (e) {}
+    }, 350);
+  }
+
   /* ---------- public API ---------- */
   window.CP = {
     lang: LANG,
@@ -366,6 +463,7 @@
     formatMoney: formatMoney,
     formatPercent: formatPercent,
     announce: announce,
+    url: { fill: fillParams, sync: syncParams },
     apply: function () { applyText(); applyArticle(); applyMeta(); }
   };
 

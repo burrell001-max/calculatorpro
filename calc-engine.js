@@ -299,6 +299,51 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     })
   });
+  /* Readable query names for a deep link, one string per calculator: field key
+     then parameter name, so loan-calculator.html?amount=400000&rate=6.5&term=30
+     opens on that scenario. Strings keep every generated page small; the pairs
+     are split once, for the page's own calculator, before the form is filled. */
+  var QB = {
+    loan: "a amount r rate y term",
+    amortization: "a amount r rate y term",
+    auto: "p price d down tr tradein s tax r rate n months",
+    interest: "P start r rate y years c compounding d deposit",
+    payment: "a balance r rate p payment",
+    retirement: "a age ra retireage s savings d contribution r return w withdrawal",
+    investment: "P start d contribution g increase r return y years",
+    currency: "a amount f from t to x rate",
+    inflation: "a amount r rate y years",
+    income: "s status g income p deductions",
+    salary: "a amount p period h hours w weeks",
+    calorie: "a age sx sex h height w weight act activity",
+    bmr: "a age sx sex h height w weight",
+    bodyfat: "sx sex h height n neck wa waist hp hip w weight",
+    macro: "k calories p plan",
+    idealweight: "sx sex h height",
+    pregnancy: "l lastperiod cl cycle",
+    duedate: "c conception",
+    scientific: "e expression g angles",
+    fraction: "n1 numerator1 d1 denominator1 op operation n2 numerator2 d2 denominator2",
+    percentage: "m question x x y y",
+    triangle: "a sidea b sideb c sidec",
+    volume: "s shape a dimension1 b dimension2 c dimension3",
+    stddev: "l numbers",
+    random: "lo lowest hi highest n count i integers",
+    age: "b birth t on",
+    datecalc: "s start o operation y years m months d days",
+    timecalc: "h1 hours1 m1 minutes1 s1 seconds1 o operation h2 hours2 m2 minutes2 s2 seconds2",
+    hours: "s start e end b break r pay",
+    gpa: "g0 grade1 k0 credits1 g1 grade2 k1 credits2 g2 grade3 k2 credits3 g3 grade4 k3 credits4 g4 grade5 k4 credits5 g5 grade6 k5 credits6",
+    grade: "c current w weight t target",
+    height: "s child f father o mother",
+    concrete: "l length w width t thickness x waste",
+    password: "n length u uppercase l lowercase d digits s symbols"
+  };
+  function paramPairs(s) {
+    var a = String(s || "").split(" "), o = [];
+    for (var i = 0; i + 1 < a.length; i += 2) o.push([a[i + 1], a[i]]);
+    return o;
+  }
   var NAVL = [[T("Mortgage"), "index.html"], [T("Loan"), "loan-calculator.html"], [T("Auto Loan"), "auto-loan-calculator.html"], [T("Interest"), "interest-calculator.html"], [T("Payment"), "payment-calculator.html"], [T("Retirement"), "retirement-calculator.html"], [T("Amortization"), "amortization-calculator.html"], [T("Investment"), "investment-calculator.html"], [T("Currency"), "currency-calculator.html"], [T("Inflation"), "inflation-calculator.html"], [T("Income Tax"), "income-tax-calculator.html"], [T("Salary"), "salary-calculator.html"]];
   var SIDES = {
     fin: NAVL,
@@ -376,6 +421,10 @@ document.addEventListener("DOMContentLoaded", function () {
       (unit ? "<span>" + unit + "</span>" : "") + "</div>";
   }).join("") + '<button class="go" id="go">' + T("Calculate") + "</button>";
 
+  /* A deep link fills the form before the first result is shown. */
+  var PARAMS = paramPairs(QB[key]);
+  if (window.CP && window.CP.url && PARAMS.length) window.CP.url.fill(PARAMS);
+
   /* The result is on screen the moment a key is pressed; CP.announce() holds
      the spoken sentence back until typing pauses, and answers at once when
      Calculate was pressed. */
@@ -383,6 +432,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (now !== undefined && window.CP && window.CP.announce) window.CP.announce(s, now);
   };
   function run(now) {
+    if (window.CP && window.CP.url && PARAMS && PARAMS.length) window.CP.url.sync(PARAMS);
     var v = {};
     C.f.forEach(function (f) {
       var e = $(f[0]).value;

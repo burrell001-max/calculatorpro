@@ -362,7 +362,7 @@
   </div>
   <div class="fmeta" data-i18n="footer.copyright">© 2026 CalculatorPro. Nur Schätzungen — keine Finanzberatung.</div>
 </footer>
-<script src="../i18n.js?v=96484e80e3" defer></script>
+<script src="../i18n.js?v=b7f32595d1" defer></script>
 
 <script>
 document.addEventListener("DOMContentLoaded", function () {
@@ -452,7 +452,14 @@ document.addEventListener("DOMContentLoaded", function () {
   var say = function (s, now) {
     if (now !== undefined && window.CP && window.CP.announce) window.CP.announce(s, now);
   };
+  /* Deep links: ?price=400000&down=20&term=30&rate=6.5 fills the form. */
+  var PARAMS = [["price", "price"], ["down", "down"], ["downunit", "downU"], ["term", "term"],
+    ["rate", "rate"], ["startmonth", "mo"], ["startyear", "yr"], ["includecosts", "inc"],
+    ["tax", "tax"], ["taxunit", "taxU"], ["insurance", "ins"], ["insunit", "insU"],
+    ["pmi", "pmi"], ["pmiunit", "pmiU"], ["hoa", "hoa"], ["hoaunit", "hoaU"],
+    ["other", "oth"], ["otherunit", "othU"], ["extra", "extra"]];
   function calc(now) {
+    if (window.CP && window.CP.url) window.CP.url.sync(PARAMS);
     var P = v("price");
     var dn = $("downU").value === "%" ? P * v("down") / 100 : v("down");
     var L = Math.max(0, P - dn);
@@ -565,6 +572,7 @@ document.addEventListener("DOMContentLoaded", function () {
     $("yr").value = NOW.getFullYear();
     calc(true);
   });
+  if (window.CP && window.CP.url) window.CP.url.fill(PARAMS);
   calc();
 });
 </script>

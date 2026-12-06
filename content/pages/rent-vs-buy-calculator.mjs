@@ -133,7 +133,13 @@ export default {
   var say = function (s, now) {
     if (now !== undefined && window.CP && window.CP.announce) window.CP.announce(s, now);
   };
+  /* Deep links: ?price=400000&down=20&rate=6.5&rent=2200 fills the form. */
+  var PARAMS = [["price", "price"], ["down", "down"], ["rate", "rate"], ["term", "term"], ["tax", "tax"],
+    ["insurance", "ins"], ["hoa", "hoa"], ["maintenance", "maint"], ["rent", "rent"],
+    ["rentincrease", "rentgrow"], ["appreciation", "appr"], ["investreturn", "invest"], ["years", "years"]];
+  if (window.CP && window.CP.url) window.CP.url.fill(PARAMS);
   function calc(now) {
+    if (window.CP && window.CP.url) window.CP.url.sync(PARAMS);
     var price = num("price"), downPct = Math.min(100, num("down")), rate = num("rate"),
       term = num("term"), taxPct = num("tax"), ins = num("ins"), hoa = num("hoa"),
       maintPct = num("maint"), rent = num("rent"), rentGrow = num("rentgrow"),
