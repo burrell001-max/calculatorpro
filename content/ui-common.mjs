@@ -55,5 +55,30 @@ export const ui = {
   "h1.math": "Math Calculators",
   "h1.other": "Other Calculators",
   "h1.blog": "Guides",
-  "h1.sitemap": "Sitemap"
+  "h1.sitemap": "Sitemap",
+
+  /* Method and sources block on the finance and health calculators. */
+  "src.h2": "Method",
+  "src.sources": "Sources",
+  "src.reviewed": "Last reviewed:",
+
+  "src.method.mortgage": "Amortizes the loan monthly at the rate you enter, then adds the property tax, insurance, PMI, HOA and other costs you provide.",
+  "src.method.extra": "Compares the scheduled payoff with the same loan plus your extra principal payment each month, and shows the interest saved.",
+  "src.method.rentbuy": "Accumulates the cost of owning and of renting over the years you enter, including price growth, rent growth and the return you assume on invested savings.",
+  "src.method.dti": "Divides your monthly housing and debt payments by gross monthly income and reports the housing ratio and the total ratio separately.",
+  "src.method.afford": "Turns a target debt-to-income limit into a monthly payment, then into a home price at your rate, term, taxes, insurance and down payment.",
+  "src.method.amort": "Uses the standard fixed-rate amortization formula: payment = principal × monthly rate ÷ (1 − (1 + monthly rate)^−payments).",
+  "src.method.growth": "Applies the monthly equivalent of the annual return you enter and adds contributions each month; fees and taxes are not modelled.",
+  "src.method.currency": "Multiplies the amount by the exchange rate you enter. Live rates are not fetched, so the result is only as current as your rate.",
+  "src.method.inflation": "Compounds the average inflation rate you enter: future cost = amount × (1 + rate)^years.",
+  "src.method.income": "Applies the 2026 federal brackets and standard deduction to your income after the pre-tax deductions you enter, for single or married-filing-jointly filers.",
+  "src.method.salary": "Annualizes the pay you enter using hours per week × weeks per year, then divides it into each pay period.",
+  "src.method.bmi": "Divides weight in kilograms by height in metres squared. The bands are the WHO adult cut-offs; the guide notes the lower action points WHO suggested for Asian populations.",
+  "src.method.calorie": "Estimates resting energy with the Mifflin-St Jeor equation, then multiplies it by the activity factor you choose.",
+  "src.method.bmr": "Shows the Mifflin-St Jeor estimate next to the revised Harris-Benedict estimate for comparison.",
+  "src.method.bodyfat": "Uses the U.S. Navy circumference formula, which estimates body fat from neck, waist and hip measurements.",
+  "src.method.macro": "Splits your daily calories by the selected ratio, counting 4 calories per gram of protein and carbohydrate and 9 per gram of fat.",
+  "src.method.idealweight": "Applies the Devine, Robinson, Miller and Hamwi formulas, which assume a height of 5 ft or more.",
+  "src.method.pregnancy": "Uses Naegele's rule: 280 days from the first day of your last period, adjusted for the cycle length you enter.",
+  "src.method.duedate": "Adds 266 days to the conception date you enter and shows the equivalent last-period date."
 };

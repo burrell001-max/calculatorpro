@@ -36,6 +36,7 @@ import vm from "node:vm";
 import { pathToFileURL } from "node:url";
 import { groups, LANGS, LANG_LABEL, OG_LOCALE } from "../content/calculators.mjs";
 import { CALCULATORS, CALC_BY_KEY, CALC_SLUGS } from "../content/calc-pages.mjs";
+import { PAGE_SOURCES, REVIEWED } from "../content/sources.mjs";
 import { blogIndexMeta, sitemapMeta } from "../content/meta.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
@@ -283,7 +284,7 @@ function leaderboard(lang) {
 function ldGraph(page, lang, meta, crumbList) {
   const url = abs(langFile(page.file, lang));
   const graph = [];
-  graph.push({
+  const webPage = {
     "@type": "WebPage",
     "@id": url + "#webpage",
     url: url,
@@ -291,7 +292,10 @@ function ldGraph(page, lang, meta, crumbList) {
     description: meta.desc,
     inLanguage: lang,
     isPartOf: { "@id": SITE + "#website" }
-  });
+  };
+  /* A reviewed YMYL page says when it was last checked. */
+  if (PAGE_SOURCES[page.file]) webPage.dateModified = REVIEWED;
+  graph.push(webPage);
   if (page.file === "index.html") {
     graph.push({
       "@type": "WebSite",
@@ -431,11 +435,28 @@ function sitemapBody(lang) {
     </div>`;
 }
 
+/* How the calculator works, the sources behind its thresholds, and the date the
+   page was last checked. The method sentence is translated through the normal
+   data-i18n bake; source titles stay in their published language. */
+function sourcesBlock(file, lang) {
+  const entry = PAGE_SOURCES[file];
+  if (!entry) return "";
+  const list = entry.sources && entry.sources.length
+    ? `\n      <h3 data-i18n="src.sources">${esc(uiText(lang, "src.sources"))}</h3>\n      <ul>\n${entry.sources.map((s) =>
+        `        <li><a href="${s.href}" rel="noopener">${esc(s.label)}</a></li>`).join("\n")}\n      </ul>`
+    : "";
+  return `<div class="srcbox">
+      <h2 data-i18n="src.h2">${esc(uiText(lang, "src.h2"))}</h2>
+      <p data-i18n="${entry.method}">${esc(uiText(lang, entry.method))}</p>${list}
+      <p class="srcmeta"><span data-i18n="src.reviewed">${esc(uiText(lang, "src.reviewed"))}</span> <time datetime="${REVIEWED}">${REVIEWED}</time></p>
+    </div>`;
+}
+
 function bodyFor(page, lang) {
   if (page._post) return articleBody(page._post, lang);
   if (page.page === "blog") return blogIndexBody(lang);
   if (page.page === "sitemap") return sitemapBody(lang);
-  return page.body;
+  return page.body + sourcesBlock(page.file, lang);
 }
 
 /* ---------------- render ---------------- */
@@ -546,6 +567,23 @@ async function loadDir(dir) {
 
 const pages = await loadDir(path.join(ROOT, "content", "pages"));
 const posts = await loadDir(path.join(ROOT, "content", "blog"));
+
+/* Every finance and health calculator must state its method; nothing else may. */
+const sourceRequired = groups
+  .filter((g) => g.id === "fin" || g.id === "fit")
+  .flatMap((g) => g.items.map((it) => it.href));
+const sourceProblems = [];
+for (const file of sourceRequired) {
+  if (!PAGE_SOURCES[file]) sourceProblems.push(`${file}: no method entry in content/sources.mjs`);
+}
+for (const [file, entry] of Object.entries(PAGE_SOURCES)) {
+  if (sourceRequired.indexOf(file) === -1) sourceProblems.push(`${file}: not a finance or health calculator page`);
+  if (!(entry.method in DICT.en.ui)) sourceProblems.push(`${file}: method key ${entry.method} is missing from content/ui-common.mjs`);
+}
+if (sourceProblems.length) {
+  console.error(`Method and sources problems, nothing was written:\n  ${sourceProblems.join("\n  ")}`);
+  process.exit(1);
+}
 
 posts.sort((a, b) => (a.date < b.date ? 1 : -1));
 
