@@ -524,5 +524,10 @@ window.CP_CALC = {
   "Years until retirement": "Années avant la retraite",
   "Yes": "Oui",
   "You already have enough to reach this grade.": "Vous avez déjà assez pour atteindre cette note.",
-  "You can afford about {0}": "Vous pouvez financer environ {0}"
+  "You can afford about {0}": "Vous pouvez financer environ {0}",
+  "Balance, interest and payment over time": "Solde, intérêts et paiement dans le temps",
+  "Monthly Pay": "Mensualité",
+  "Monthly total: {0}": "Total mensuel : {0}",
+  "Payment breakdown": "Répartition du paiement",
+  "Total paid: {0}, of which {1} is interest": "Total payé : {0}, dont {1} d'intérêts"
 };

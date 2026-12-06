@@ -84,6 +84,7 @@ table{border-collapse:collapse;width:100%}
 .lg{font-size:16px}
 .lg div{margin:3px 0}
 .lg i{display:inline-block;width:20px;height:16px;border-radius:3px;margin-inline-end:6px;vertical-align:-2px}
+.chsum{font-size:15px;color:#444;margin:10px 0 0}
 .sum td{padding:7px 6px;text-align:end}
 .sum td:first-child{text-align:start}
 .sum tr:first-child td{background:#ddd;font-weight:700}

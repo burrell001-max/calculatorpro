@@ -24,9 +24,9 @@
     <meta name="twitter:description" content="Calcule a parcela do financiamento com imposto predial, seguro, seguro hipotecário e condomínio, adicione pagamentos extras e veja o cronograma completo.">
     <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23003366'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='%2366cc33' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
-    <link rel="stylesheet" href="../style.css?v=76286884bd">
+    <link rel="stylesheet" href="../style.css?v=cfde96473a">
 
-    <script src="../i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:f485ba6083,calc-es:08fa5892ba,fr:19ff6bb28b,calc-fr:e56862325b,de:4c9de6785e,calc-de:3fd1b812e5,pt:ca95d0d979,calc-pt:37b85192c0,ar:04062d6e9e,calc-ar:a23bfd235a"></script>
+    <script src="../i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:f485ba6083,calc-es:50e4531479,fr:19ff6bb28b,calc-fr:225d9d17bf,de:4c9de6785e,calc-de:f1d6da8326,pt:ca95d0d979,calc-pt:9400c2c8b2,ar:04062d6e9e,calc-ar:1cde6eace0"></script>
     <script id="ld" type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -262,6 +262,7 @@
           <div class="pay"><span data-i18n="index.monthlyPay">Parcela mensal</span>: <span id="mp"></span></div>
           <table class="res"><thead><tr><th></th><th data-i18n="index.thMonthly">Mensal</th><th data-i18n="index.thTotal">Total</th></tr></thead><tbody id="rows"></tbody></table>
           <div class="pie"><svg id="pie" width="170" height="170" viewBox="0 0 170 170" role="img" aria-label="Payment breakdown"><title>Payment breakdown</title></svg><div class="lg" id="lg"></div></div>
+          <p class="chsum" id="piesum"></p>
           <table class="sum" id="sum"></table>
         </div>
       </form>
@@ -273,6 +274,7 @@
           <table><thead><tr><th id="h1" data-i18n="index.thYear">Ano</th><th data-i18n="index.thDate">Data</th><th data-i18n="index.thInterest">Juros</th><th data-i18n="index.thPrincipal">Principal</th><th data-i18n="index.thBalance">Saldo devedor</th></tr></thead><tbody id="am"></tbody></table>
         </div>
         <svg id="ch" viewBox="0 0 450 250" width="100%" role="img" aria-label="Balance, interest and payment over time"><title>Balance, interest and payment over time</title></svg>
+        <p class="chsum" id="chsum"></p>
       </div>
 
       <div class="toolgrid more-tools">
@@ -445,6 +447,11 @@ document.addEventListener("DOMContentLoaded", function () {
       s += '<rect x="' + (l + 10) + '" y="' + (t + 8 + i * 18) + '" width="22" height="7" fill="' + lg[i][1] + '"/><text x="' + (l + 38) + '" y="' + (t + 16 + i * 18) + '" font-size="13">' + T(lg[i][0]) + "</text>";
     }
     $("ch").innerHTML = s;
+    var ti = 0, i2;
+    for (i2 = 0; i2 < S.length; i2++) ti += S[i2].i;
+    var chSum = T("Total paid: {0}, of which {1} is interest", [money(S[S.length - 1].cp), money(ti)]);
+    $("chsum").textContent = chSum;
+    $("ch").setAttribute("aria-label", T("Balance, interest and payment over time") + ": " + T("Loan Amount") + " " + money(L) + " → " + money(0) + ", " + T("Total Interest") + " " + money(ti) + ", " + T("Monthly Payment") + " " + money(pi));
   }
 
   /* The payment updates on every keystroke; CP.announce() holds the spoken
@@ -486,9 +493,11 @@ document.addEventListener("DOMContentLoaded", function () {
       $("rows").innerHTML = "";
       $("pie").innerHTML = "";
       $("lg").innerHTML = "";
+      $("piesum").textContent = "";
       $("sum").innerHTML = "";
       $("am").innerHTML = "";
       $("ch").innerHTML = "";
+      $("chsum").textContent = "";
       return;
     }
     var months = S.length;
@@ -533,12 +542,18 @@ document.addEventListener("DOMContentLoaded", function () {
       a = e;
     }
     $("pie").innerHTML = s;
-    var lg = "";
+    var lg = "", parts = [];
     for (j = 0; j < sh.length; j++) {
       var name = sh[j][0] === "Mortgage Payment" ? T("Principal & Interest") : T(sh[j][0]);
-      lg += '<div><i style="background:' + sh[j][3] + '"></i>' + name + "</div>";
+      lg += '<div><i style="background:' + sh[j][3] + '"></i>' + name + " <b>" + money(sh[j][1]) + "</b></div>";
+      parts.push(name + " " + money(sh[j][1]));
     }
     $("lg").innerHTML = lg;
+    /* The pie cannot be read, so its name spells the split out in words and
+       money; the same totals sit under it as a visible line. */
+    var pieSum = T("Monthly total: {0}", [money(tm)]);
+    $("piesum").textContent = pieSum;
+    $("pie").setAttribute("aria-label", T("Payment breakdown") + ": " + parts.join("; ") + ". " + pieSum + ".");
 
     var end = new Date(sy, sm + months, 1);
     $("sum").innerHTML =

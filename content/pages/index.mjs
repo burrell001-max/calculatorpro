@@ -153,6 +153,11 @@ const script = `document.addEventListener("DOMContentLoaded", function () {
       s += '<rect x="' + (l + 10) + '" y="' + (t + 8 + i * 18) + '" width="22" height="7" fill="' + lg[i][1] + '"/><text x="' + (l + 38) + '" y="' + (t + 16 + i * 18) + '" font-size="13">' + T(lg[i][0]) + "</text>";
     }
     $("ch").innerHTML = s;
+    var ti = 0, i2;
+    for (i2 = 0; i2 < S.length; i2++) ti += S[i2].i;
+    var chSum = T("Total paid: {0}, of which {1} is interest", [money(S[S.length - 1].cp), money(ti)]);
+    $("chsum").textContent = chSum;
+    $("ch").setAttribute("aria-label", T("Balance, interest and payment over time") + ": " + T("Loan Amount") + " " + money(L) + " \u2192 " + money(0) + ", " + T("Total Interest") + " " + money(ti) + ", " + T("Monthly Payment") + " " + money(pi));
   }
 
   /* The payment updates on every keystroke; CP.announce() holds the spoken
@@ -194,9 +199,11 @@ const script = `document.addEventListener("DOMContentLoaded", function () {
       $("rows").innerHTML = "";
       $("pie").innerHTML = "";
       $("lg").innerHTML = "";
+      $("piesum").textContent = "";
       $("sum").innerHTML = "";
       $("am").innerHTML = "";
       $("ch").innerHTML = "";
+      $("chsum").textContent = "";
       return;
     }
     var months = S.length;
@@ -241,12 +248,18 @@ const script = `document.addEventListener("DOMContentLoaded", function () {
       a = e;
     }
     $("pie").innerHTML = s;
-    var lg = "";
+    var lg = "", parts = [];
     for (j = 0; j < sh.length; j++) {
       var name = sh[j][0] === "Mortgage Payment" ? T("Principal & Interest") : T(sh[j][0]);
-      lg += '<div><i style="background:' + sh[j][3] + '"></i>' + name + "</div>";
+      lg += '<div><i style="background:' + sh[j][3] + '"></i>' + name + " <b>" + money(sh[j][1]) + "</b></div>";
+      parts.push(name + " " + money(sh[j][1]));
     }
     $("lg").innerHTML = lg;
+    /* The pie cannot be read, so its name spells the split out in words and
+       money; the same totals sit under it as a visible line. */
+    var pieSum = T("Monthly total: {0}", [money(tm)]);
+    $("piesum").textContent = pieSum;
+    $("pie").setAttribute("aria-label", T("Payment breakdown") + ": " + parts.join("; ") + ". " + pieSum + ".");
 
     var end = new Date(sy, sm + months, 1);
     $("sum").innerHTML =
@@ -324,6 +337,7 @@ export default {
           <div class="pay"><span data-i18n="index.monthlyPay">Monthly Pay</span>: <span id="mp"></span></div>
           <table class="res"><thead><tr><th></th><th data-i18n="index.thMonthly">Monthly</th><th data-i18n="index.thTotal">Total</th></tr></thead><tbody id="rows"></tbody></table>
           <div class="pie"><svg id="pie" width="170" height="170" viewBox="0 0 170 170" role="img" aria-label="Payment breakdown"><title>Payment breakdown</title></svg><div class="lg" id="lg"></div></div>
+          <p class="chsum" id="piesum"></p>
           <table class="sum" id="sum"></table>
         </div>
       </form>
@@ -335,6 +349,7 @@ export default {
           <table><thead><tr><th id="h1" data-i18n="index.thYear">Year</th><th data-i18n="index.thDate">Date</th><th data-i18n="index.thInterest">Interest</th><th data-i18n="index.thPrincipal">Principal</th><th data-i18n="index.thBalance">Ending Balance</th></tr></thead><tbody id="am"></tbody></table>
         </div>
         <svg id="ch" viewBox="0 0 450 250" width="100%" role="img" aria-label="Balance, interest and payment over time"><title>Balance, interest and payment over time</title></svg>
+        <p class="chsum" id="chsum"></p>
       </div>
 
       <div class="toolgrid more-tools">

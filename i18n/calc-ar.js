@@ -524,5 +524,10 @@ window.CP_CALC = {
   "Years until retirement": "السنوات حتى التقاعد",
   "Yes": "نعم",
   "You already have enough to reach this grade.": "لديك بالفعل ما يكفي للوصول إلى هذه الدرجة.",
-  "You can afford about {0}": "يمكنك تحمل نحو {0}"
+  "You can afford about {0}": "يمكنك تحمل نحو {0}",
+  "Balance, interest and payment over time": "الرصيد والفوائد والدفعة على مدار الفترة",
+  "Monthly Pay": "الدفعة الشهرية",
+  "Monthly total: {0}": "الإجمالي الشهري: {0}",
+  "Payment breakdown": "تفصيل الدفعة",
+  "Total paid: {0}, of which {1} is interest": "إجمالي المدفوع: {0}، منها {1} فوائد"
 };
