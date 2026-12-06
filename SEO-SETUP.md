@@ -65,8 +65,20 @@ sent from the page itself.
                      "https://burrell001-max.github.io/calculatorpro/blog.html"]}'
    ```
 
+   You do not normally need to run those by hand. `.github/workflows/indexnow.yml`
+   runs `tools/indexnow.mjs` on every push to `main`: it reads the URL lists
+   from `sitemap-en.xml` … `sitemap-ar.xml`, keeps only the HTML files that
+   changed in that push (or every sitemap URL for a manual run or a first
+   push), waits for newly added pages to be served, then posts them to the
+   shared endpoint. Google and Bing retired their sitemap ping endpoints in
+   2023 and 2022, so IndexNow is the only live notification channel and there
+   is nothing separate to ping; Google still picks up new pages from the
+   sitemaps and links. Run `node tools/indexnow.mjs --dry-run` to see what a
+   push would send, or start the workflow manually with `dry_run` checked.
+
    Rotate the key by changing `INDEXNOW_KEY` in `tools/build.mjs`, rebuilding,
-   and re-verifying in Bing.
+   and re-verifying in Bing. The workflow reads the key from the key file at
+   the repository root, so it needs no change when the key is rotated.
 
 ## 4. AdSense
 
