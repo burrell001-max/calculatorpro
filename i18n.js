@@ -156,6 +156,7 @@
     for (var i = 0; i < all.length; i++) {
       if (all[i] === except) continue;
       all[i].classList.remove("open");
+      all[i].classList.remove("pinned");
       var b = all[i].querySelector("[aria-expanded]");
       if (b) b.setAttribute("aria-expanded", "false");
     }
@@ -171,23 +172,31 @@
     Array.prototype.forEach.call(document.querySelectorAll(".dd, .lang"), function (wrap) {
       var btn = wrap.querySelector("button");
       if (!btn) return;
+      /* Hover can open the menu before the click arrives. A click on a menu that
+         hover opened therefore pins it open instead of toggling it shut; the
+         next click closes it. Leaving with the pointer only closes an unpinned
+         menu, and devices without hover get a plain click toggle. */
+      var setOpen = function (open, pinned) {
+        wrap.classList.toggle("open", !!open);
+        wrap.classList.toggle("pinned", !!(open && pinned));
+        btn.setAttribute("aria-expanded", open ? "true" : "false");
+      };
+      var isOpen = function () { return wrap.classList.contains("open"); };
       btn.addEventListener("click", function (e) {
         e.preventDefault();
-        var open = wrap.classList.toggle("open");
-        btn.setAttribute("aria-expanded", open ? "true" : "false");
-        if (open) closeAll(wrap);
+        if (!isOpen()) { setOpen(true, true); closeAll(wrap); return; }
+        if (wrap.classList.contains("pinned") || e.detail === 0) { setOpen(false, false); return; }
+        setOpen(true, true);
       });
       btn.addEventListener("keydown", function (e) {
-        if (e.key === "Escape") { wrap.classList.remove("open"); btn.setAttribute("aria-expanded", "false"); btn.focus(); }
+        if (e.key === "Escape") { setOpen(false, false); btn.focus(); }
       });
       if (window.matchMedia && window.matchMedia("(hover:hover) and (min-width:901px)").matches) {
         wrap.addEventListener("mouseenter", function () {
-          wrap.classList.add("open");
-          btn.setAttribute("aria-expanded", "true");
+          if (!isOpen()) setOpen(true, false);
         });
         wrap.addEventListener("mouseleave", function () {
-          wrap.classList.remove("open");
-          btn.setAttribute("aria-expanded", "false");
+          if (!wrap.classList.contains("pinned")) setOpen(false, false);
         });
       }
     });
