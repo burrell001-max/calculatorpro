@@ -406,7 +406,11 @@ document.addEventListener("DOMContentLoaded", function () {
   calc();
 });
 </script>
-<!-- GoatCounter: cookieless pageview counts, no personal data stored. -->
+<!-- GoatCounter: cookieless pageview counts, no personal data stored.
+     count.js sends location.pathname + location.search by default, so ?lang=de
+     would count as its own page. Language is a display setting, not a page, so
+     the query string is dropped before the count is sent. -->
+<script>window.goatcounter = { path: function (p) { return p.split("?")[0].split("#")[0] } };</script>
 <script data-goatcounter="https://yesno.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
