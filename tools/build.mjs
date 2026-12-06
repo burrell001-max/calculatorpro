@@ -34,12 +34,15 @@ const TODAY = "2026-12-05";
 const INDEXNOW_KEY = "c4a1f7b93e2d48b6a05c9f31d7e62b84";
 const AUTHOR = "CalculatorPro Editorial Team";
 
-/* Cache buster for the stylesheet. GitHub Pages caches style.css for about ten
+/* Cache busters for the shared assets. GitHub Pages caches them for about ten
    minutes, so browsers kept the old header after a deploy. Hashing the file
-   contents into the URL means a CSS change gets a new URL, while unchanged CSS
+   contents into the URL means a change gets a new URL, while an unchanged file
    keeps the same one and stays cached. */
-const CSS_VER = "style.css?v=" +
-  crypto.createHash("sha256").update(fs.readFileSync(path.join(ROOT, "style.css"))).digest("hex").slice(0, 10);
+const hashAsset = (file) =>
+  crypto.createHash("sha256").update(fs.readFileSync(path.join(ROOT, file))).digest("hex").slice(0, 10);
+const CSS_VER = "style.css?v=" + hashAsset("style.css");
+const BOOT_VER = "i18n-boot.js?v=" + hashAsset("i18n-boot.js");
+const I18N_VER = "i18n.js?v=" + hashAsset("i18n.js");
 
 const esc = (s) => String(s == null ? "" : s)
   .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -237,7 +240,7 @@ ${alternates(page.file)}
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23003366'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='%2366cc33' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="${CSS_VER}">
 ${page.headExtra || ""}
-    <script src="i18n-boot.js"${page.dict ? ` data-extra="${page.dict}"` : ""}></script>
+    <script src="${BOOT_VER}"${page.dict ? ` data-extra="${page.dict}"` : ""}></script>
     <script id="ld" type="application/ld+json">
 ${ldGraph(page)}
     </script>
@@ -264,7 +267,7 @@ ${inner}
   </div>
   <div class="fmeta" data-i18n="footer.copyright">&copy; 2026 CalculatorPro. Estimates only &mdash; not financial advice.</div>
 </footer>
-<script src="i18n.js" defer></script>
+<script src="${I18N_VER}" defer></script>
 ${page.script ? `<script>\n${page.script}\n</script>` : ""}
 </body>
 </html>
