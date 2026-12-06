@@ -376,7 +376,13 @@ document.addEventListener("DOMContentLoaded", function () {
       (unit ? "<span>" + unit + "</span>" : "") + "</div>";
   }).join("") + '<button class="go" id="go">' + T("Calculate") + "</button>";
 
-  function run() {
+  /* The result is on screen the moment a key is pressed; CP.announce() holds
+     the spoken sentence back until typing pauses, and answers at once when
+     Calculate was pressed. */
+  var say = function (s, now) {
+    if (now !== undefined && window.CP && window.CP.announce) window.CP.announce(s, now);
+  };
+  function run(now) {
     var v = {};
     C.f.forEach(function (f) {
       var e = $(f[0]).value;
@@ -384,16 +390,18 @@ document.addEventListener("DOMContentLoaded", function () {
       else { var n = window.CP && window.CP.parseNumber ? window.CP.parseNumber(e) : parseFloat(String(e).replace(/[$,]/g, "")); n = n || 0; v[f[0]] = f[5] ? n : Math.max(0, n); }
     });
     var o = C.run(v);
-    if (o.err) { $("out").textContent = o.err; $("rs").innerHTML = ""; $("tb").innerHTML = ""; return; }
-    $("out").textContent = T(o.main[0]) + ": " + show(o.main[1]);
+    if (o.err) { $("out").textContent = o.err; $("rs").innerHTML = ""; $("tb").innerHTML = ""; say(o.err, now); return; }
+    var msg = T(o.main[0]) + ": " + show(o.main[1]);
+    $("out").textContent = msg;
     $("rs").innerHTML = o.rows.map(function (x) { return "<tr><td>" + E(T(x[0])) + "</td><td>" + E(show(x[1])) + "</td></tr>"; }).join("") +
       (o.note ? '<tr><td colspan="2" style="font-size:13px;color:#666">' + T(o.note) + "</td></tr>" : "");
     $("tb").innerHTML = o.table ? "<h2>" + T("Schedule by year") + '</h2><div class="sc"><table class="cat"><thead><tr>' +
       o.table.h.map(function (h) { return "<th>" + E(T(h)) + "</th>"; }).join("") + "</tr></thead><tbody>" +
       o.table.r.map(function (r) { return "<tr>" + r.map(function (c) { return "<td>" + c + "</td>"; }).join("") + "</tr>"; }).join("") +
       "</tbody></table></div>" : "";
+    say(msg, now);
   }
-  $("go").onclick = run;
-  $("panel").oninput = run;
+  $("go").onclick = function () { run(true); };
+  $("panel").oninput = function () { run(false); };
   run();
 });

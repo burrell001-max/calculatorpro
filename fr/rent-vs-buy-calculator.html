@@ -24,7 +24,7 @@
     <meta name="twitter:description" content="Comparez le coût réel à long terme de la location et de l'achat : taxes, assurance, entretien, valorisation et année d'équilibre.">
     <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23003366'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='%2366cc33' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
-    <link rel="stylesheet" href="../style.css?v=6051a55f11">
+    <link rel="stylesheet" href="../style.css?v=76286884bd">
 
     <script src="../i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:49cd0de5da,calc-es:08fa5892ba,fr:34c499e063,calc-fr:e56862325b,de:b5acaf6c28,calc-de:3fd1b812e5,pt:b8491bc58b,calc-pt:37b85192c0,ar:fc965e3cc7,calc-ar:a23bfd235a"></script>
     <script id="ld" type="application/ld+json">
@@ -239,7 +239,7 @@
           <div class="btns"><button class="go" id="go" type="button" data-i18n="common.calculate">Calculer</button></div>
         </div>
         <div>
-          <div class="pay" id="out" role="status" aria-live="polite" aria-atomic="true"></div>
+          <div class="pay" id="out"></div>
           <table class="cat"><tbody id="rs"></tbody></table>
         </div>
       </div>
@@ -326,7 +326,7 @@
   </div>
   <div class="fmeta" data-i18n="footer.copyright">© 2026 CalculatorPro. Estimations uniquement — pas un conseil financier.</div>
 </footer>
-<script src="../i18n.js?v=f5efd36d30" defer></script>
+<script src="../i18n.js?v=96484e80e3" defer></script>
 
 <script>
 document.addEventListener("DOMContentLoaded", function () {
@@ -346,16 +346,23 @@ document.addEventListener("DOMContentLoaded", function () {
     var v = window.CP && window.CP.parseNumber ? window.CP.parseNumber(raw) : parseFloat(raw.replace(/[$,]/g, ""));
     return isFinite(v) && v > 0 ? v : 0;
   };
-  function calc() {
+  /* Paced announcement: the comparison updates on every keystroke, the spoken
+     copy waits until typing pauses (see CP.announce). */
+  var say = function (s, now) {
+    if (now !== undefined && window.CP && window.CP.announce) window.CP.announce(s, now);
+  };
+  function calc(now) {
     var price = num("price"), downPct = Math.min(100, num("down")), rate = num("rate"),
       term = num("term"), taxPct = num("tax"), ins = num("ins"), hoa = num("hoa"),
       maintPct = num("maint"), rent = num("rent"), rentGrow = num("rentgrow"),
       appr = num("appr"), invest = num("invest"),
       years = Math.max(1, Math.min(40, Math.round(num("years"))));
     if (price <= 0) {
-      $("out").textContent = T("Enter a home price to compare renting and buying.");
+      var empty = T("Enter a home price to compare renting and buying.");
+      $("out").textContent = empty;
       $("rs").innerHTML = "";
       $("sched").innerHTML = "";
+      say(empty, now);
       return;
     }
     var down = price * downPct / 100;
@@ -396,10 +403,12 @@ document.addEventListener("DOMContentLoaded", function () {
     var diff = netRentTotal - netBuyTotal;
     var oppCost = down * (Math.pow(1 + invest / 100, years) - 1);
 
-    $("out").innerHTML = (diff >= 0
+    var verdict = diff >= 0
       ? T("Buying is cheaper by {0}", [usd(diff)])
-      : T("Renting is cheaper by {0}", [usd(-diff)])) +
+      : T("Renting is cheaper by {0}", [usd(-diff)]);
+    $("out").innerHTML = verdict +
       "<small>" + T("Over {0} years", [years]) + "</small>";
+    say(verdict + ". " + T("Over {0} years", [years]), now);
 
     var summary = [
       [T("Monthly cost of owning"), usd(monthlyOwn, true)],
@@ -421,9 +430,9 @@ document.addEventListener("DOMContentLoaded", function () {
       return "<tr><td>" + row[0] + "</td><td>" + row[1] + "</td><td>" + row[2] + "</td><td>" + row[3] + "</td><td>" + row[4] + "</td></tr>";
     }).join("");
   }
-  $("go").addEventListener("click", calc);
+  $("go").addEventListener("click", function () { calc(true); });
   ["price", "down", "rate", "term", "tax", "ins", "hoa", "maint", "rent", "rentgrow", "appr", "invest", "years"].forEach(function (id) {
-    $(id).addEventListener("input", calc);
+    $(id).addEventListener("input", function () { calc(false); });
   });
   calc();
 });

@@ -319,6 +319,40 @@
     return formatNumber(n, { minimumFractionDigits: d, maximumFractionDigits: d }) + "%";
   }
 
+  /* ---------- screen-reader announcements ----------
+     Every calculator recalculates on each input event, so a live region on the
+     result itself reads out each half-typed number. announce() leaves the
+     visible result instant and gives assistive technology only the finished
+     sentence: it waits for the visitor to stop typing (700 ms), or answers
+     after 150 ms when a button was pressed. One hidden status region per page
+     carries the text, so a sequence of keystrokes is never read out. */
+  var liveEl = null, liveTimer = 0;
+  function liveRegion() {
+    if (liveEl && liveEl.parentNode) return liveEl;
+    liveEl = document.createElement("div");
+    liveEl.id = "cp-live";
+    liveEl.className = "sr-only";
+    liveEl.setAttribute("role", "status");
+    liveEl.setAttribute("aria-live", "polite");
+    liveEl.setAttribute("aria-atomic", "true");
+    document.body.appendChild(liveEl);
+    return liveEl;
+  }
+  function announce(text, now) {
+    var s = text == null ? "" : String(text), el = liveRegion();
+    if (liveTimer) window.clearTimeout(liveTimer);
+    liveTimer = window.setTimeout(function () {
+      liveTimer = 0;
+      if (s === el.textContent) {
+        if (!now) return; /* the sentence did not change, so stay quiet */
+        el.textContent = ""; /* a pressed button still gets an answer */
+        window.setTimeout(function () { el.textContent = s; }, 80);
+        return;
+      }
+      el.textContent = s;
+    }, now ? 150 : 700);
+  }
+
   /* ---------- public API ---------- */
   window.CP = {
     lang: LANG,
@@ -331,8 +365,13 @@
     formatNumber: formatNumber,
     formatMoney: formatMoney,
     formatPercent: formatPercent,
+    announce: announce,
     apply: function () { applyText(); applyArticle(); applyMeta(); }
   };
+
+  /* Put the empty region in place at load: a live region created together with
+     its text can be ignored, one filled later is announced. */
+  if (document.body) liveRegion();
 
   applyText();
   applyArticle();

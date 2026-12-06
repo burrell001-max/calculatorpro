@@ -59,7 +59,7 @@ export default {
           <div class="btns"><button class="go" id="go" type="button" data-i18n="common.calculate">Calculate</button></div>
         </div>
         <div>
-          <div class="pay" id="out" role="status" aria-live="polite" aria-atomic="true"></div>
+          <div class="pay" id="out"></div>
           <table class="cat"><tbody id="rs"></tbody></table>
         </div>
       </div>
@@ -110,6 +110,11 @@ export default {
     var v = window.CP && window.CP.parseNumber ? window.CP.parseNumber(raw) : parseFloat(raw.replace(/[$,]/g, ""));
     return isFinite(v) && v > 0 ? v : 0;
   };
+  /* Paced announcement: the price updates on every keystroke, the spoken copy
+     waits until typing pauses (see CP.announce). */
+  var say = function (s, now) {
+    if (now !== undefined && window.CP && window.CP.announce) window.CP.announce(s, now);
+  };
   function afford(income, debts, down, rate, termYears, taxPct, ins, hoa, dti) {
     var monthlyIncome = income / 12;
     if (monthlyIncome <= 0 || dti <= 0) return null;
@@ -128,25 +133,31 @@ export default {
     var total = pi + tax + ins / 12 + hoa;
     return { price: price, loan: loan, pi: pi, tax: tax, ins: ins / 12, hoa: hoa, total: total, maxTotal: maxTotal };
   }
-  function calc() {
+  function calc(now) {
     var income = num("income"), debts = num("debts"), down = num("down"),
       rate = num("rate"), term = num("term"), taxPct = num("tax"),
       ins = num("ins"), hoa = num("hoa"), dti = Math.min(60, num("dti"));
     if (income <= 0 || dti <= 0) {
-      $("out").textContent = T("Enter your income and a debt-to-income limit to see an affordable price.");
+      var empty = T("Enter your income and a debt-to-income limit to see an affordable price.");
+      $("out").textContent = empty;
       $("rs").innerHTML = "";
       $("bands").innerHTML = "";
+      say(empty, now);
       return;
     }
     var a = afford(income, debts, down, rate, term, taxPct, ins, hoa, dti);
     if (!a) {
-      $("out").textContent = T("The current debts and costs leave no room for a mortgage payment.");
+      var noRoom = T("The current debts and costs leave no room for a mortgage payment.");
+      $("out").textContent = noRoom;
       $("rs").innerHTML = "";
       $("bands").innerHTML = "";
+      say(noRoom, now);
       return;
     }
     $("out").innerHTML = T("You can afford about {0}", [usd(a.price)]) +
       "<small>" + T("At a {0}% debt-to-income limit", [Math.round(dti)]) + "</small>";
+    say(T("You can afford about {0}", [usd(a.price)]) + ". " +
+      T("At a {0}% debt-to-income limit", [Math.round(dti)]), now);
     var rows = [
       [T("Maximum home price"), usd(a.price)],
       [T("Loan amount"), usd(a.loan)],
@@ -169,9 +180,9 @@ export default {
       return "<tr><td>" + T("{0}% of income", [limit]) + "</td><td>" + price + "</td><td>" + monthly + "</td></tr>";
     }).join("");
   }
-  $("go").addEventListener("click", calc);
+  $("go").addEventListener("click", function () { calc(true); });
   ["income", "debts", "down", "rate", "term", "tax", "ins", "hoa", "dti"].forEach(function (id) {
-    $(id).addEventListener("input", calc);
+    $(id).addEventListener("input", function () { calc(false); });
   });
   calc();
 });`,

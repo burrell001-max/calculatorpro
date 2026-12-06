@@ -24,7 +24,7 @@
     <meta name="twitter:description" content="Calcula el índice de masa corporal con medidas estadounidenses o métricas, consulta las franjas de peso estándar y el rango saludable para tu altura.">
     <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23003366'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='%2366cc33' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
-    <link rel="stylesheet" href="../style.css?v=6051a55f11">
+    <link rel="stylesheet" href="../style.css?v=76286884bd">
 
     <script src="../i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:49cd0de5da,calc-es:08fa5892ba,fr:34c499e063,calc-fr:e56862325b,de:b5acaf6c28,calc-de:3fd1b812e5,pt:b8491bc58b,calc-pt:37b85192c0,ar:fc965e3cc7,calc-ar:a23bfd235a"></script>
     <script id="ld" type="application/ld+json">
@@ -230,7 +230,7 @@
               <span class="bz" data-z="3"><i style="background:#b02a20"></i><span data-calc="Obese">Obesidad</span></span>
             </div>
           </div>
-          <div class="pay" id="out" role="status" aria-live="polite" aria-atomic="true"></div>
+          <div class="pay" id="out"></div>
           <p id="rng" style="font-size:18px"></p>
           <table class="cat"><thead><tr><th data-i18n="bmi.thCategory">Categoría</th><th data-i18n="bmi.thBmi">IMC</th></tr></thead><tbody id="cat"></tbody></table>
         </div>
@@ -290,7 +290,7 @@
   </div>
   <div class="fmeta" data-i18n="footer.copyright">© 2026 CalculatorPro. Solo estimaciones; no es asesoramiento financiero.</div>
 </footer>
-<script src="../i18n.js?v=f5efd36d30" defer></script>
+<script src="../i18n.js?v=96484e80e3" defer></script>
 
 <script>
 document.addEventListener("DOMContentLoaded", function () {
@@ -303,6 +303,11 @@ document.addEventListener("DOMContentLoaded", function () {
     ["Obese", "30 and over", 30, 1e9]
   ];
   var fmtN = function (x, opts) { return window.CP && window.CP.formatNumber ? window.CP.formatNumber(x, opts) : Number(x).toLocaleString("en-US", opts || {}); };
+  /* The result shows instantly; CP.announce() waits for a pause in typing so a
+     screen reader hears the finished sentence once instead of every digit. */
+  var say = function (s, now) {
+    if (now !== undefined && window.CP && window.CP.announce) window.CP.announce(s, now);
+  };
   var n = function (i) {
     var raw = String($(i).value);
     var v = window.CP && window.CP.parseNumber ? window.CP.parseNumber(raw) : parseFloat(raw);
@@ -368,27 +373,29 @@ document.addEventListener("DOMContentLoaded", function () {
     gc.count({ path: "bmi-result", title: "BMI result shown", event: true, no_session: true });
   }
   window.addEventListener("load", function () { if (wantTrack) trackResult(); });
-  function calc() {
+  function calc(now) {
     var us = $("u").value === "us";
     $("h2").style.display = us ? "" : "none";
     $("hl").textContent = us ? T("Height (ft, in)") : T("Height (cm)");
     var hm = us ? (n("h1") * 12 + n("h2")) * 0.0254 : n("h1") / 100;
     var kg = us ? n("w") * 0.45359237 : n("w");
-    if (hm <= 0 || kg <= 0) { $("out").textContent = T("Enter height and weight"); $("rng").textContent = ""; $("cat").innerHTML = ""; clearGauge(); return; }
+    if (hm <= 0 || kg <= 0) { var empty = T("Enter height and weight"); $("out").textContent = empty; $("rng").textContent = ""; $("cat").innerHTML = ""; clearGauge(); say(empty, now); return; }
     var b = kg / (hm * hm);
     var cat = C.filter(function (c) { return b >= c[2] && b < c[3]; })[0] || C[0];
     var f = function (x) { return us ? fmtN(Math.round(x / 0.45359237), { maximumFractionDigits: 0 }) + "\u00a0lb" : fmtN(x, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "\u00a0kg"; };
-    $("out").textContent = T("BMI = {0} kg/m² ({1})", [fmtN(b, { minimumFractionDigits: 1, maximumFractionDigits: 1 }), T(cat[0])]);
+    var msg = T("BMI = {0} kg/m² ({1})", [fmtN(b, { minimumFractionDigits: 1, maximumFractionDigits: 1 }), T(cat[0])]);
+    $("out").textContent = msg;
     $("rng").innerHTML = T("Healthy weight for your height:") + " <b>" + f(18.5 * hm * hm) + " \u2013 " + f(24.9 * hm * hm) + "</b>";
     $("cat").innerHTML = C.map(function (c) {
       return "<tr" + (c === cat ? ' class="hi"' : "") + "><td>" + T(c[0]) + "</td><td>" + T(c[1]) + "</td></tr>";
     }).join("");
     setGauge(b, C.indexOf(cat));
+    say(msg, now);
     if (user) trackResult();
   }
-  var run = function () { user = true; calc(); };
-  $("go").addEventListener("click", run);
-  Array.prototype.forEach.call(document.querySelectorAll("input,select"), function (e) { e.addEventListener("input", run); });
+  var run = function (now) { user = true; calc(now); };
+  $("go").addEventListener("click", function () { run(true); });
+  Array.prototype.forEach.call(document.querySelectorAll("input,select"), function (e) { e.addEventListener("input", function () { run(false); }); });
   calc();
 });
 </script>

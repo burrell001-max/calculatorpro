@@ -155,7 +155,12 @@ const script = `document.addEventListener("DOMContentLoaded", function () {
     $("ch").innerHTML = s;
   }
 
-  function calc() {
+  /* The payment updates on every keystroke; CP.announce() holds the spoken
+     sentence back until typing pauses, and answers at once for a button. */
+  var say = function (s, now) {
+    if (now !== undefined && window.CP && window.CP.announce) window.CP.announce(s, now);
+  };
+  function calc(now) {
     var P = v("price");
     var dn = $("downU").value === "%" ? P * v("down") / 100 : v("down");
     var L = Math.max(0, P - dn);
@@ -203,6 +208,7 @@ const script = `document.addEventListener("DOMContentLoaded", function () {
     for (j = 0; j < rows.length; j++) { tm += rows[j][1]; tt += rows[j][2]; }
 
     $("mp").textContent = money(pi + ex);
+    say((window.CP && window.CP.t ? window.CP.t("index.monthlyPay", "Monthly Pay") : T("Monthly Pay")) + ": " + money(pi + ex), now);
     var out = "";
     for (j = 0; j < rows.length; j++) {
       out += '<tr' + (j ? "" : ' class="g"') + "><td>" + T(rows[j][0]) + "</td><td>" + money(rows[j][1]) + "</td><td>" + money(rows[j][2]) + "</td></tr>";
@@ -250,12 +256,12 @@ const script = `document.addEventListener("DOMContentLoaded", function () {
     chart(L, pi);
   }
 
-  $("calc").addEventListener("click", calc);
-  $("f").addEventListener("input", calc);
-  $("f").addEventListener("change", calc);
+  $("calc").addEventListener("click", function () { calc(true); });
+  $("f").addEventListener("input", function () { calc(false); });
+  $("f").addEventListener("change", function () { calc(false); });
   $("inc").addEventListener("change", function () {
     $("costs").style.display = $("inc").checked ? "block" : "none";
-    calc();
+    calc(true);
   });
   $("more").addEventListener("click", function (e) {
     e.preventDefault();
@@ -265,7 +271,7 @@ const script = `document.addEventListener("DOMContentLoaded", function () {
     $("f").reset();
     $("mo").value = NOW.getMonth();
     $("yr").value = NOW.getFullYear();
-    calc();
+    calc(true);
   });
   calc();
 });`;
@@ -307,7 +313,7 @@ export default {
           <div class="btns"><button class="go" id="calc" type="button" data-i18n="common.calculate">Calculate</button><button class="clr" type="button" id="clr" data-i18n="common.clear">Clear</button></div>
         </div>
         <div>
-          <div class="pay" role="status" aria-live="polite" aria-atomic="true"><span data-i18n="index.monthlyPay">Monthly Pay</span>: <span id="mp"></span></div>
+          <div class="pay"><span data-i18n="index.monthlyPay">Monthly Pay</span>: <span id="mp"></span></div>
           <table class="res"><thead><tr><th></th><th data-i18n="index.thMonthly">Monthly</th><th data-i18n="index.thTotal">Total</th></tr></thead><tbody id="rows"></tbody></table>
           <div class="pie"><svg id="pie" width="170" height="170" viewBox="0 0 170 170" role="img" aria-label="Payment breakdown"><title>Payment breakdown</title></svg><div class="lg" id="lg"></div></div>
           <table class="sum" id="sum"></table>

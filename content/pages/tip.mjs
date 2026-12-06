@@ -23,9 +23,16 @@ const script = `document.addEventListener("DOMContentLoaded", function () {
     return Math.max(0, v || 0);
   };
   var m = function (x) { return window.CP && window.CP.formatMoney ? window.CP.formatMoney(x, 2) : "$" + Number(x).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
-  function calc() {
+  /* Paced announcement: the total is visible on every keystroke, the spoken
+     copy waits until typing pauses (see CP.announce). */
+  var say = function (s, now) {
+    if (now !== undefined && window.CP && window.CP.announce) window.CP.announce(s, now);
+  };
+  function calc(now) {
     var b = n("b"), t = b * n("t") / 100, p = Math.max(1, Math.round(n("p")));
-    $("out").textContent = T("Total: {0}", [m(b + t)]);
+    var msg = T("Total: {0}", [m(b + t)]);
+    $("out").textContent = msg;
+    say(msg, now);
     var rows = [
       ["Tip amount", t],
       ["Total with tip", b + t],
@@ -34,8 +41,8 @@ const script = `document.addEventListener("DOMContentLoaded", function () {
     ];
     $("rs").innerHTML = rows.map(function (r) { return "<tr><td>" + T(r[0]) + "</td><td>" + m(r[1]) + "</td></tr>"; }).join("");
   }
-  $("go").addEventListener("click", calc);
-  Array.prototype.forEach.call(document.querySelectorAll("input"), function (e) { e.addEventListener("input", calc); });
+  $("go").addEventListener("click", function () { calc(true); });
+  Array.prototype.forEach.call(document.querySelectorAll("input"), function (e) { e.addEventListener("input", function () { calc(false); }); });
   calc();
 });`;
 
@@ -61,7 +68,7 @@ export default {
           <div class="btns"><button class="go" id="go" type="button" data-i18n="common.calculate">Calculate</button></div>
         </div>
         <div>
-          <div class="pay" id="out" role="status" aria-live="polite" aria-atomic="true"></div>
+          <div class="pay" id="out"></div>
           <table class="cat"><tbody id="rs"></tbody></table>
         </div>
       </div>

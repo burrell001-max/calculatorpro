@@ -54,7 +54,7 @@ export default {
           <div class="btns"><button class="go" id="go" type="button" data-i18n="common.calculate">Calculate</button></div>
         </div>
         <div>
-          <div class="pay" id="out" role="status" aria-live="polite" aria-atomic="true"></div>
+          <div class="pay" id="out"></div>
           <table class="cat"><tbody id="rs"></tbody></table>
         </div>
       </div>
@@ -114,6 +114,11 @@ export default {
     var v = window.CP && window.CP.parseNumber ? window.CP.parseNumber(raw) : parseFloat(raw.replace(/[$,]/g, ""));
     return isFinite(v) && v > 0 ? v : 0;
   };
+  /* Paced announcement: the numbers update on every keystroke, the spoken copy
+     waits until typing pauses (see CP.announce). */
+  var say = function (s, now) {
+    if (now !== undefined && window.CP && window.CP.announce) window.CP.announce(s, now);
+  };
   var monthYear = function (d) {
     var lang = document.documentElement.lang || "en";
     try { return d.toLocaleDateString(lang, { month: "short", year: "numeric" }); }
@@ -139,22 +144,26 @@ export default {
     if (yi > 0 || yp > 0) rows.push([Math.ceil(m / 12), yi, yp, Math.max(0, b)]);
     return { months: m, interest: interest, rows: rows, balance: Math.max(0, b) };
   }
-  function calc() {
+  function calc(now) {
     var L = num("loan"), rate = num("rate"), years = num("term"), extra = num("extra");
     var n = Math.max(12, Math.round(years * 12));
     var r = rate / 1200;
     if (L <= 0) {
-      $("out").textContent = T("Enter a loan amount to see the schedule.");
+      var empty = T("Enter a loan amount to see the schedule.");
+      $("out").textContent = empty;
       $("rs").innerHTML = "";
       $("sched").innerHTML = "";
+      say(empty, now);
       return;
     }
     var pi = r ? (L * r) / (1 - Math.pow(1 + r, -n)) : L / n;
     var base = payoff(L, r, pi, 1200);
     if (!base) {
-      $("out").textContent = T("The payment is too small to pay off this loan.");
+      var small = T("The payment is too small to pay off this loan.");
+      $("out").textContent = small;
       $("rs").innerHTML = "";
       $("sched").innerHTML = "";
+      say(small, now);
       return;
     }
     var faster = extra > 0 ? (payoff(L, r, pi + extra, 1200) || base) : base;
@@ -166,6 +175,8 @@ export default {
     end.setMonth(end.getMonth() + faster.months);
     $("out").innerHTML = T("New monthly payment: {0}", [usd(pi + extra, true)]) +
       "<small>" + T("Paid off in {0} years and {1} months", [y, mo]) + "</small>";
+    say(T("New monthly payment: {0}", [usd(pi + extra, true)]) + ". " +
+      T("Paid off in {0} years and {1} months", [y, mo]), now);
     var rows = [
       [T("Monthly payment without extra"), usd(pi, true)],
       [T("Extra amount to principal each month"), usd(extra, true)],
@@ -185,8 +196,8 @@ export default {
       return "<tr><td>" + row[0] + "</td><td>" + usd(row[1]) + "</td><td>" + usd(row[2]) + "</td><td>" + usd(row[3]) + "</td></tr>";
     }).join("");
   }
-  $("go").addEventListener("click", calc);
-  ["loan", "rate", "term", "extra"].forEach(function (id) { $(id).addEventListener("input", calc); });
+  $("go").addEventListener("click", function () { calc(true); });
+  ["loan", "rate", "term", "extra"].forEach(function (id) { $(id).addEventListener("input", function () { calc(false); }); });
   calc();
 });`,
   jsonld: [

@@ -71,7 +71,7 @@ export default {
           <div class="btns"><button class="go" id="go" type="button" data-i18n="common.calculate">Calculate</button></div>
         </div>
         <div>
-          <div class="pay" id="out" role="status" aria-live="polite" aria-atomic="true"></div>
+          <div class="pay" id="out"></div>
           <table class="cat"><tbody id="rs"></tbody></table>
         </div>
       </div>
@@ -128,16 +128,23 @@ export default {
     var v = window.CP && window.CP.parseNumber ? window.CP.parseNumber(raw) : parseFloat(raw.replace(/[$,]/g, ""));
     return isFinite(v) && v > 0 ? v : 0;
   };
-  function calc() {
+  /* Paced announcement: the comparison updates on every keystroke, the spoken
+     copy waits until typing pauses (see CP.announce). */
+  var say = function (s, now) {
+    if (now !== undefined && window.CP && window.CP.announce) window.CP.announce(s, now);
+  };
+  function calc(now) {
     var price = num("price"), downPct = Math.min(100, num("down")), rate = num("rate"),
       term = num("term"), taxPct = num("tax"), ins = num("ins"), hoa = num("hoa"),
       maintPct = num("maint"), rent = num("rent"), rentGrow = num("rentgrow"),
       appr = num("appr"), invest = num("invest"),
       years = Math.max(1, Math.min(40, Math.round(num("years"))));
     if (price <= 0) {
-      $("out").textContent = T("Enter a home price to compare renting and buying.");
+      var empty = T("Enter a home price to compare renting and buying.");
+      $("out").textContent = empty;
       $("rs").innerHTML = "";
       $("sched").innerHTML = "";
+      say(empty, now);
       return;
     }
     var down = price * downPct / 100;
@@ -178,10 +185,12 @@ export default {
     var diff = netRentTotal - netBuyTotal;
     var oppCost = down * (Math.pow(1 + invest / 100, years) - 1);
 
-    $("out").innerHTML = (diff >= 0
+    var verdict = diff >= 0
       ? T("Buying is cheaper by {0}", [usd(diff)])
-      : T("Renting is cheaper by {0}", [usd(-diff)])) +
+      : T("Renting is cheaper by {0}", [usd(-diff)]);
+    $("out").innerHTML = verdict +
       "<small>" + T("Over {0} years", [years]) + "</small>";
+    say(verdict + ". " + T("Over {0} years", [years]), now);
 
     var summary = [
       [T("Monthly cost of owning"), usd(monthlyOwn, true)],
@@ -203,9 +212,9 @@ export default {
       return "<tr><td>" + row[0] + "</td><td>" + row[1] + "</td><td>" + row[2] + "</td><td>" + row[3] + "</td><td>" + row[4] + "</td></tr>";
     }).join("");
   }
-  $("go").addEventListener("click", calc);
+  $("go").addEventListener("click", function () { calc(true); });
   ["price", "down", "rate", "term", "tax", "ins", "hoa", "maint", "rent", "rentgrow", "appr", "invest", "years"].forEach(function (id) {
-    $(id).addEventListener("input", calc);
+    $(id).addEventListener("input", function () { calc(false); });
   });
   calc();
 });`,

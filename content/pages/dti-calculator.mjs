@@ -54,7 +54,7 @@ export default {
           <div class="btns"><button class="go" id="go" type="button" data-i18n="common.calculate">Calculate</button></div>
         </div>
         <div>
-          <div class="pay" id="out" role="status" aria-live="polite" aria-atomic="true"></div>
+          <div class="pay" id="out"></div>
           <table class="cat"><tbody id="rs"></tbody></table>
         </div>
       </div>
@@ -110,11 +110,18 @@ export default {
     return isFinite(v) && v > 0 ? v : 0;
   };
   var pct = function (x) { return window.CP && window.CP.formatPercent ? window.CP.formatPercent(x, 1) : (Math.round(x * 10) / 10).toFixed(1) + "%"; };
-  function calc() {
+  /* Paced announcement: the ratios show instantly, the spoken copy waits for a
+     pause in typing (see CP.announce). */
+  var say = function (s, now) {
+    if (now !== undefined && window.CP && window.CP.announce) window.CP.announce(s, now);
+  };
+  function calc(now) {
     var income = num("income"), housing = num("housing"), debts = num("debts");
     if (income <= 0) {
-      $("out").textContent = T("Enter your gross monthly income to calculate the ratio.");
+      var empty = T("Enter your gross monthly income to calculate the ratio.");
+      $("out").textContent = empty;
       $("rs").innerHTML = "";
+      say(empty, now);
       return;
     }
     var front = (housing / income) * 100;
@@ -127,6 +134,7 @@ export default {
     else rating = T("Above the limits of most standard loans");
     $("out").innerHTML = T("Back-end ratio: {0}", [pct(back)]) +
       "<small>" + T("Front-end ratio: {0}", [pct(front)]) + " · " + rating + "</small>";
+    say(T("Back-end ratio: {0}", [pct(back)]) + ". " + T("Front-end ratio: {0}", [pct(front)]) + ". " + rating, now);
     var rows = [
       [T("Front-end ratio (housing only)"), pct(front)],
       [T("Back-end ratio (all debt)"), pct(back)],
@@ -141,8 +149,8 @@ export default {
       return "<tr><td>" + row[0] + "</td><td>" + row[1] + "</td></tr>";
     }).join("");
   }
-  $("go").addEventListener("click", calc);
-  ["income", "housing", "debts"].forEach(function (id) { $(id).addEventListener("input", calc); });
+  $("go").addEventListener("click", function () { calc(true); });
+  ["income", "housing", "debts"].forEach(function (id) { $(id).addEventListener("input", function () { calc(false); }); });
   calc();
 });`,
   jsonld: [

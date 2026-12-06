@@ -24,7 +24,7 @@
     <meta name="twitter:description" content="Déterminez le prix maximal d'un logement selon vos revenus et une limite d'endettement, taxes, assurance, charges de copropriété et apport compris.">
     <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23003366'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='%2366cc33' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
-    <link rel="stylesheet" href="../style.css?v=6051a55f11">
+    <link rel="stylesheet" href="../style.css?v=76286884bd">
 
     <script src="../i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:49cd0de5da,calc-es:08fa5892ba,fr:34c499e063,calc-fr:e56862325b,de:b5acaf6c28,calc-de:3fd1b812e5,pt:b8491bc58b,calc-pt:37b85192c0,ar:fc965e3cc7,calc-ar:a23bfd235a"></script>
     <script id="ld" type="application/ld+json">
@@ -235,7 +235,7 @@
           <div class="btns"><button class="go" id="go" type="button" data-i18n="common.calculate">Calculer</button></div>
         </div>
         <div>
-          <div class="pay" id="out" role="status" aria-live="polite" aria-atomic="true"></div>
+          <div class="pay" id="out"></div>
           <table class="cat"><tbody id="rs"></tbody></table>
         </div>
       </div>
@@ -317,7 +317,7 @@
   </div>
   <div class="fmeta" data-i18n="footer.copyright">© 2026 CalculatorPro. Estimations uniquement — pas un conseil financier.</div>
 </footer>
-<script src="../i18n.js?v=f5efd36d30" defer></script>
+<script src="../i18n.js?v=96484e80e3" defer></script>
 
 <script>
 document.addEventListener("DOMContentLoaded", function () {
@@ -337,6 +337,11 @@ document.addEventListener("DOMContentLoaded", function () {
     var v = window.CP && window.CP.parseNumber ? window.CP.parseNumber(raw) : parseFloat(raw.replace(/[$,]/g, ""));
     return isFinite(v) && v > 0 ? v : 0;
   };
+  /* Paced announcement: the price updates on every keystroke, the spoken copy
+     waits until typing pauses (see CP.announce). */
+  var say = function (s, now) {
+    if (now !== undefined && window.CP && window.CP.announce) window.CP.announce(s, now);
+  };
   function afford(income, debts, down, rate, termYears, taxPct, ins, hoa, dti) {
     var monthlyIncome = income / 12;
     if (monthlyIncome <= 0 || dti <= 0) return null;
@@ -355,25 +360,31 @@ document.addEventListener("DOMContentLoaded", function () {
     var total = pi + tax + ins / 12 + hoa;
     return { price: price, loan: loan, pi: pi, tax: tax, ins: ins / 12, hoa: hoa, total: total, maxTotal: maxTotal };
   }
-  function calc() {
+  function calc(now) {
     var income = num("income"), debts = num("debts"), down = num("down"),
       rate = num("rate"), term = num("term"), taxPct = num("tax"),
       ins = num("ins"), hoa = num("hoa"), dti = Math.min(60, num("dti"));
     if (income <= 0 || dti <= 0) {
-      $("out").textContent = T("Enter your income and a debt-to-income limit to see an affordable price.");
+      var empty = T("Enter your income and a debt-to-income limit to see an affordable price.");
+      $("out").textContent = empty;
       $("rs").innerHTML = "";
       $("bands").innerHTML = "";
+      say(empty, now);
       return;
     }
     var a = afford(income, debts, down, rate, term, taxPct, ins, hoa, dti);
     if (!a) {
-      $("out").textContent = T("The current debts and costs leave no room for a mortgage payment.");
+      var noRoom = T("The current debts and costs leave no room for a mortgage payment.");
+      $("out").textContent = noRoom;
       $("rs").innerHTML = "";
       $("bands").innerHTML = "";
+      say(noRoom, now);
       return;
     }
     $("out").innerHTML = T("You can afford about {0}", [usd(a.price)]) +
       "<small>" + T("At a {0}% debt-to-income limit", [Math.round(dti)]) + "</small>";
+    say(T("You can afford about {0}", [usd(a.price)]) + ". " +
+      T("At a {0}% debt-to-income limit", [Math.round(dti)]), now);
     var rows = [
       [T("Maximum home price"), usd(a.price)],
       [T("Loan amount"), usd(a.loan)],
@@ -396,9 +407,9 @@ document.addEventListener("DOMContentLoaded", function () {
       return "<tr><td>" + T("{0}% of income", [limit]) + "</td><td>" + price + "</td><td>" + monthly + "</td></tr>";
     }).join("");
   }
-  $("go").addEventListener("click", calc);
+  $("go").addEventListener("click", function () { calc(true); });
   ["income", "debts", "down", "rate", "term", "tax", "ins", "hoa", "dti"].forEach(function (id) {
-    $(id).addEventListener("input", calc);
+    $(id).addEventListener("input", function () { calc(false); });
   });
   calc();
 });
