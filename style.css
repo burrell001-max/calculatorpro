@@ -225,3 +225,21 @@ html.i18n-pending body{visibility:hidden}
   .logo{font-size:31px;padding:8px 0}
   .cats a,.navlink,.ddbtn,.langbtn{padding:9px 10px;font-size:15px}
 }
+
+/* ---------- BMI gauge ---------- */
+.bmi-card{max-width:340px;margin:0 auto 14px;padding:10px 12px 12px;border:1px solid #ddd;border-radius:6px;background:#fff}
+.bmi-gauge svg{display:block;width:100%;height:auto;overflow:visible}
+.bmi-z{fill:none;stroke-width:18}
+.bmi-sep{stroke:#fff;stroke-width:3}
+.bmi-tick,.bmi-gnum,.bmi-gcap{text-anchor:middle;font-family:inherit}
+.bmi-tick{font-size:11px;fill:#5a6b80;dominant-baseline:middle}
+.bmi-gnum{font-size:32px;font-weight:700;fill:#003366}
+.bmi-gcap{font-size:11px;letter-spacing:1.2px;fill:#5a6b80}
+.bmi-pivot{fill:#003366}
+.bmi-pivot-dot{fill:#fff}
+.bmi-gauge.is-empty .bmi-gnum{fill:#8a96a3}
+.bmi-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px;margin-top:8px;font-size:13px;line-height:1.35}
+.bmi-legend .bz{display:flex;align-items:center;gap:6px;color:#333}
+.bmi-legend .bz i{flex:0 0 auto;width:11px;height:11px;border-radius:2px}
+.bmi-legend .bz.on{font-weight:700;color:#111}
+.bmi-legend .bz.on i{box-shadow:0 0 0 2px #fff,0 0 0 3px #111}

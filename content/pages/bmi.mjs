@@ -35,13 +35,48 @@ const script = `document.addEventListener("DOMContentLoaded", function () {
     var v = window.CP && window.CP.parseNumber ? window.CP.parseNumber(raw) : parseFloat(raw);
     return v || 0;
   };
+  /* The dial runs from BMI 15 (needle hard left) to 40 (hard right), the range
+     the four bands occupy. Anything outside it parks on the nearest end. */
+  var LO = 15, HI = 40, MID = 136;
+  var gauge = $("gauge"), gnum = $("gnum"), gneedle = $("gn");
+  var zchips = document.querySelectorAll("#glegend .bz");
+  var cur = -122.7, raf = 0;
+  var draw = function (a) { if (gneedle) gneedle.setAttribute("transform", "rotate(" + a.toFixed(2) + " 150 " + MID + ")"); };
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function point(b) {
+    var target = -180 + Math.max(0, Math.min(1, (b - LO) / (HI - LO))) * 180;
+    if (reduce || !window.requestAnimationFrame) { cur = target; draw(cur); return; }
+    var from = cur, t0 = 0;
+    if (raf) cancelAnimationFrame(raf);
+    var step = function (ts) {
+      if (!t0) t0 = ts;
+      var p = Math.min(1, (ts - t0) / 450), e = 1 - Math.pow(1 - p, 3);
+      cur = from + (target - from) * e;
+      draw(cur);
+      raf = p < 1 ? requestAnimationFrame(step) : 0;
+    };
+    raf = requestAnimationFrame(step);
+  }
+  function setGauge(b, i) {
+    if (!gauge) return;
+    gauge.classList.remove("is-empty");
+    if (gnum) gnum.textContent = fmtN(b, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    point(b);
+    for (var k = 0; k < zchips.length; k++) zchips[k].classList.toggle("on", k === i);
+  }
+  function clearGauge() {
+    if (!gauge) return;
+    gauge.classList.add("is-empty");
+    if (gnum) gnum.textContent = "\\u2014";
+    for (var k = 0; k < zchips.length; k++) zchips[k].classList.remove("on");
+  }
   function calc() {
     var us = $("u").value === "us";
     $("h2").style.display = us ? "" : "none";
     $("hl").textContent = us ? T("Height (ft, in)") : T("Height (cm)");
     var hm = us ? (n("h1") * 12 + n("h2")) * 0.0254 : n("h1") / 100;
     var kg = us ? n("w") * 0.45359237 : n("w");
-    if (hm <= 0 || kg <= 0) { $("out").textContent = T("Enter height and weight"); $("rng").textContent = ""; $("cat").innerHTML = ""; return; }
+    if (hm <= 0 || kg <= 0) { $("out").textContent = T("Enter height and weight"); $("rng").textContent = ""; $("cat").innerHTML = ""; clearGauge(); return; }
     var b = kg / (hm * hm);
     var cat = C.filter(function (c) { return b >= c[2] && b < c[3]; })[0] || C[0];
     var f = function (x) { return us ? fmtN(Math.round(x / 0.45359237), { maximumFractionDigits: 0 }) + " lb" : fmtN(x, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " kg"; };
@@ -50,6 +85,7 @@ const script = `document.addEventListener("DOMContentLoaded", function () {
     $("cat").innerHTML = C.map(function (c) {
       return "<tr" + (c === cat ? ' class="hi"' : "") + "><td>" + T(c[0]) + "</td><td>" + T(c[1]) + "</td></tr>";
     }).join("");
+    setGauge(b, C.indexOf(cat));
   }
   $("go").addEventListener("click", calc);
   Array.prototype.forEach.call(document.querySelectorAll("input,select"), function (e) { e.addEventListener("input", calc); });
@@ -79,6 +115,36 @@ export default {
           <div class="btns"><button class="go" id="go" type="button" data-i18n="common.calculate">Calculate</button></div>
         </div>
         <div>
+          <div class="bmi-card">
+            <div class="bmi-gauge" id="gauge">
+              <svg viewBox="0 0 300 200" aria-hidden="true" focusable="false">
+                <path class="bmi-z" stroke="#5b8fc9" d="M50 136A100 100 0 0 1 59.52 93.42"/>
+                <path class="bmi-z" stroke="#336600" d="M59.52 93.42A100 100 0 0 1 119.1 40.89"/>
+                <path class="bmi-z" stroke="#d98324" d="M119.1 40.89A100 100 0 0 1 180.9 40.89"/>
+                <path class="bmi-z" stroke="#b02a20" d="M180.9 40.89A100 100 0 0 1 250 136"/>
+                <line class="bmi-sep" x1="68.57" y1="97.68" x2="50.47" y2="89.16"/>
+                <line class="bmi-sep" x1="122.19" y1="50.4" x2="116.01" y2="31.38"/>
+                <line class="bmi-sep" x1="177.81" y1="50.4" x2="183.99" y2="31.38"/>
+                <text class="bmi-tick" x="34" y="136">15</text>
+                <text class="bmi-tick" x="45.04" y="86.61">18.5</text>
+                <text class="bmi-tick" x="114.15" y="25.68">25</text>
+                <text class="bmi-tick" x="185.85" y="25.68">30</text>
+                <text class="bmi-tick" x="243.85" y="67.82">35</text>
+                <text class="bmi-tick" x="266" y="136">40</text>
+                <g id="gn" class="bmi-needle" transform="rotate(-122.7 150 136)"><line x1="150" y1="136" x2="228" y2="136" stroke="#003366" stroke-width="5" stroke-linecap="round"/></g>
+                <circle class="bmi-pivot" cx="150" cy="136" r="8"/>
+                <circle class="bmi-pivot-dot" cx="150" cy="136" r="3.2"/>
+                <text class="bmi-gnum" id="gnum" x="150" y="176">23.0</text>
+                <text class="bmi-gcap" x="150" y="193" data-i18n="bmi.thBmi">BMI</text>
+              </svg>
+            </div>
+            <div class="bmi-legend" id="glegend">
+              <span class="bz" data-z="0"><i style="background:#5b8fc9"></i><span data-i18n="bmi.catUnder">Underweight</span></span>
+              <span class="bz" data-z="1"><i style="background:#336600"></i><span data-i18n="bmi.catNormal">Normal weight</span></span>
+              <span class="bz" data-z="2"><i style="background:#d98324"></i><span data-i18n="bmi.catOver">Overweight</span></span>
+              <span class="bz" data-z="3"><i style="background:#b02a20"></i><span data-i18n="bmi.catObese">Obese</span></span>
+            </div>
+          </div>
           <div class="pay" id="out"></div>
           <p id="rng" style="font-size:18px"></p>
           <table class="cat"><thead><tr><th data-i18n="bmi.thCategory">Category</th><th data-i18n="bmi.thBmi">BMI</th></tr></thead><tbody id="cat"></tbody></table>
