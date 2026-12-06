@@ -3,6 +3,14 @@
    Reads content/pages/*.mjs and content/blog/*.mjs and writes the HTML pages,
    sitemap.xml, sitemap.html and robots.txt at the repository root.
 
+   Every page is rendered once per language: English at the repository root and
+   the other five in a language directory (de/privacy.html, ar/index.html, ...).
+   The translated text is baked into the HTML from the i18n dictionaries, so a
+   crawler or a browser with JavaScript off reads the translation, not the
+   English fallback. English pages keep their data-i18n attributes as a harmless
+   fallback; the language pages carry the same attributes with the translated
+   text already inside them.
+
    Page module contract:
    {
      file:      "page.html",
@@ -15,7 +23,7 @@
      dict:      "calc"|"blog",           // extra i18n dictionary to preload
      body:      HTML string,
      script:    inline JS string (optional),
-     jsonld:    [objects] (optional),
+     jsonld:    [objects] or (lang) => [objects] (optional),
      ads:       {leaderboard:true, sidebar:true},
      noSidebar: true to skip the aside,
      article:   "slug" (blog posts),
@@ -24,13 +32,14 @@
 import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+import vm from "node:vm";
 import { pathToFileURL } from "node:url";
 import { groups, LANGS, LANG_LABEL, OG_LOCALE } from "../content/calculators.mjs";
 import { blogIndexMeta, sitemapMeta } from "../content/meta.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const SITE = "https://burrell001-max.github.io/calculatorpro/";
-const TODAY = "2026-12-05";
+const TODAY = "2026-12-06";
 const INDEXNOW_KEY = "c4a1f7b93e2d48b6a05c9f31d7e62b84";
 const AUTHOR = "CalculatorPro Editorial Team";
 
@@ -54,6 +63,24 @@ for (const f of fs.readdirSync(DICT_DIR)) {
     crypto.createHash("sha256").update(fs.readFileSync(path.join(DICT_DIR, f))).digest("hex").slice(0, 10);
 }
 
+/* The dictionaries double as the build's translation source. They are browser
+   scripts (window.I18N = {...}), so they are evaluated in a tiny sandbox
+   instead of being imported. */
+function loadGlobal(file, name) {
+  const sandbox = { window: {} };
+  vm.createContext(sandbox);
+  vm.runInContext(fs.readFileSync(path.join(ROOT, file), "utf8"), sandbox);
+  return sandbox.window[name];
+}
+const DICT = {};
+const BLOG_PACK = {};
+for (const l of LANGS) {
+  DICT[l] = loadGlobal("i18n/" + l + ".js", "I18N");
+  BLOG_PACK[l] = fs.existsSync(path.join(DICT_DIR, "blog-" + l + ".js"))
+    ? loadGlobal("i18n/blog-" + l + ".js", "CP_BLOG")
+    : {};
+}
+
 /* Only the packs this page can request: <lang>.js for each non-English language,
    plus <extra>-<lang>.js when the page passes a data-extra dictionary. */
 function dictVers(extra) {
@@ -71,6 +98,41 @@ const esc = (s) => String(s == null ? "" : s)
 
 const abs = (file) => SITE + file;
 const isExternal = (href) => /^https?:/.test(href);
+
+/* Each language is its own set of real pages: English at the site root, the
+   other five one directory down. Pages inside a language directory link to
+   each other with plain relative hrefs, which stay in that directory; only the
+   shared assets (stylesheet, header boot, translation engine) step up to the
+   root with "../". */
+const RTL = ["ar"];
+const langFile = (file, lang) => (lang === "en" ? file : lang + "/" + file);
+const up = (lang) => (lang === "en" ? "" : "../");
+const relTo = (fromLang, toLang, file) => up(fromLang) + langFile(file, toLang);
+
+const uiText = (lang, key) => {
+  const v = DICT[lang] && DICT[lang].ui ? DICT[lang].ui[key] : null;
+  if (v != null && v !== "") return v;
+  return (DICT.en.ui && DICT.en.ui[key]) || "";
+};
+
+/* Translated title, description, date or article body for a guide. English has
+   its own source text in the content module; the other languages come from
+   i18n/blog-<lang>.js so all of it is baked in at build time. */
+const postText = (post, lang, field) => {
+  const pack = BLOG_PACK[lang] && BLOG_PACK[lang][post.slug];
+  if (lang !== "en" && pack && pack[field]) return pack[field];
+  if (field === "title") return post.title;
+  if (field === "desc") return post.desc;
+  if (field === "body") return post.body;
+  return post.dateLabel || post.date;
+};
+
+/* English label -> dictionary key, used for the few text fragments that are
+   written without a data-i18n attribute in the page modules (breadcrumbs). */
+const EN_TO_KEY = {};
+for (const k of Object.keys(DICT.en.ui)) {
+  if (!(k in EN_TO_KEY)) EN_TO_KEY[DICT.en.ui[k]] = k;
+}
 
 /* Translation key for each page's <h1>. Blog posts get their headline from the
    article language pack instead, so they are not listed here. */
@@ -94,12 +156,20 @@ const H1_KEYS = {
 };
 
 function alternates(file) {
-  const rows = LANGS.map((l) => {
-    const href = l === "en" ? abs(file) : abs(file) + "?lang=" + l;
-    return `    <link rel="alternate" hreflang="${l}" href="${href}">`;
-  });
+  const rows = LANGS.map((l) =>
+    `    <link rel="alternate" hreflang="${l}" href="${abs(langFile(file, l))}">`);
   rows.push(`    <link rel="alternate" hreflang="x-default" href="${abs(file)}">`);
   return rows.join("\n");
+}
+
+function pageMeta(page, lang) {
+  const d = DICT[lang] && DICT[lang].meta;
+  const id = page.article ? page.page + ":" + page.article : page.page;
+  const m = d && d[id];
+  return {
+    title: (lang !== "en" && m && m.title) || page.title,
+    desc: (lang !== "en" && m && m.desc) || page.desc
+  };
 }
 
 function toolsMenu() {
@@ -112,7 +182,7 @@ function toolsMenu() {
   }).join("\n");
 }
 
-function header(active) {
+function header(active, lang, file) {
   const cat = (id, href, key, label) =>
     `          <a href="${href}"${active === id ? ' class="on" aria-current="page"' : ""} data-i18n="${key}">${esc(label)}</a>`;
   return `<header class="top">
@@ -136,9 +206,9 @@ ${toolsMenu()}
         <a class="navlink" href="blog.html" data-i18n="nav.guides">Guides</a>
         <a class="navlink" href="contact.html" data-i18n="nav.contact">Contact</a>
         <div class="lang">
-          <button class="langbtn" id="langbtn" type="button" aria-expanded="false" aria-haspopup="listbox" aria-controls="langmenu" aria-label="Language"><span aria-hidden="true">&#127760;</span> <span id="langlabel">English</span> <span aria-hidden="true">▾</span></button>
-          <ul class="langmenu" id="langmenu" role="listbox" aria-label="Language">
-${LANGS.map((l) => `            <li role="none"><a role="option" aria-selected="${l === "en"}" hreflang="${l}" lang="${l}" href="${l === "en" ? "?lang=en" : "?lang=" + l}">${LANG_LABEL[l]}</a></li>`).join("\n")}
+          <button class="langbtn" id="langbtn" type="button" aria-expanded="false" aria-haspopup="listbox" aria-controls="langmenu" aria-label="${esc(uiText(lang, "nav.language"))}"><span aria-hidden="true">&#127760;</span> <span id="langlabel">${esc(LANG_LABEL[lang])}</span> <span aria-hidden="true">▾</span></button>
+          <ul class="langmenu" id="langmenu" role="listbox" aria-label="${esc(uiText(lang, "nav.language"))}">
+${LANGS.map((l) => `            <li role="none"><a role="option" aria-selected="${l === lang}"${l === lang ? ' class="cur"' : ""} hreflang="${l}" lang="${l}"${RTL.indexOf(l) > -1 ? ' dir="rtl"' : ""} href="${relTo(lang, l, file)}">${esc(LANG_LABEL[l])}</a></li>`).join("\n")}
           </ul>
         </div>
       </div>
@@ -147,12 +217,12 @@ ${LANGS.map((l) => `            <li role="none"><a role="option" aria-selected="
 </header>`;
 }
 
-function sidebar(groupId, withAd) {
+function sidebar(groupId, withAd, lang) {
   const g = groups.filter((x) => x.id === groupId)[0] || groups[0];
   const links = g.items.slice(0, 12).map((it) =>
     `        <a href="${it.href}" data-i18n="${it.key}">${esc(it.label)}</a>`).join("\n");
   const ad = withAd
-    ? `    <div class="ad" aria-label="Advertisement">
+    ? `    <div class="ad" aria-label="${esc(uiText(lang, "ad.label"))}">
       <!-- AdSense: paste the ad unit here. The 300x250 box is reserved so layout does not shift. -->
       <div class="ad-slot ad-rectangle"><span data-i18n="ad.label">Advertisement</span></div>
     </div>`
@@ -176,102 +246,206 @@ function crumbs(list) {
   return `<nav class="crumb" aria-label="Breadcrumb">${parts.join(" / ")}</nav>`;
 }
 
-function leaderboard() {
-  return `<div class="ad" aria-label="Advertisement">
+/* Breadcrumb labels are written as plain English in the page modules, so they
+   are translated here: known labels through the dictionary, a guide's own
+   headline through its language pack. */
+function localizeCrumbs(list, lang, post) {
+  if (!list || lang === "en") return list;
+  return list.map((c) => {
+    if (post && c[0] === post.title) return [postText(post, lang, "title"), c[1]];
+    const key = EN_TO_KEY[c[0]];
+    return [key ? uiText(lang, key) : c[0], c[1]];
+  });
+}
+
+function leaderboard(lang) {
+  return `<div class="ad" aria-label="${esc(uiText(lang, "ad.label"))}">
       <!-- AdSense: paste the responsive/728x90 ad unit inside this fixed-height slot. -->
       <div class="ad-slot ad-leaderboard"><span data-i18n="ad.label">Advertisement</span></div>
     </div>`;
 }
 
-function ldGraph(page) {
+function ldGraph(page, lang, meta, crumbList) {
+  const url = abs(langFile(page.file, lang));
   const graph = [];
   graph.push({
     "@type": "WebPage",
-    "@id": abs(page.file) + "#webpage",
-    url: abs(page.file),
-    name: page.title,
-    description: page.desc,
-    inLanguage: "en",
+    "@id": url + "#webpage",
+    url: url,
+    name: meta.title,
+    description: meta.desc,
+    inLanguage: lang,
     isPartOf: { "@id": SITE + "#website" }
   });
   if (page.file === "index.html") {
     graph.push({
       "@type": "WebSite",
       "@id": SITE + "#website",
-      url: SITE,
+      url: url,
       name: "CalculatorPro",
-      description: "Free online calculators for mortgages, loans, health, math and everyday tasks.",
-      inLanguage: "en"
+      description: meta.desc,
+      inLanguage: lang
     });
   }
-  if (page.crumbs && page.crumbs.length > 1) {
+  if (crumbList && crumbList.length > 1) {
     graph.push({
       "@type": "BreadcrumbList",
-      "@id": abs(page.file) + "#breadcrumb",
-      itemListElement: page.crumbs.map((c, i) => ({
+      "@id": url + "#breadcrumb",
+      itemListElement: crumbList.map((c, i) => ({
         "@type": "ListItem",
         position: i + 1,
         name: c[0],
-        item: c[1] ? abs(c[1]) : abs(page.file)
+        item: c[1] ? abs(langFile(c[1], lang)) : url
       }))
     });
   }
-  (page.jsonld || []).forEach((n) => graph.push(n));
+  const extra = page.jsonld ? (typeof page.jsonld === "function" ? page.jsonld(lang) : page.jsonld) : [];
+  extra.forEach((n) => graph.push(n));
   return JSON.stringify({ "@context": "https://schema.org", "@graph": graph }, null, 2);
 }
 
-function render(page) {
+/* Every data-i18n element in the markup is a text-only element whose English
+   fallback sits between its tags (tools/check-i18n.mjs verifies this stays
+   true), so the translation is a straight text replacement. Elements whose key
+   has no translation are left alone and counted, and the build fails if any are
+   left, so a page can never ship with a half-baked translation. */
+const I18N_EL = /<([a-zA-Z][a-zA-Z0-9]*)([^>]*\sdata-i18n="([^"]+)"[^>]*)>([^<]*)<\/\1>/g;
+
+function bakeText(html, lang) {
+  let baked = 0;
+  const skipped = [];
+  const out = html.replace(I18N_EL, (m, tag, attrs, key, text) => {
+    const v = DICT[lang] && DICT[lang].ui ? DICT[lang].ui[key] : null;
+    if (v == null || v === "") {
+      skipped.push(key);
+      return m;
+    }
+    baked++;
+    return `<${tag}${attrs}>${esc(v)}</${tag}>`;
+  });
+  return { html: out, baked: baked, skipped: skipped };
+}
+
+/* ---------------- content bodies that change per language ---------------- */
+function ctaBlock() {
+  return `<div class="callout">
+        <strong data-i18n="blog.tryTools">Put the numbers to work:</strong>
+        <a href="index.html" data-i18n="blog.ctaMortgage">Mortgage calculator</a> &middot;
+        <a href="extra-payment-calculator.html" data-i18n="blog.ctaExtra">Extra payment calculator</a> &middot;
+        <a href="rent-vs-buy-calculator.html" data-i18n="blog.ctaRent">Rent vs. buy calculator</a> &middot;
+        <a href="dti-calculator.html" data-i18n="blog.ctaDti">Debt-to-income calculator</a> &middot;
+        <a href="home-affordability-calculator.html" data-i18n="blog.ctaAfford">Home affordability calculator</a>
+      </div>`;
+}
+
+function relatedBlock(slug, lang) {
+  const others = posts.filter((p) => p.slug !== slug).slice(0, 4);
+  return `<div class="rel">
+        <h2 data-i18n="blog.related">Related guides</h2>
+        <ul>
+${others.map((p) => `          <li><a href="blog-${p.slug}.html">${esc(postText(p, lang, "title"))}</a></li>`).join("\n")}
+        </ul>
+      </div>`;
+}
+
+function articleBody(post, lang) {
+  return `<p class="meta"><span data-i18n="blog.by">By</span> ${esc(post.author || AUTHOR)} &middot; <time datetime="${post.date}" data-article-date>${esc(postText(post, lang, "date"))}</time></p>
+      <article class="article" id="article-body">
+${postText(post, lang, "body")}
+      </article>
+      ${ctaBlock()}
+      ${relatedBlock(post.slug, lang)}`;
+}
+
+function blogIndexBody(lang) {
+  return `<p data-i18n="blog.lead">${esc(uiText(lang, "blog.lead"))}</p>
+      <div class="posts">
+${posts.map((p) => `        <div class="post">
+          <h2><a href="blog-${p.slug}.html">${esc(postText(p, lang, "title"))}</a></h2>
+          <p class="meta"><time datetime="${p.date}">${esc(postText(p, lang, "date"))}</time></p>
+          <p>${esc(postText(p, lang, "desc"))}</p>
+          <a href="blog-${p.slug}.html" data-i18n="blog.readMore">Read the guide</a>
+        </div>`).join("\n")}
+      </div>`;
+}
+
+function sitemapBody(lang) {
+  const section = (title, links) => `<h2>${esc(title)}</h2>\n<ul>\n${links.map((l) => `  <li><a href="${l[1]}">${esc(l[0])}</a></li>`).join("\n")}\n</ul>`;
+  const calcLinks = groups.filter((g) => g.id !== "guides").flatMap((g) => g.items.map((it) => [uiText(lang, it.key), it.href]));
+  return `<div class="txt">
+      <p data-i18n="sitemap.lead">${esc(uiText(lang, "sitemap.lead"))}</p>
+      ${section(uiText(lang, "sitemap.h2Home"), [[uiText(lang, "common.home"), "index.html"], [uiText(lang, "grp.financial"), "index.html"], [uiText(lang, "h1.fitness"), "fitness-and-health.html"], [uiText(lang, "h1.math"), "math-calculator.html"], [uiText(lang, "h1.other"), "other-calculator.html"]])}
+      ${section(uiText(lang, "sitemap.h2Calcs"), calcLinks)}
+      ${section(uiText(lang, "h1.blog"), [[uiText(lang, "tool.blog"), "blog.html"]].concat(posts.map((p) => [postText(p, lang, "title"), `blog-${p.slug}.html`])))}
+      ${section(uiText(lang, "sitemap.h2Info"), [[uiText(lang, "h1.about"), "about.html"], [uiText(lang, "h1.contact"), "contact.html"], [uiText(lang, "h1.privacy"), "privacy.html"], [uiText(lang, "h1.terms"), "terms.html"]])}
+    </div>`;
+}
+
+function bodyFor(page, lang) {
+  if (page._post) return articleBody(page._post, lang);
+  if (page.page === "blog") return blogIndexBody(lang);
+  if (page.page === "sitemap") return sitemapBody(lang);
+  return page.body;
+}
+
+/* ---------------- render ---------------- */
+function render(page, lang) {
   const active = page.nav || "none";
   const ads = page.ads || {};
-  const bodyTop = page.body || "";
+  const meta = pageMeta(page, lang);
+  const crumbList = localizeCrumbs(page.crumbs, lang, page._post);
+  const bodyTop = bodyFor(page, lang);
   const side = page.noSidebar ? "" : `<div class="cols">
     <main id="main">
-${ads.leaderboard ? leaderboard() : ""}
+${ads.leaderboard ? leaderboard(lang) : ""}
 ${bodyTop}
     </main>
-${sidebar(page.group || "fin", ads.sidebar !== false)}
+${sidebar(page.group || "fin", ads.sidebar !== false, lang)}
   </div>`;
   const inner = page.noLayout
     ? bodyTop
     : page.noSidebar
     ? `<div class="cols"><main id="main">
-${ads.leaderboard ? leaderboard() : ""}
+${ads.leaderboard ? leaderboard(lang) : ""}
 ${bodyTop}
     </main></div>`
     : side;
 
-  return `<!DOCTYPE html>
-<html lang="en">
+  const h1 = page.article ? esc(postText(page._post, lang, "title")) : page.h1;
+  const url = abs(langFile(page.file, lang));
+
+  const html = `<!DOCTYPE html>
+<html lang="${lang}" dir="${RTL.indexOf(lang) > -1 ? "rtl" : "ltr"}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(page.title)}</title>
-<meta name="description" content="${esc(page.desc)}">
-    <link rel="canonical" id="canonical" href="${abs(page.file)}">
+<title>${esc(meta.title)}</title>
+<meta name="description" content="${esc(meta.desc)}">
+    <link rel="canonical" id="canonical" href="${url}">
 ${alternates(page.file)}
     <meta property="og:type" content="${page.article ? "article" : "website"}">
     <meta property="og:site_name" content="CalculatorPro">
-    <meta property="og:title" content="${esc(page.title)}">
-    <meta property="og:description" content="${esc(page.desc)}">
-    <meta property="og:url" id="ogurl" content="${abs(page.file)}">
-    <meta property="og:locale" content="${OG_LOCALE.en}">
+    <meta property="og:title" content="${esc(meta.title)}">
+    <meta property="og:description" content="${esc(meta.desc)}">
+    <meta property="og:url" id="ogurl" content="${url}">
+    <meta property="og:locale" content="${OG_LOCALE[lang]}">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="${esc(page.title)}">
-    <meta name="twitter:description" content="${esc(page.desc)}">
+    <meta name="twitter:title" content="${esc(meta.title)}">
+    <meta name="twitter:description" content="${esc(meta.desc)}">
     <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23003366'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='%2366cc33' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
-    <link rel="stylesheet" href="${CSS_VER}">
+    <link rel="stylesheet" href="${up(lang)}${CSS_VER}">
 ${page.headExtra || ""}
-    <script src="${BOOT_VER}"${page.dict ? ` data-extra="${page.dict}"` : ""} data-dicts="${dictVers(page.dict)}"></script>
+    <script src="${up(lang)}${BOOT_VER}"${page.dict ? ` data-extra="${page.dict}"` : ""} data-dicts="${dictVers(page.dict)}"></script>
     <script id="ld" type="application/ld+json">
-${ldGraph(page)}
+${ldGraph(page, lang, meta, crumbList)}
     </script>
 </head>
 <body data-page="${page.page}"${page.article ? ` data-article="${page.article}"` : ""}>
-${header(active)}
+${header(active, lang, page.file)}
 <div class="w">
-${page.page === "index" ? "" : crumbs(page.crumbs)}
-${page.h1 ? `  <div class="hd"><h1${page.article ? ' id="article-title"' : ""}${!page.article && H1_KEYS[page.page] ? ` data-i18n="${H1_KEYS[page.page]}"` : ""}>${page.h1}</h1>${page.print ? '<a href="#" onclick="print();return false" data-i18n="common.print">Print</a>' : ""}</div>` : ""}
+${page.page === "index" ? "" : crumbs(crumbList)}
+${page.h1 || page.article ? `  <div class="hd"><h1${page.article ? ' id="article-title"' : ""}${!page.article && H1_KEYS[page.page] ? ` data-i18n="${H1_KEYS[page.page]}"` : ""}>${h1}</h1>${page.print ? '<a href="#" onclick="print();return false" data-i18n="common.print">Print</a>' : ""}</div>` : ""}
 ${inner}
 </div>
 <footer>
@@ -289,17 +463,21 @@ ${inner}
   </div>
   <div class="fmeta" data-i18n="footer.copyright">&copy; 2026 CalculatorPro. Estimates only &mdash; not financial advice.</div>
 </footer>
-<script src="${I18N_VER}" defer></script>
+<script src="${up(lang)}${I18N_VER}" defer></script>
 ${page.script ? `<script>\n${page.script}\n</script>` : ""}
 <!-- GoatCounter: cookieless pageview counts, no personal data stored.
-     count.js sends location.pathname + location.search by default, so ?lang=de
-     would count as its own page. Language is a display setting, not a page, so
-     the query string is dropped before the count is sent. -->
+     count.js sends location.pathname + location.search by default. Each
+     language is its own page (/de/privacy.html), and the query string is
+     dropped so tracking parameters such as ?utm_source or ?fbclid do not
+     invent extra pages. -->
 <script>window.goatcounter = { path: function (p) { return p.split("?")[0].split("#")[0] } };</script>
 <script data-goatcounter="https://yesno.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
 `;
+
+  if (lang === "en") return { html: html, baked: 0, skipped: [] };
+  return bakeText(html, lang);
 }
 
 /* ---------------- load content ---------------- */
@@ -319,57 +497,30 @@ const posts = await loadDir(path.join(ROOT, "content", "blog"));
 posts.sort((a, b) => (a.date < b.date ? 1 : -1));
 
 /* ---------------- blog index + posts ---------------- */
-function relatedBlock(slug) {
-  const others = posts.filter((p) => p.slug !== slug).slice(0, 4);
-  return `<div class="rel">
-        <h2 data-i18n="blog.related">Related guides</h2>
-        <ul>
-${others.map((p) => `          <li><a href="blog-${p.slug}.html">${esc(p.title)}</a></li>`).join("\n")}
-        </ul>
-      </div>`;
-}
-
-function ctaBlock() {
-  return `<div class="callout">
-        <strong data-i18n="blog.tryTools">Put the numbers to work:</strong>
-        <a href="index.html" data-i18n="blog.ctaMortgage">Mortgage calculator</a> &middot;
-        <a href="extra-payment-calculator.html" data-i18n="blog.ctaExtra">Extra payment calculator</a> &middot;
-        <a href="rent-vs-buy-calculator.html" data-i18n="blog.ctaRent">Rent vs. buy calculator</a> &middot;
-        <a href="dti-calculator.html" data-i18n="blog.ctaDti">Debt-to-income calculator</a> &middot;
-        <a href="home-affordability-calculator.html" data-i18n="blog.ctaAfford">Home affordability calculator</a>
-      </div>`;
-}
-
 const blogPages = posts.map((p) => ({
   file: `blog-${p.slug}.html`,
   page: "blog-post",
   article: p.slug,
+  _post: p,
   dict: "blog",
   title: `${p.title} | CalculatorPro`,
   desc: p.desc,
-  h1: esc(p.title),
   crumbs: [["Home", "index.html"], ["Guides", "blog.html"], [p.title, null]],
   nav: "none",
   group: "fin",
   ads: { leaderboard: false, sidebar: true },
-  body: `<p class="meta"><span data-i18n="blog.by">By</span> ${esc(p.author || AUTHOR)} &middot; <time datetime="${p.date}" data-article-date>${esc(p.dateLabel || p.date)}</time></p>
-      <article class="article" id="article-body">
-${p.body}
-      </article>
-      ${ctaBlock()}
-      ${relatedBlock(p.slug)}`,
-  jsonld: [{
+  jsonld: (lang) => [{
     "@type": "Article",
-    "@id": `${abs("blog-" + p.slug + ".html")}#article`,
-    headline: p.title,
-    description: p.desc,
+    "@id": abs(langFile(`blog-${p.slug}.html`, lang)) + "#article",
+    headline: postText(p, lang, "title"),
+    description: postText(p, lang, "desc"),
     datePublished: p.date,
     dateModified: p.date,
-    inLanguage: "en",
+    inLanguage: lang,
     author: { "@type": "Organization", name: p.author || AUTHOR },
     publisher: { "@type": "Organization", name: "CalculatorPro", url: SITE },
-    mainEntityOfPage: { "@id": abs("blog-" + p.slug + ".html") + "#webpage" },
-    articleSection: p.section || "Mortgage guides"
+    mainEntityOfPage: { "@id": abs(langFile(`blog-${p.slug}.html`, lang)) + "#webpage" },
+    articleSection: lang === "en" ? (p.section || "Mortgage guides") : uiText(lang, "tool.blog")
   }]
 }));
 
@@ -383,37 +534,21 @@ const blogIndex = {
   nav: "none",
   group: "fin",
   ads: { leaderboard: true, sidebar: true },
-  body: `<p data-i18n="blog.lead">Ten short, practical guides to the numbers behind a home purchase. Each one links to the calculator that does the arithmetic for you.</p>
-      <div class="posts">
-${posts.map((p) => `        <div class="post">
-          <h2><a href="blog-${p.slug}.html">${esc(p.title)}</a></h2>
-          <p class="meta"><time datetime="${p.date}">${esc(p.dateLabel || p.date)}</time></p>
-          <p>${esc(p.desc)}</p>
-          <a href="blog-${p.slug}.html" data-i18n="blog.readMore">Read the guide</a>
-        </div>`).join("\n")}
-      </div>`,
-  jsonld: [{
+  jsonld: (lang) => [{
     "@type": "CollectionPage",
-    "@id": abs("blog.html") + "#collection",
-    name: "Mortgage and money guides",
-    description: "Practical guides on mortgage payments and home buying numbers.",
-    inLanguage: "en",
-    hasPart: posts.map((p) => ({ "@type": "Article", headline: p.title, url: abs("blog-" + p.slug + ".html") }))
+    "@id": abs(langFile("blog.html", lang)) + "#collection",
+    name: lang === "en" ? "Mortgage and money guides" : uiText(lang, "tool.blog"),
+    description: pageMeta(blogIndex, lang).desc,
+    inLanguage: lang,
+    hasPart: posts.map((p) => ({
+      "@type": "Article",
+      headline: postText(p, lang, "title"),
+      url: abs(langFile(`blog-${p.slug}.html`, lang))
+    }))
   }]
 };
 
 /* ---------------- sitemap page ---------------- */
-function sitemapBody() {
-  const section = (title, links) => `<h2>${esc(title)}</h2>\n<ul>\n${links.map((l) => `  <li><a href="${l[1]}">${esc(l[0])}</a></li>`).join("\n")}\n</ul>`;
-  const calcLinks = groups.filter((g) => g.id !== "guides").flatMap((g) => g.items.map((it) => [it.label, it.href]));
-  return `<div class="txt">
-      <p data-i18n="sitemap.lead">Every public page on CalculatorPro, in one place.</p>
-      ${section("Home and categories", [["Home", "index.html"], ["Financial calculators", "index.html"], ["Fitness and health calculators", "fitness-and-health.html"], ["Math calculators", "math-calculator.html"], ["Other calculators", "other-calculator.html"]])}
-      ${section("Calculators", calcLinks)}
-      ${section("Guides", [["All guides", "blog.html"]].concat(posts.map((p) => [p.title, `blog-${p.slug}.html`])))}
-      ${section("Information", [["About us", "about.html"], ["Contact", "contact.html"], ["Privacy policy", "privacy.html"], ["Terms of use", "terms.html"]])}
-    </div>`;
-}
 const sitemapPage = {
   file: "sitemap.html",
   page: "sitemap",
@@ -423,33 +558,59 @@ const sitemapPage = {
   crumbs: [["Home", "index.html"], ["Sitemap", null]],
   nav: "none",
   group: "guides",
-  ads: { sidebar: false },
-  body: sitemapBody()
+  ads: { sidebar: false }
 };
 
 /* ---------------- write ---------------- */
 const all = [...pages, ...blogPages, sitemapPage, blogIndex];
 all.sort((a, b) => a.file.localeCompare(b.file));
 
-for (const page of all) {
-  fs.writeFileSync(path.join(ROOT, page.file), render(page), "utf8");
+let totalBaked = 0;
+const missing = [];
+for (const lang of LANGS) {
+  for (const page of all) {
+    const outFile = path.join(ROOT, langFile(page.file, lang));
+    fs.mkdirSync(path.dirname(outFile), { recursive: true });
+    const out = render(page, lang);
+    fs.writeFileSync(outFile, out.html, "utf8");
+    totalBaked += out.baked;
+    out.skipped.forEach((k) => missing.push(`${lang}/${page.file} ${k}`));
+  }
 }
 
-const xmlUrls = all.map((p) => {
-  const alt = LANGS.map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${l === "en" ? abs(p.file) : abs(p.file) + "?lang=" + l}"/>`).join("\n");
-  return `  <url>
-    <loc>${abs(p.file)}</loc>
+if (missing.length) {
+  console.error(`Missing translations, nothing was written:\n  ${missing.slice(0, 20).join("\n  ")}`);
+  process.exit(1);
+}
+
+/* One sitemap per language, each listing that language's pages with every
+   language version as an alternate, plus a sitemap index that points at them all. */
+const smUrl = (file, lang) => abs(langFile(file, lang));
+for (const lang of LANGS) {
+  const urls = all.map((p) => {
+    const alt = LANGS.map((l) =>
+      `    <xhtml:link rel="alternate" hreflang="${l}" href="${smUrl(p.file, l)}"/>`).join("\n");
+    return `  <url>
+    <loc>${smUrl(p.file, lang)}</loc>
     <lastmod>${TODAY}</lastmod>
 ${alt}
     <xhtml:link rel="alternate" hreflang="x-default" href="${abs(p.file)}"/>
   </url>`;
-}).join("\n");
+  }).join("\n");
+
+  fs.writeFileSync(path.join(ROOT, `sitemap-${lang}.xml`),
+    `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${urls}
+</urlset>
+`, "utf8");
+}
 
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"),
   `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${xmlUrls}
-</urlset>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${LANGS.map((l) => `  <sitemap>\n    <loc>${abs("sitemap-" + l + ".xml")}</loc>\n    <lastmod>${TODAY}</lastmod>\n  </sitemap>`).join("\n")}
+</sitemapindex>
 `, "utf8");
 
 fs.writeFileSync(path.join(ROOT, "robots.txt"),
@@ -464,4 +625,7 @@ Sitemap: ${SITE}sitemap.xml
 
 fs.writeFileSync(path.join(ROOT, INDEXNOW_KEY + ".txt"), INDEXNOW_KEY, "utf8");
 
-console.log(`Built ${all.length} pages (${posts.length} guides), sitemap.xml, robots.txt, ${INDEXNOW_KEY}.txt`);
+console.log(
+  `Built ${all.length * LANGS.length} pages (${all.length} pages x ${LANGS.length} languages, ${posts.length} guides, ` +
+  `${totalBaked} strings baked in), sitemap.xml + ${LANGS.length} language sitemaps, robots.txt, ${INDEXNOW_KEY}.txt`
+);

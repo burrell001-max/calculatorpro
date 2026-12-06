@@ -81,8 +81,9 @@ regressions as readily as intended changes.
 node tools/serve.mjs 8123
 ```
 
-Then open <http://127.0.0.1:8123/>. Query parameters such as
-`index.html?c=loan` and `?lang=es` work exactly as they do in production.
+Then open <http://127.0.0.1:8123/>. The tree is exactly the deployed one, so
+`index.html?c=loan` and the language directories (`/de/privacy.html`) behave as
+they do in production.
 
 ## Localization
 
@@ -94,18 +95,28 @@ Six languages: English, Spanish, French, German, Portuguese and Arabic (RTL).
 | `i18n/calc-<lang>.js` | strings used by calculator scripts via `T()` |
 | `i18n/blog-<lang>.js` | translated article bodies, loaded only on article pages |
 
-`i18n-boot.js` runs synchronously in `<head>`, reads `?lang=`, then
-`localStorage`, then the browser language, sets `<html lang dir>` and loads the
-dictionary before first paint, so translated pages never flash English.
-`i18n.js` applies strings, updates the title, description, Open Graph tags,
-canonical URL and JSON-LD `inLanguage`, and builds the language menu.
+Every page exists once per language. `tools/build.mjs` bakes the translated
+text into the HTML — English at the repository root, the other five in `es/`,
+`fr/`, `de/`, `pt/` and `ar/` — so a crawler, or a browser with JavaScript
+off, reads the translation itself. Each page carries the full `hreflang` block
+(including `x-default` to English), its own canonical URL and
+`<html lang dir>`, the language menu links to the sibling page, and
+`sitemap-<lang>.xml` lists that language's pages with every alternate
+(`sitemap.xml` is the index over them).
+
+`i18n-boot.js` runs synchronously in `<head>` and takes the page language from
+the baked `<html lang>`; a `?lang=` parameter is still honoured for older
+shared links by loading that pack and re-translating the page in place.
+`i18n.js` keeps the title, canonical URL and JSON-LD `inLanguage` in step with
+the language in use and points the language menu at the real pages.
 
 Arabic sets `dir="rtl"`; layout rules are written with logical properties so
 the whole site mirrors.
 
-To add a language: add it to `SUPPORTED` in `i18n-boot.js` and in
-`content/calculators.mjs`, create the three `i18n/*-xx.js` files from the
-English masters, rebuild, and run `node tools/check-i18n.mjs`.
+To add a language: add it to `LANGS` in `content/calculators.mjs` and to
+`SUPPORTED` in `i18n-boot.js` and `i18n.js`, create the three `i18n/*-xx.js`
+files from the English masters, rebuild (which writes the new language
+directory and its sitemap), and run `node tools/check-i18n.mjs`.
 
 ## Advertising
 

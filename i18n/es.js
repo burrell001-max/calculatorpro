@@ -300,7 +300,7 @@ window.I18N = {
     "privacy.h2Collect": "Información que sí recogemos",
     "privacy.h2Contact": "Contacto",
     "privacy.h2Cookies": "Cookies",
-    "privacy.h2Local": "Preferencia de idioma",
+    "privacy.h2Local": "Idioma",
     "privacy.h2Rights": "Tus derechos",
     "privacy.h2Third": "Terceros",
     "privacy.linkContact": "Página de contacto",
@@ -312,7 +312,7 @@ window.I18N = {
     "privacy.pCollect": "No pedimos nombres, direcciones de correo ni datos de pago para usar el sitio. Las páginas se sirven desde GitHub Pages, que puede guardar registros técnicos estándar como la dirección IP, el tipo de navegador y la URL solicitada por seguridad y fiabilidad. Si nos escribes un correo, conservamos ese mensaje para poder responderte.",
     "privacy.pContact": "Puedes enviar preguntas sobre esta política o una solicitud de datos a través de la página de contacto o por correo a",
     "privacy.pCookies": "CalculatorPro no instala cookies. El único script de terceros de la página es el contador de visitas GoatCounter que se describe más abajo, y tampoco instala ninguna, así que nada instala ni lee cookies mientras usas el sitio.",
-    "privacy.pLocal": "El idioma que eliges se guarda en el almacenamiento local de tu navegador con una única clave para que el sitio se abra en ese idioma la próxima vez. Nunca sale de tu dispositivo, no contiene datos personales y puedes borrarlo cuando quieras desde la configuración de tu navegador. Elegir un idioma también añade un parámetro ?lang= a la dirección de la página.",
+    "privacy.pLocal": "Cada traducción tiene su propia dirección: el inglés en la raíz y el español, el francés, el alemán, el portugués y el árabe en /es/, /fr/, /de/, /pt/ y /ar/. El idioma que eliges forma parte de la propia dirección, así que el sitio no guarda tu elección en el navegador ni nada sobre tu idioma te acompaña. Puedes cambiarlo en cualquier momento desde el menú de la cabecera.",
     "privacy.pRights": "Según dónde vivas, puedes tener derecho a acceder, corregir o eliminar los datos personales que tengamos, a oponerte al tratamiento y a retirar el consentimiento. Como casi no guardamos nada, la mayoría de las solicitudes se responden de inmediato. Escríbenos y responderemos en el plazo que permita la ley, normalmente 30 días. También tienes derecho a reclamar ante tu autoridad de protección de datos.",
     "privacy.pThird": "El sitio está alojado en GitHub Pages y los enlaces a otros sitios se ofrecen como referencia; sus prácticas de privacidad son propias. Aparte de GitHub Pages y del contador de visitas GoatCounter que se carga desde gc.zgo.at, hoy no hay ningún otro servicio de terceros integrado en las páginas.",
     "privacy.updated": "Última actualización: 6 de diciembre de 2026",
@@ -352,6 +352,9 @@ window.I18N = {
     "rentbuy.thYear": "Año",
     "rentbuy.years": "Años a comparar",
     "sitemap.lead": "Todas las páginas públicas de CalculatorPro, en un solo lugar.",
+    "sitemap.h2Info": "Información",
+    "sitemap.h2Calcs": "Calculadoras",
+    "sitemap.h2Home": "Inicio y categorías",
     "terms.h2Account": "Sin cuenta y sin garantías",
     "terms.h2Ads": "Publicidad",
     "terms.h2Changes": "Cambios",
@@ -525,7 +528,7 @@ window.I18N = {
     },
     "privacy": {
       "title": "Política de privacidad | CalculatorPro",
-      "desc": "Cómo trata CalculatorPro tus datos: los cálculos se quedan en el navegador, tu idioma se guarda en el dispositivo, no se instalan cookies y las visitas se cuentan de forma anónima, sin cookies ni datos personales."
+      "desc": "Cómo trata CalculatorPro tus datos: los cálculos se quedan en el navegador, cada idioma tiene su propia dirección, nunca se usan cookies y las visitas se cuentan de forma anónima, sin cookies ni datos personales."
     },
     "rent-vs-buy": {
       "title": "Calculadora de alquilar o comprar | CalculatorPro",

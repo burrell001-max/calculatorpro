@@ -43,6 +43,9 @@ export const ui = {
   "blog.ctaAfford": "Home affordability calculator",
 
   "sitemap.lead": "Every public page on CalculatorPro, in one place.",
+  "sitemap.h2Home": "Home and categories",
+  "sitemap.h2Calcs": "Calculators",
+  "sitemap.h2Info": "Information",
 
   "h1.contact": "Contact Us",
   "h1.about": "About Us",

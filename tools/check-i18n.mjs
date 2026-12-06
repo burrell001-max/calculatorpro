@@ -3,6 +3,9 @@
    2. (when present) every language dictionary has exactly the English key set
    3. calc dictionaries have the same keys as i18n/calc-en.js
    4. blog packs exist for every article slug and have non-trivial bodies
+   5. every language directory holds a real page per English page, with the
+      translation baked into the markup, its own canonical URL and the full
+      hreflang block
    Run: node tools/check-i18n.mjs */
 import fs from "node:fs";
 import path from "node:path";
@@ -88,6 +91,44 @@ for (const lang of LANGS) {
     else console.log(`${lang}: blog OK (${slugs.length} articles)`);
   }
   if (!errors) console.log(`${lang}: UI + meta OK (${keys.size})`);
+}
+
+/* 5. per-language pages: text baked in, canonical on its own path, hreflang
+   block complete. Compares every data-i18n element with the dictionary value
+   the build should have written into it. */
+const escHtml = (s) => String(s == null ? "" : s)
+  .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const enPages = htmlFiles.slice().sort().join(",");
+for (const lang of LANGS) {
+  const dir = path.join(ROOT, lang);
+  if (!fs.existsSync(dir)) { fail(`no ${lang}/ directory`); continue; }
+  const files = fs.readdirSync(dir).filter((f) => f.endsWith(".html"));
+  if (files.slice().sort().join(",") !== enPages) fail(`${lang}/ does not hold the same pages as the root`);
+  const dict = loadDict(path.join(ROOT, "i18n", lang + ".js"), "I18N");
+  let checked = 0, wrong = 0, tags = 0;
+  for (const f of files) {
+    const html = fs.readFileSync(path.join(dir, f), "utf8");
+    const langAttr = (html.match(/<html lang="([^"]+)"/) || [])[1];
+    if (langAttr !== lang) fail(`${lang}/${f}: <html lang="${langAttr}">`);
+    const canon = (html.match(/<link rel="canonical" id="canonical" href="([^"]+)"/) || [])[1] || "";
+    if (!canon.endsWith("/" + lang + "/" + f)) fail(`${lang}/${f}: canonical is ${canon}`);
+    const alts = (html.match(/rel="alternate" hreflang=/g) || []).length;
+    if (alts !== 7) fail(`${lang}/${f}: ${alts} hreflang links, expected 7`);
+    tags += (html.match(/data-i18n="/g) || []).length;
+    const re = /<([a-zA-Z][a-zA-Z0-9]*)([^>]*\sdata-i18n="([^"]+)"[^>]*)>([^<]*)<\/\1>/g;
+    let m;
+    while ((m = re.exec(html))) {
+      checked++;
+      const want = dict.ui[m[3]];
+      if (want == null) continue;
+      if (m[4] !== escHtml(want)) {
+        wrong++;
+        if (wrong <= 3) fail(`${lang}/${f} ${m[3]} shows "${m[4].slice(0, 48)}"`);
+      }
+    }
+  }
+  if (checked !== tags) fail(`${lang}: ${tags - checked} data-i18n element(s) not matched by the bake check`);
+  console.log(`${lang}: ${files.length} pages, ${checked} baked strings ${wrong ? `(${wrong} wrong)` : "(all match the dictionary)"}`);
 }
 
 console.log(errors ? `\n${errors} problem(s) found` : "\nAll localization checks passed");

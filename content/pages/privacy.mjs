@@ -10,8 +10,8 @@ export const ui = {
   "privacy.pCalc": "Everything you type into a calculator is processed on your device by JavaScript. We do not collect, transmit or store your numbers, and there is no account or login.",
   "privacy.h2Collect": "Information we do collect",
   "privacy.pCollect": "We do not ask for names, email addresses or payment details to use the site. The pages are served by GitHub Pages, which may keep standard technical logs such as IP address, browser type and requested URL for security and reliability. If you email us, we keep that message so we can reply.",
-  "privacy.h2Local": "Language preference",
-  "privacy.pLocal": "The language you choose is saved in your browser's local storage under a single key so the site opens in that language next time. It never leaves your device, contains no personal data, and you can clear it at any time through your browser settings. Choosing a language also adds a ?lang= parameter to the page address.",
+  "privacy.h2Local": "Language",
+  "privacy.pLocal": "Every translation has its own address: English at the root, and Spanish, French, German, Portuguese and Arabic under /es/, /fr/, /de/, /pt/ and /ar/. The language you pick is part of the address itself, so the site does not store your choice in your browser and nothing about your language follows you around. You can switch at any time with the menu in the header.",
   "privacy.h2Cookies": "Cookies",
   "privacy.pCookies": "CalculatorPro sets no cookies. The only third-party script on the page is the GoatCounter pageview counter described below, and it sets none either, so nothing sets or reads cookies while you use the site.",
   "privacy.h2Ads": "Advertising",
@@ -35,7 +35,7 @@ export default {
   file: "privacy.html",
   page: "privacy",
   title: "Privacy Policy | CalculatorPro",
-  desc: "How CalculatorPro handles your data: calculations stay in the browser, your language choice stays on your device, cookies are never set, and pageviews are counted anonymously without cookies or personal data.",
+  desc: "How CalculatorPro handles your data: calculations stay in the browser, every language has its own page address, cookies are never set, and pageviews are counted anonymously without cookies or personal data.",
   h1: "Privacy Policy",
   crumbs: [["Home", "index.html"], ["Privacy Policy", null]],
   nav: "none",
@@ -47,8 +47,8 @@ export default {
         <p data-i18n="privacy.pCalc">Everything you type into a calculator is processed on your device by JavaScript. We do not collect, transmit or store your numbers, and there is no account or login.</p>
         <h2 data-i18n="privacy.h2Collect">Information we do collect</h2>
         <p data-i18n="privacy.pCollect">We do not ask for names, email addresses or payment details to use the site. The pages are served by GitHub Pages, which may keep standard technical logs such as IP address, browser type and requested URL for security and reliability. If you email us, we keep that message so we can reply.</p>
-        <h2 data-i18n="privacy.h2Local">Language preference</h2>
-        <p data-i18n="privacy.pLocal">The language you choose is saved in your browser's local storage under a single key so the site opens in that language next time. It never leaves your device, contains no personal data, and you can clear it at any time through your browser settings. Choosing a language also adds a ?lang= parameter to the page address.</p>
+        <h2 data-i18n="privacy.h2Local">Language</h2>
+        <p data-i18n="privacy.pLocal">Every translation has its own address: English at the root, and Spanish, French, German, Portuguese and Arabic under /es/, /fr/, /de/, /pt/ and /ar/. The language you pick is part of the address itself, so the site does not store your choice in your browser and nothing about your language follows you around. You can switch at any time with the menu in the header.</p>
         <h2 data-i18n="privacy.h2Cookies">Cookies</h2>
         <p data-i18n="privacy.pCookies">CalculatorPro sets no cookies. The only third-party script on the page is the GoatCounter pageview counter described below, and it sets none either, so nothing sets or reads cookies while you use the site.</p>
         <h2 data-i18n="privacy.h2Ads">Advertising</h2>

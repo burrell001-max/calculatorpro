@@ -35,10 +35,12 @@ sent from the page itself.
    (The existing HTML-tag method also works — paste the meta tag into
    `tools/build.mjs` in the `<head>` block so it survives rebuilds.)
 3. Submit `sitemap.xml`, then use URL Inspection on `index.html` and request
-   indexing for the four new mortgage tools and the blog index.
-4. Check the "Page indexing" report after a week: translated URLs (`?lang=es`
-   etc.) are alternates, not separate pages, so the English URL should be the
-   indexed canonical for each page.
+   indexing for the four new mortgage tools and the blog index. `sitemap.xml`
+   is an index over `sitemap-en.xml` … `sitemap-ar.xml`; each lists that
+   language's pages with every alternate.
+4. Check the "Page indexing" report after a week: every translated page
+   (`/de/privacy.html` etc.) is a real page with its own canonical and the full
+   hreflang block, so its own URL should be the indexed one.
 
 ## 3. Bing Webmaster Tools and IndexNow
 

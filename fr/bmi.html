@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Calculateur d'IMC | CalculatorPro</title>
+<meta name="description" content="Calculez l'indice de masse corporelle en unités américaines ou métriques, avec les catégories standard et la plage de poids santé pour votre taille.">
+    <link rel="canonical" id="canonical" href="https://burrell001-max.github.io/calculatorpro/fr/bmi.html">
+    <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/calculatorpro/bmi.html">
+    <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/calculatorpro/es/bmi.html">
+    <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/calculatorpro/fr/bmi.html">
+    <link rel="alternate" hreflang="de" href="https://burrell001-max.github.io/calculatorpro/de/bmi.html">
+    <link rel="alternate" hreflang="pt" href="https://burrell001-max.github.io/calculatorpro/pt/bmi.html">
+    <link rel="alternate" hreflang="ar" href="https://burrell001-max.github.io/calculatorpro/ar/bmi.html">
+    <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/calculatorpro/bmi.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="CalculatorPro">
+    <meta property="og:title" content="Calculateur d'IMC | CalculatorPro">
+    <meta property="og:description" content="Calculez l'indice de masse corporelle en unités américaines ou métriques, avec les catégories standard et la plage de poids santé pour votre taille.">
+    <meta property="og:url" id="ogurl" content="https://burrell001-max.github.io/calculatorpro/fr/bmi.html">
+    <meta property="og:locale" content="fr_FR">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Calculateur d'IMC | CalculatorPro">
+    <meta name="twitter:description" content="Calculez l'indice de masse corporelle en unités américaines ou métriques, avec les catégories standard et la plage de poids santé pour votre taille.">
+    <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23003366'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='%2366cc33' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="../style.css?v=51e1d9c9d2">
+
+    <script src="../i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:78f325ea8d,calc-es:0bdd708fd4,fr:208858e1d2,calc-fr:06360f4086,de:b08dc61ddd,calc-de:e6f7ea8520,pt:11732504fe,calc-pt:8cafd192f9,ar:6c9b908c5d,calc-ar:c4bd91d5fd"></script>
+    <script id="ld" type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://burrell001-max.github.io/calculatorpro/fr/bmi.html#webpage",
+      "url": "https://burrell001-max.github.io/calculatorpro/fr/bmi.html",
+      "name": "Calculateur d'IMC | CalculatorPro",
+      "description": "Calculez l'indice de masse corporelle en unités américaines ou métriques, avec les catégories standard et la plage de poids santé pour votre taille.",
+      "inLanguage": "fr",
+      "isPartOf": {
+        "@id": "https://burrell001-max.github.io/calculatorpro/#website"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://burrell001-max.github.io/calculatorpro/fr/bmi.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Accueil",
+          "item": "https://burrell001-max.github.io/calculatorpro/fr/index.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Forme et santé",
+          "item": "https://burrell001-max.github.io/calculatorpro/fr/fitness-and-health.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Calculateur d'IMC",
+          "item": "https://burrell001-max.github.io/calculatorpro/fr/bmi.html"
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://burrell001-max.github.io/calculatorpro/bmi.html#app",
+      "name": "BMI Calculator",
+      "url": "https://burrell001-max.github.io/calculatorpro/bmi.html",
+      "applicationCategory": "HealthApplication",
+      "operatingSystem": "Any",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  ]
+}
+    </script>
+</head>
+<body data-page="bmi">
+<header class="top">
+  <div class="w">
+    <a class="logo" href="index.html">Calculator<span>Pro</span></a>
+    <button class="navtog" id="navtog" type="button" aria-expanded="false" aria-controls="primary-nav" data-i18n="nav.menu">Menu</button>
+    <div class="navwrap" id="primary-nav">
+      <nav class="cats" aria-label="Calculator categories">
+          <a href="index.html" data-i18n="nav.financial">FINANCES</a>
+          <a href="fitness-and-health.html" class="on" aria-current="page" data-i18n="nav.fitness">FORME ET SANTÉ</a>
+          <a href="math-calculator.html" data-i18n="nav.math">MATHÉMATIQUES</a>
+          <a href="other-calculator.html" data-i18n="nav.other">AUTRES</a>
+      </nav>
+      <div class="navutil">
+        <div class="dd">
+          <button class="ddbtn" id="toolsbtn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="toolsmenu"><span data-i18n="nav.tools">Outils</span> <span aria-hidden="true">▾</span></button>
+          <div class="ddmenu" id="toolsmenu" role="menu" aria-label="All calculators">
+        <div class="ddgroup" role="none">
+          <div class="grp" data-i18n="grp.financial">Finances</div>
+          <a role="menuitem" href="index.html" data-i18n="tool.mortgage">Calculateur de crédit immobilier</a>
+          <a role="menuitem" href="extra-payment-calculator.html" data-i18n="tool.extra">Calculateur de remboursement anticipé</a>
+          <a role="menuitem" href="rent-vs-buy-calculator.html" data-i18n="tool.rentbuy">Calculateur louer ou acheter</a>
+          <a role="menuitem" href="dti-calculator.html" data-i18n="tool.dti">Calculateur de taux d'endettement</a>
+          <a role="menuitem" href="home-affordability-calculator.html" data-i18n="tool.afford">Calculateur de capacité d'achat</a>
+          <a role="menuitem" href="calc.html?c=loan" data-i18n="tool.loan">Calculateur de prêt</a>
+          <a role="menuitem" href="calc.html?c=auto" data-i18n="tool.auto">Calculateur de prêt auto</a>
+          <a role="menuitem" href="calc.html?c=interest" data-i18n="tool.interest">Calculateur d'intérêts</a>
+          <a role="menuitem" href="calc.html?c=payment" data-i18n="tool.payment">Calculateur de mensualités</a>
+          <a role="menuitem" href="calc.html?c=amortization" data-i18n="tool.amortization">Calculateur d'amortissement</a>
+          <a role="menuitem" href="calc.html?c=investment" data-i18n="tool.investment">Calculateur d'investissement</a>
+          <a role="menuitem" href="calc.html?c=retirement" data-i18n="tool.retirement">Calculateur de retraite</a>
+          <a role="menuitem" href="calc.html?c=currency" data-i18n="tool.currency">Convertisseur de devises</a>
+          <a role="menuitem" href="calc.html?c=inflation" data-i18n="tool.inflation">Calculateur d'inflation</a>
+          <a role="menuitem" href="calc.html?c=income" data-i18n="tool.income">Calculateur d'impôt sur le revenu</a>
+          <a role="menuitem" href="calc.html?c=salary" data-i18n="tool.salary">Calculateur de salaire</a>
+        </div>
+        <div class="ddgroup" role="none">
+          <div class="grp" data-i18n="grp.fitness">Forme et santé</div>
+          <a role="menuitem" href="bmi.html" data-i18n="tool.bmi">Calculateur d'IMC</a>
+          <a role="menuitem" href="calc.html?c=calorie" data-i18n="tool.calorie">Calculateur de calories</a>
+          <a role="menuitem" href="calc.html?c=bodyfat" data-i18n="tool.bodyfat">Calculateur de masse grasse</a>
+          <a role="menuitem" href="calc.html?c=bmr" data-i18n="tool.bmr">Calculateur de métabolisme de base</a>
+          <a role="menuitem" href="calc.html?c=macro" data-i18n="tool.macro">Calculateur de macronutriments</a>
+          <a role="menuitem" href="calc.html?c=idealweight" data-i18n="tool.idealweight">Calculateur de poids idéal</a>
+          <a role="menuitem" href="calc.html?c=pregnancy" data-i18n="tool.pregnancy">Calculateur de grossesse</a>
+          <a role="menuitem" href="calc.html?c=duedate" data-i18n="tool.duedate">Calculateur de date d'accouchement</a>
+        </div>
+        <div class="ddgroup" role="none">
+          <div class="grp" data-i18n="grp.math">Mathématiques</div>
+          <a role="menuitem" href="calc.html?c=scientific" data-i18n="tool.scientific">Calculatrice scientifique</a>
+          <a role="menuitem" href="calc.html?c=fraction" data-i18n="tool.fraction">Calculateur de fractions</a>
+          <a role="menuitem" href="calc.html?c=percentage" data-i18n="tool.percentage">Calculateur de pourcentages</a>
+          <a role="menuitem" href="calc.html?c=triangle" data-i18n="tool.triangle">Calculateur de triangle</a>
+          <a role="menuitem" href="calc.html?c=volume" data-i18n="tool.volume">Calculateur de volume</a>
+          <a role="menuitem" href="calc.html?c=stddev" data-i18n="tool.stddev">Calculateur d'écart type</a>
+          <a role="menuitem" href="calc.html?c=random" data-i18n="tool.random">Générateur de nombres aléatoires</a>
+        </div>
+        <div class="ddgroup" role="none">
+          <div class="grp" data-i18n="grp.other">Autres</div>
+          <a role="menuitem" href="calc.html?c=age" data-i18n="tool.age">Calculateur d'âge</a>
+          <a role="menuitem" href="calc.html?c=datecalc" data-i18n="tool.datecalc">Calculateur de dates</a>
+          <a role="menuitem" href="calc.html?c=timecalc" data-i18n="tool.timecalc">Calculateur de temps</a>
+          <a role="menuitem" href="calc.html?c=hours" data-i18n="tool.hours">Calculateur d'heures</a>
+          <a role="menuitem" href="calc.html?c=gpa" data-i18n="tool.gpa">Calculateur de moyenne (GPA)</a>
+          <a role="menuitem" href="calc.html?c=grade" data-i18n="tool.grade">Calculateur de notes</a>
+          <a role="menuitem" href="calc.html?c=height" data-i18n="tool.height">Calculateur de taille</a>
+          <a role="menuitem" href="calc.html?c=concrete" data-i18n="tool.concrete">Calculateur de béton</a>
+          <a role="menuitem" href="tip.html" data-i18n="tool.tip">Calculateur de pourboire</a>
+          <a role="menuitem" href="calc.html?c=password" data-i18n="tool.password">Générateur de mot de passe</a>
+        </div>
+        <div class="ddgroup" role="none">
+          <div class="grp" data-i18n="grp.guides">Guides et site</div>
+          <a role="menuitem" href="blog.html" data-i18n="tool.blog">Guides immobiliers</a>
+          <a role="menuitem" href="contact.html" data-i18n="tool.contact">Contact</a>
+          <a role="menuitem" href="about.html" data-i18n="tool.about">À propos</a>
+          <a role="menuitem" href="sitemap.html" data-i18n="tool.sitemap">Plan du site</a>
+        </div>
+          </div>
+        </div>
+        <a class="navlink" href="blog.html" data-i18n="nav.guides">Guides</a>
+        <a class="navlink" href="contact.html" data-i18n="nav.contact">Contact</a>
+        <div class="lang">
+          <button class="langbtn" id="langbtn" type="button" aria-expanded="false" aria-haspopup="listbox" aria-controls="langmenu" aria-label="Langue"><span aria-hidden="true">&#127760;</span> <span id="langlabel">Français</span> <span aria-hidden="true">▾</span></button>
+          <ul class="langmenu" id="langmenu" role="listbox" aria-label="Langue">
+            <li role="none"><a role="option" aria-selected="false" hreflang="en" lang="en" href="../bmi.html">English</a></li>
+            <li role="none"><a role="option" aria-selected="false" hreflang="es" lang="es" href="../es/bmi.html">Español</a></li>
+            <li role="none"><a role="option" aria-selected="true" class="cur" hreflang="fr" lang="fr" href="../fr/bmi.html">Français</a></li>
+            <li role="none"><a role="option" aria-selected="false" hreflang="de" lang="de" href="../de/bmi.html">Deutsch</a></li>
+            <li role="none"><a role="option" aria-selected="false" hreflang="pt" lang="pt" href="../pt/bmi.html">Português</a></li>
+            <li role="none"><a role="option" aria-selected="false" hreflang="ar" lang="ar" dir="rtl" href="../ar/bmi.html">العربية</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="w">
+<nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Accueil</a> / <a href="fitness-and-health.html">Forme et santé</a> / <span aria-current="page">Calculateur d'IMC</span></nav>
+  <div class="hd"><h1 data-i18n="tool.bmi">Calculateur d'IMC</h1><a href="#" onclick="print();return false" data-i18n="common.print">Imprimer</a></div>
+<div class="cols">
+    <main id="main">
+<div class="ad" aria-label="Publicité">
+      <!-- AdSense: paste the responsive/728x90 ad unit inside this fixed-height slot. -->
+      <div class="ad-slot ad-leaderboard"><span data-i18n="ad.label">Publicité</span></div>
+    </div>
+<p data-i18n="bmi.lead">L'indice de masse corporelle compare votre poids à votre taille. C'est un indicateur de dépistage, pas un diagnostic, et il ne distingue pas la masse musculaire de la masse grasse.</p>
+      <div class="banner" data-i18n="common.banner">Modifiez les valeurs puis cliquez sur Calculer</div>
+      <div class="calc">
+        <div class="panel">
+          <div class="r"><label for="u" data-i18n="bmi.units">Unités</label><select class="s2" id="u"><option value="us" data-i18n="bmi.us">US (pi, lb)</option><option value="m" data-i18n="bmi.metric">Métrique (cm, kg)</option></select></div>
+          <div class="r"><label for="age" data-i18n="bmi.age">Âge</label><input class="s2" id="age" value="25" inputmode="numeric"></div>
+          <div class="r"><label for="h1" id="hl" data-i18n="bmi.height">Taille (pi, po)</label><input id="h1" value="5" inputmode="decimal"><input id="h2" value="10" inputmode="decimal"></div>
+          <div class="r"><label for="w" data-i18n="bmi.weight">Poids</label><input class="s2" id="w" value="160" inputmode="decimal"></div>
+          <div class="btns"><button class="go" id="go" type="button" data-i18n="common.calculate">Calculer</button></div>
+        </div>
+        <div>
+          <div class="pay" id="out"></div>
+          <p id="rng" style="font-size:18px"></p>
+          <table class="cat"><thead><tr><th data-i18n="bmi.thCategory">Catégorie</th><th data-i18n="bmi.thBmi">IMC</th></tr></thead><tbody id="cat"></tbody></table>
+        </div>
+      </div>
+      <p class="note" data-i18n="bmi.note">L'IMC n'est qu'un indicateur de dépistage. Il ne tient compte ni de la masse musculaire, ni de l'âge, ni de la morphologie. Parlez de votre santé à un professionnel. Ce n'est pas un avis médical.</p>
+      <div class="txt">
+        <h2 data-i18n="bmi.h2How">Comment l'IMC est calculé</h2>
+        <p data-i18n="bmi.pHow">L'IMC est le poids en kilogrammes divisé par la taille en mètres au carré. La version américaine convertit d'abord les livres en kilogrammes et les pieds et pouces en mètres, de sorte que les deux systèmes donnent le même nombre.</p>
+        <h2 data-i18n="bmi.h2Bands">Que signifient les catégories</h2>
+        <p data-i18n="bmi.pBands">Chez l'adulte, un IMC inférieur à 18,5 correspond à une insuffisance pondérale, de 18,5 à 24,9 à une corpulence normale, de 25 à 29,9 à un surpoids et 30 ou plus à une obésité. Ces seuils viennent de l'Organisation mondiale de la santé et servent de premier filtre, pas d'évaluation complète.</p>
+        <h2 data-i18n="bmi.h2Limits">Les limites de l'IMC</h2>
+        <p data-i18n="bmi.pLimits">L'IMC ne dit pas quelle part de votre poids est musculaire et ignore la localisation des graisses. Les sportifs sont souvent classés en surpoids, et des personnes âgées peuvent être dans la normale tout en ayant peu de masse musculaire. Les enfants et les femmes enceintes ont besoin de mesures totalement différentes.</p>
+        <h2 data-i18n="bmi.h2Healthy">Plage de poids santé</h2>
+        <p data-i18n="bmi.pHealthy">La plage de poids santé affichée avec votre résultat correspond au poids qui vous situerait entre un IMC de 18,5 et 24,9 pour votre taille. C'est une plage large, pas un objectif pour une journée donnée.</p>
+      </div>
+    </main>
+<aside class="side">
+      <h3 data-i18n="grp.fitness">Forme et santé</h3>
+      <div class="sidelist">
+        <a href="bmi.html" data-i18n="tool.bmi">Calculateur d'IMC</a>
+        <a href="calc.html?c=calorie" data-i18n="tool.calorie">Calculateur de calories</a>
+        <a href="calc.html?c=bodyfat" data-i18n="tool.bodyfat">Calculateur de masse grasse</a>
+        <a href="calc.html?c=bmr" data-i18n="tool.bmr">Calculateur de métabolisme de base</a>
+        <a href="calc.html?c=macro" data-i18n="tool.macro">Calculateur de macronutriments</a>
+        <a href="calc.html?c=idealweight" data-i18n="tool.idealweight">Calculateur de poids idéal</a>
+        <a href="calc.html?c=pregnancy" data-i18n="tool.pregnancy">Calculateur de grossesse</a>
+        <a href="calc.html?c=duedate" data-i18n="tool.duedate">Calculateur de date d'accouchement</a>
+      </div>
+    <div class="ad" aria-label="Publicité">
+      <!-- AdSense: paste the ad unit here. The 300x250 box is reserved so layout does not shift. -->
+      <div class="ad-slot ad-rectangle"><span data-i18n="ad.label">Publicité</span></div>
+    </div>
+    </aside>
+  </div>
+</div>
+<footer>
+  <div class="fnav">
+    <a href="index.html" data-i18n="grp.financial">Finances</a>
+    <a href="fitness-and-health.html" data-i18n="grp.fitness">Forme et santé</a>
+    <a href="math-calculator.html" data-i18n="grp.math">Mathématiques</a>
+    <a href="other-calculator.html" data-i18n="grp.other">Autres</a>
+    <a href="blog.html" data-i18n="footer.blog">Guides</a>
+    <a href="contact.html" data-i18n="footer.contact">Contact</a>
+    <a href="about.html" data-i18n="footer.about">À propos</a>
+    <a href="privacy.html" data-i18n="footer.privacy">Confidentialité</a>
+    <a href="terms.html" data-i18n="footer.terms">Conditions d'utilisation</a>
+    <a href="sitemap.html" data-i18n="footer.sitemap">Plan du site</a>
+  </div>
+  <div class="fmeta" data-i18n="footer.copyright">© 2026 CalculatorPro. Estimations uniquement — pas un conseil financier.</div>
+</footer>
+<script src="../i18n.js?v=8cfe0f645e" defer></script>
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  var $ = function (i) { return document.getElementById(i); };
+  var T = function (s, a) { return window.CP ? window.CP.T(s, a) : s; };
+  var C = [
+    ["Underweight", "Under 18.5", 0, 18.5],
+    ["Normal weight", "18.5 \u2013 24.9", 18.5, 25],
+    ["Overweight", "25 \u2013 29.9", 25, 30],
+    ["Obese", "30 and over", 30, 1e9]
+  ];
+  var fmtN = function (x, opts) { return window.CP && window.CP.formatNumber ? window.CP.formatNumber(x, opts) : Number(x).toLocaleString("en-US", opts || {}); };
+  var n = function (i) {
+    var raw = String($(i).value);
+    var v = window.CP && window.CP.parseNumber ? window.CP.parseNumber(raw) : parseFloat(raw);
+    return v || 0;
+  };
+  function calc() {
+    var us = $("u").value === "us";
+    $("h2").style.display = us ? "" : "none";
+    $("hl").textContent = us ? T("Height (ft, in)") : T("Height (cm)");
+    var hm = us ? (n("h1") * 12 + n("h2")) * 0.0254 : n("h1") / 100;
+    var kg = us ? n("w") * 0.45359237 : n("w");
+    if (hm <= 0 || kg <= 0) { $("out").textContent = T("Enter height and weight"); $("rng").textContent = ""; $("cat").innerHTML = ""; return; }
+    var b = kg / (hm * hm);
+    var cat = C.filter(function (c) { return b >= c[2] && b < c[3]; })[0] || C[0];
+    var f = function (x) { return us ? fmtN(Math.round(x / 0.45359237), { maximumFractionDigits: 0 }) + " lb" : fmtN(x, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " kg"; };
+    $("out").textContent = T("BMI = {0} kg/m² ({1})", [fmtN(b, { minimumFractionDigits: 1, maximumFractionDigits: 1 }), T(cat[0])]);
+    $("rng").innerHTML = T("Healthy weight for your height:") + " <b>" + f(18.5 * hm * hm) + " \u2013 " + f(24.9 * hm * hm) + "</b>";
+    $("cat").innerHTML = C.map(function (c) {
+      return "<tr" + (c === cat ? ' class="hi"' : "") + "><td>" + T(c[0]) + "</td><td>" + T(c[1]) + "</td></tr>";
+    }).join("");
+  }
+  $("go").addEventListener("click", calc);
+  Array.prototype.forEach.call(document.querySelectorAll("input,select"), function (e) { e.addEventListener("input", calc); });
+  calc();
+});
+</script>
+<!-- GoatCounter: cookieless pageview counts, no personal data stored.
+     count.js sends location.pathname + location.search by default. Each
+     language is its own page (/de/privacy.html), and the query string is
+     dropped so tracking parameters such as ?utm_source or ?fbclid do not
+     invent extra pages. -->
+<script>window.goatcounter = { path: function (p) { return p.split("?")[0].split("#")[0] } };</script>
+<script data-goatcounter="https://yesno.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

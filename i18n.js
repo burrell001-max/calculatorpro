@@ -17,6 +17,20 @@
   var LANG = window.__cpLang || "en";
   var D = window.I18N || null;
 
+  /* Absolute URL of the site root. This script is loaded as "i18n.js" at the
+     root and "../i18n.js" on a language page, and its own src is the only
+     reliable way to find the root from either depth. */
+  var SELF = (function () {
+    try { return document.currentScript && document.currentScript.src; } catch (e) { return null; }
+  })();
+  var SITE_ROOT = (function () {
+    try {
+      var u = new URL(SELF || location.href);
+      return u.origin + u.pathname.slice(0, u.pathname.lastIndexOf("/") + 1);
+    } catch (e) { return location.origin + "/"; }
+  })();
+  var SITE_PATH = SITE_ROOT.replace(/^https?:\/\/[^/]+/, "");
+
   function dictLookup(k) {
     if (D && D.ui && Object.prototype.hasOwnProperty.call(D.ui, k)) return D.ui[k];
     return null;
@@ -38,15 +52,18 @@
   }
   function has(key) { return dictLookup(key) !== null; }
 
-  /* ---------- URLs ---------- */
+  /* ---------- URLs ----------
+     Every language has its own real pages: English at the site root, the other
+     five one directory down (/de/privacy.html). langUrl maps the page you are
+     on to the same page in another language, so the canonical tag, og:url and
+     the language menu all point at a real address instead of a ?lang= variant
+     and a query string never reaches a canonical. */
   function langUrl(lang) {
-    var u = new URL(location.href);
-    u.searchParams.delete("lang");
-    u.hash = "";
-    if (lang !== "en") u.searchParams.set("lang", lang);
-    return u.toString();
+    var rel = location.pathname;
+    if (SITE_PATH && rel.indexOf(SITE_PATH) === 0) rel = rel.slice(SITE_PATH.length);
+    rel = rel.replace(/^\/+/, "").replace(/^(es|fr|de|pt|ar)\//, "");
+    return SITE_ROOT + (lang === "en" ? "" : lang + "/") + rel;
   }
-  function absUrl(file) { return new URL(file, location.href).toString(); }
 
   /* ---------- meta ---------- */
   function setMeta(attr, name, value) {
@@ -225,11 +242,6 @@
         (s[0] === LANG ? ' class="cur"' : "") + ' href="' + langUrl(s[0]) + '">' + s[1] + '</a></li>';
     }
     menu.innerHTML = html;
-    Array.prototype.forEach.call(menu.querySelectorAll("a"), function (a) {
-      a.addEventListener("click", function () {
-        try { localStorage.setItem("cp_lang", a.getAttribute("hreflang")); } catch (e) {}
-      });
-    });
   }
 
   /* ---------- locale-aware numbers ----------

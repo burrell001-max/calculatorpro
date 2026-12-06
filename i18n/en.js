@@ -302,7 +302,7 @@ window.I18N = {
     "privacy.h2Collect": "Information we do collect",
     "privacy.h2Contact": "Contact",
     "privacy.h2Cookies": "Cookies",
-    "privacy.h2Local": "Language preference",
+    "privacy.h2Local": "Language",
     "privacy.h2Rights": "Your rights",
     "privacy.h2Third": "Third parties",
     "privacy.linkContact": "Contact page",
@@ -314,7 +314,7 @@ window.I18N = {
     "privacy.pCollect": "We do not ask for names, email addresses or payment details to use the site. The pages are served by GitHub Pages, which may keep standard technical logs such as IP address, browser type and requested URL for security and reliability. If you email us, we keep that message so we can reply.",
     "privacy.pContact": "Questions about this policy or a data request can be sent through the contact page or by email at",
     "privacy.pCookies": "CalculatorPro sets no cookies. The only third-party script on the page is the GoatCounter pageview counter described below, and it sets none either, so nothing sets or reads cookies while you use the site.",
-    "privacy.pLocal": "The language you choose is saved in your browser's local storage under a single key so the site opens in that language next time. It never leaves your device, contains no personal data, and you can clear it at any time through your browser settings. Choosing a language also adds a ?lang= parameter to the page address.",
+    "privacy.pLocal": "Every translation has its own address: English at the root, and Spanish, French, German, Portuguese and Arabic under /es/, /fr/, /de/, /pt/ and /ar/. The language you pick is part of the address itself, so the site does not store your choice in your browser and nothing about your language follows you around. You can switch at any time with the menu in the header.",
     "privacy.pRights": "Depending on where you live, you may have the right to access, correct or delete personal data we hold, to object to processing, and to withdraw consent. Because we hold almost nothing, most requests are answered immediately. Email us and we will respond within the time the law allows, normally 30 days. You also have the right to complain to your local data protection authority.",
     "privacy.pThird": "The site is hosted on GitHub Pages, and links to other sites are provided for reference; their privacy practices are their own. Apart from GitHub Pages and the GoatCounter pageview counter loaded from gc.zgo.at, no third-party service is embedded in the pages today.",
     "privacy.updated": "Last updated: December 6, 2026",
@@ -353,6 +353,9 @@ window.I18N = {
     "rentbuy.thRentPaid": "Rent paid so far",
     "rentbuy.thYear": "Year",
     "rentbuy.years": "Years to compare",
+    "sitemap.h2Calcs": "Calculators",
+    "sitemap.h2Home": "Home and categories",
+    "sitemap.h2Info": "Information",
     "sitemap.lead": "Every public page on CalculatorPro, in one place.",
     "terms.h2Account": "No account, no warranty",
     "terms.h2Ads": "Advertising",
@@ -527,7 +530,7 @@ window.I18N = {
     },
     "privacy": {
       "title": "Privacy Policy | CalculatorPro",
-      "desc": "How CalculatorPro handles your data: calculations stay in the browser, your language choice stays on your device, cookies are never set, and pageviews are counted anonymously without cookies or personal data."
+      "desc": "How CalculatorPro handles your data: calculations stay in the browser, every language has its own page address, cookies are never set, and pageviews are counted anonymously without cookies or personal data."
     },
     "rent-vs-buy": {
       "title": "Rent vs. Buy Calculator | CalculatorPro",
