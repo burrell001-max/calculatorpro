@@ -62,7 +62,7 @@ window.I18N = {
     "blog.ctaExtra": "Extra payment calculator",
     "blog.ctaMortgage": "Mortgage calculator",
     "blog.ctaRent": "Rent vs. buy calculator",
-    "blog.lead": "Ten short, practical guides to the numbers behind a home purchase. Each one links to the calculator that does the arithmetic for you.",
+    "blog.lead": "Short, practical guides to the numbers behind your money and your health. Each one links to the calculator that does the arithmetic for you.",
     "blog.readMore": "Read the guide",
     "blog.related": "Related guides",
     "blog.tryTools": "Put the numbers to work:",
@@ -449,12 +449,16 @@ window.I18N = {
       "desc": "Work out the maximum home price your income supports at a chosen debt-to-income limit, including taxes, insurance, HOA dues and your down payment."
     },
     "blog": {
-      "title": "Mortgage & Money Guides | CalculatorPro",
-      "desc": "Practical guides on mortgage payments, extra principal, renting vs. buying, debt-to-income limits and home affordability, with free calculators."
+      "title": "Money & Health Guides | CalculatorPro",
+      "desc": "Practical guides on mortgage payments, home affordability, BMI, daily calories, body fat and healthy weight, each with a free calculator."
     },
     "blog-post:15-vs-30-year-mortgage": {
       "title": "15-Year vs. 30-Year Mortgage: Which Fits Your Budget? | CalculatorPro",
       "desc": "A shorter mortgage saves interest but raises the monthly payment. Compare the real trade-offs between 15-year and 30-year loans before you choose."
+    },
+    "blog-post:bmi-explained": {
+      "title": "BMI Explained: What the Number Means and What It Misses | CalculatorPro",
+      "desc": "Body mass index is a quick screening tool, not a diagnosis. Learn how BMI is calculated, what the categories mean and when waist size or body fat tells you more."
     },
     "blog-post:closing-costs-explained": {
       "title": "Closing Costs Explained: What You Pay at the Table | CalculatorPro",
@@ -467,6 +471,10 @@ window.I18N = {
     "blog-post:how-extra-payments-cut-interest": {
       "title": "How Extra Mortgage Payments Cut Interest | CalculatorPro",
       "desc": "Paying a little extra toward principal shortens your mortgage and cuts total interest. Here is how the math works and when extra payments are a bad idea."
+    },
+    "blog-post:how-many-calories-a-day": {
+      "title": "How Many Calories a Day? A Practical Guide to Your Energy Needs | CalculatorPro",
+      "desc": "Daily calorie needs depend on your body, your activity and your goal. Learn how the estimate is built, why the 3,500-calorie rule is rough and how to adjust without guessing."
     },
     "blog-post:how-much-house-can-you-afford": {
       "title": "How Much House Can You Afford? | CalculatorPro",

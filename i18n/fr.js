@@ -60,7 +60,7 @@ window.I18N = {
     "blog.ctaExtra": "Calculateur de remboursement anticipé",
     "blog.ctaMortgage": "Calculateur de crédit immobilier",
     "blog.ctaRent": "Calculateur louer ou acheter",
-    "blog.lead": "Dix guides courts et concrets sur les chiffres d'un achat immobilier. Chacun renvoie au calculateur qui fait l'arithmétique à votre place.",
+    "blog.lead": "Des guides courts et concrets sur les chiffres de votre argent et de votre santé. Chacun renvoie au calculateur qui fait les calculs à votre place.",
     "blog.readMore": "Lire le guide",
     "blog.related": "Guides liés",
     "blog.tryTools": "Passez aux chiffres :",
@@ -438,6 +438,14 @@ window.I18N = {
     "tool.volume": "Calculateur de volume"
   },
   "meta": {
+    "blog-post:bmi-explained": {
+      "title": "L'IMC expliqué : ce que le chiffre veut dire et ce qu'il ignore | CalculatorPro",
+      "desc": "L'indice de masse corporelle est un outil de dépistage rapide, pas un diagnostic. Découvrez comment il se calcule, ce que signifient les catégories et quand le tour de taille ou la masse grasse en disent plus."
+    },
+    "blog-post:how-many-calories-a-day": {
+      "title": "Combien de calories par jour ? Guide pratique de vos besoins | CalculatorPro",
+      "desc": "Vos besoins caloriques dépendent de votre corps, de votre activité et de votre objectif. Découvrez comment l'estimation est construite, pourquoi la règle des 3 500 calories est approximative et comment ajuster sans deviner."
+    },
     "about": {
       "title": "À propos | CalculatorPro",
       "desc": "CalculatorPro crée des calculateurs gratuits dans le navigateur, avec formules publiées, chiffres vérifiés et sans inscription. Découvrez qui gère le site et comment les résultats sont contrôlés."
@@ -447,8 +455,8 @@ window.I18N = {
       "desc": "Déterminez le prix maximal d'un logement selon vos revenus et une limite d'endettement, taxes, assurance, charges de copropriété et apport compris."
     },
     "blog": {
-      "title": "Guides immobiliers et financiers | CalculatorPro",
-      "desc": "Des guides pratiques sur les mensualités, le remboursement anticipé, louer ou acheter, le taux d'endettement et la capacité d'achat."
+      "title": "Guides argent et santé | CalculatorPro",
+      "desc": "Des guides pratiques sur les crédits immobiliers, la capacité d'achat, l'IMC, les calories quotidiennes, la masse grasse et le poids santé, avec des calculateurs gratuits."
     },
     "blog-post:15-vs-30-year-mortgage": {
       "title": "Prêt sur 15 ans ou 30 ans : que choisir ? | CalculatorPro",

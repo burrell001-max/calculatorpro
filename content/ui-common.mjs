@@ -31,7 +31,7 @@ export const ui = {
 
   "ad.label": "Advertisement",
 
-  "blog.lead": "Ten short, practical guides to the numbers behind a home purchase. Each one links to the calculator that does the arithmetic for you.",
+  "blog.lead": "Short, practical guides to the numbers behind your money and your health. Each one links to the calculator that does the arithmetic for you.",
   "blog.readMore": "Read the guide",
   "blog.related": "Related guides",
   "blog.by": "By",

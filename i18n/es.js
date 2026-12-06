@@ -60,7 +60,7 @@ window.I18N = {
     "blog.ctaExtra": "Calculadora de pagos extra",
     "blog.ctaMortgage": "Calculadora de hipotecas",
     "blog.ctaRent": "Calculadora de alquilar o comprar",
-    "blog.lead": "Diez guías breves y prácticas sobre los números que hay detrás de la compra de una vivienda. Cada una enlaza a la calculadora que hace las cuentas por ti.",
+    "blog.lead": "Guías breves y prácticas sobre los números que hay detrás de tu dinero y tu salud. Cada una enlaza a la calculadora que hace las cuentas por ti.",
     "blog.readMore": "Leer la guía",
     "blog.related": "Guías relacionadas",
     "blog.tryTools": "Pon los números a trabajar:",
@@ -438,6 +438,14 @@ window.I18N = {
     "tool.volume": "Calculadora de volumen"
   },
   "meta": {
+    "blog-post:bmi-explained": {
+      "title": "El IMC explicado: qué significa el número y qué no ve | CalculatorPro",
+      "desc": "El índice de masa corporal es una herramienta de cribado rápida, no un diagnóstico. Aprende cómo se calcula, qué significan las categorías y cuándo la cintura o la grasa corporal dicen más."
+    },
+    "blog-post:how-many-calories-a-day": {
+      "title": "¿Cuántas calorías al día? Guía práctica de tus necesidades energéticas | CalculatorPro",
+      "desc": "Tus necesidades diarias de calorías dependen de tu cuerpo, tu actividad y tu objetivo. Aprende cómo se calcula la estimación, por qué la regla de las 3.500 calorías es aproximada y cómo ajustar sin adivinar."
+    },
     "about": {
       "title": "Sobre nosotros | CalculatorPro",
       "desc": "CalculatorPro crea calculadoras gratuitas que funcionan en el navegador, con fórmulas publicadas, cifras comprobadas y sin registro. Conoce el proyecto y cómo verificamos los resultados."
@@ -447,8 +455,8 @@ window.I18N = {
       "desc": "Calcula el precio máximo de vivienda que permiten tus ingresos con el límite de deuda-ingresos que elijas, incluidos impuestos, seguro, cuota de comunidad y entrada."
     },
     "blog": {
-      "title": "Guías de hipotecas y dinero | CalculatorPro",
-      "desc": "Guías prácticas sobre cuotas hipotecarias, pagos extra a capital, alquilar o comprar, límites de deuda-ingresos y asequibilidad, con calculadoras gratuitas."
+      "title": "Guías de dinero y salud | CalculatorPro",
+      "desc": "Guías prácticas sobre hipotecas, asequibilidad, IMC, calorías diarias, grasa corporal y peso saludable, con calculadoras gratuitas."
     },
     "blog-post:15-vs-30-year-mortgage": {
       "title": "Hipoteca a 15 o a 30 años: ¿cuál encaja con tu presupuesto? | CalculatorPro",

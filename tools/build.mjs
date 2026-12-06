@@ -375,6 +375,19 @@ function ctaBlock() {
       </div>`;
 }
 
+/* Guides that are not about mortgages link to their own tools. The labels are
+   the tool names from the dictionaries, so every language gets them baked in;
+   posts without a `tools` list keep the mortgage callout. */
+function toolsCallout(post, lang) {
+  if (!post.tools || !post.tools.length) return ctaBlock();
+  const links = post.tools.map(([key, href]) =>
+    `<a href="${href}" data-i18n="${key}">${esc(uiText(lang, key))}</a>`).join(" &middot;\n        ");
+  return `<div class="callout">
+        <strong data-i18n="blog.tryTools">Put the numbers to work:</strong>
+        ${links}
+      </div>`;
+}
+
 function relatedBlock(slug, lang) {
   const others = posts.filter((p) => p.slug !== slug).slice(0, 4);
   return `<div class="rel">
@@ -390,7 +403,7 @@ function articleBody(post, lang) {
       <article class="article" id="article-body">
 ${postText(post, lang, "body")}
       </article>
-      ${ctaBlock()}
+      ${toolsCallout(post, lang)}
       ${relatedBlock(post.slug, lang)}`;
 }
 
@@ -639,7 +652,7 @@ const blogPages = posts.map((p) => ({
     author: { "@type": "Organization", name: p.author || AUTHOR },
     publisher: { "@type": "Organization", name: "CalculatorPro", url: SITE },
     mainEntityOfPage: { "@id": abs(langFile(`blog-${p.slug}.html`, lang)) + "#webpage" },
-    articleSection: lang === "en" ? (p.section || "Mortgage guides") : uiText(lang, "tool.blog")
+    articleSection: lang === "en" ? (p.section || "Mortgage guides") : uiText(lang, p.sectionKey || "tool.blog")
   }]
 }));
 

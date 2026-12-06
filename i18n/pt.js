@@ -60,7 +60,7 @@ window.I18N = {
     "blog.ctaExtra": "Calculadora de pagamento extra",
     "blog.ctaMortgage": "Calculadora de financiamento",
     "blog.ctaRent": "Calculadora alugar x comprar",
-    "blog.lead": "Dez guias curtos e práticos sobre os números por trás da compra de um imóvel. Cada um leva à calculadora que faz a conta para você.",
+    "blog.lead": "Guias curtos e práticos sobre os números por trás do seu dinheiro e da sua saúde. Cada um leva à calculadora que faz a conta para você.",
     "blog.readMore": "Ler o guia",
     "blog.related": "Guias relacionados",
     "blog.tryTools": "Coloque os números para trabalhar:",
@@ -438,6 +438,14 @@ window.I18N = {
     "tool.volume": "Calculadora de volume"
   },
   "meta": {
+    "blog-post:bmi-explained": {
+      "title": "IMC explicado: o que o número significa e o que ele não vê | CalculatorPro",
+      "desc": "O índice de massa corporal é uma triagem rápida, não um diagnóstico. Entenda como o IMC é calculado, o que as categorias significam e quando a cintura ou a gordura corporal dizem mais."
+    },
+    "blog-post:how-many-calories-a-day": {
+      "title": "Quantas calorias por dia? Guia prático das suas necessidades | CalculatorPro",
+      "desc": "Suas necessidades diárias de calorias dependem do corpo, da atividade e do objetivo. Veja como a estimativa é feita, por que a regra das 3.500 calorias é aproximada e como ajustar sem adivinhar."
+    },
     "about": {
       "title": "Sobre nós | CalculatorPro",
       "desc": "O CalculatorPro cria calculadoras gratuitas no navegador, com fórmulas publicadas, números testados e sem cadastro. Conheça o site e como os resultados são conferidos."
@@ -447,8 +455,8 @@ window.I18N = {
       "desc": "Descubra o preço máximo do imóvel que sua renda suporta em um limite de endividamento escolhido, incluindo impostos, seguro, condomínio e entrada."
     },
     "blog": {
-      "title": "Guias de financiamento e dinheiro | CalculatorPro",
-      "desc": "Guias práticos sobre parcelas, pagamento extra de principal, alugar x comprar, limites de endividamento e capacidade de compra, com calculadoras gratuitas."
+      "title": "Guias de dinheiro e saúde | CalculatorPro",
+      "desc": "Guias práticos sobre financiamento, capacidade de compra, IMC, calorias diárias, gordura corporal e peso saudável, com calculadoras gratuitas."
     },
     "blog-post:15-vs-30-year-mortgage": {
       "title": "Financiamento de 15 ou 30 anos: qual cabe no seu orçamento? | CalculatorPro",

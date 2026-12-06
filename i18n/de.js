@@ -60,7 +60,7 @@ window.I18N = {
     "blog.ctaExtra": "Sondertilgungsrechner",
     "blog.ctaMortgage": "Hypothekenrechner",
     "blog.ctaRent": "Mieten-oder-Kaufen-Rechner",
-    "blog.lead": "Zehn kurze, praktische Ratgeber zu den Zahlen hinter einem Immobilienkauf. Jeder verlinkt auf den Rechner, der die Rechenarbeit für Sie erledigt.",
+    "blog.lead": "Kurze, praktische Ratgeber zu den Zahlen hinter Ihrem Geld und Ihrer Gesundheit. Jeder verlinkt auf den Rechner, der die Rechenarbeit für Sie erledigt.",
     "blog.readMore": "Ratgeber lesen",
     "blog.related": "Verwandte Ratgeber",
     "blog.tryTools": "Setzen Sie die Zahlen ein:",
@@ -438,6 +438,14 @@ window.I18N = {
     "tool.volume": "Volumenrechner"
   },
   "meta": {
+    "blog-post:bmi-explained": {
+      "title": "BMI erklärt: Was die Zahl bedeutet und was sie nicht sieht | CalculatorPro",
+      "desc": "Der Body-Mass-Index ist ein schnelles Screening-Instrument, keine Diagnose. Erfahren Sie, wie er berechnet wird, was die Kategorien bedeuten und wann Bauchumfang oder Körperfett mehr sagen."
+    },
+    "blog-post:how-many-calories-a-day": {
+      "title": "Wie viele Kalorien am Tag? Ein praktischer Leitfaden zum Energiebedarf | CalculatorPro",
+      "desc": "Ihr Kalorienbedarf hängt von Körper, Aktivität und Ziel ab. Erfahren Sie, wie die Schätzung entsteht, warum die 3.500-Kalorien-Regel grob ist und wie Sie ohne Raten anpassen."
+    },
     "about": {
       "title": "Über uns | CalculatorPro",
       "desc": "CalculatorPro bietet kostenlose Rechner im Browser mit veröffentlichten Formeln, geprüften Zahlen und ohne Anmeldung. Wer die Website betreibt und wie Ergebnisse geprüft werden."
@@ -447,8 +455,8 @@ window.I18N = {
       "desc": "Ermitteln Sie den höchsten Immobilienpreis, den Ihr Einkommen bei einer gewählten Schuldenquote trägt, inklusive Steuern, Versicherung, Hausgeld und Anzahlung."
     },
     "blog": {
-      "title": "Hypotheken- und Geld-Ratgeber | CalculatorPro",
-      "desc": "Praktische Ratgeber zu Hypothekenraten, Sondertilgung, Mieten oder Kaufen, Schuldenquoten und leistbarem Wohnen, jeweils mit kostenlosen Rechnern."
+      "title": "Geld- und Gesundheits-Ratgeber | CalculatorPro",
+      "desc": "Praktische Ratgeber zu Hypotheken, leistbarem Wohnen, BMI, Tageskalorien, Körperfett und gesundem Gewicht, jeweils mit kostenlosen Rechnern."
     },
     "blog-post:15-vs-30-year-mortgage": {
       "title": "15 oder 30 Jahre Hypothek: Was passt zu Ihrem Budget? | CalculatorPro",
