@@ -3,7 +3,9 @@
    and loads that language's UI dictionary before the page paints so no
    English text flashes on translated pages.
    Optional attribute on the tag: data-extra="calc" | "blog" loads the
-   page-specific dictionary (i18n/calc-xx.js, i18n/blog-xx.js) as well. */
+   page-specific dictionary (i18n/calc-xx.js, i18n/blog-xx.js) as well.
+   data-dicts="name:hash,..." carries the build's content hash for each pack,
+   so a changed translation gets a new URL instead of a stale cached one. */
 (function () {
   "use strict";
   var SUPPORTED = ["en", "es", "fr", "de", "pt", "ar"];
@@ -42,13 +44,23 @@
   window.__cpLang = lang;
   window.__cpRtl = RTL.indexOf(lang) > -1;
 
+  var me = document.currentScript;
+  var extra = me && me.getAttribute("data-extra");
+  var vers = {};
+  var list = (me && me.getAttribute("data-dicts")) || "";
+  list.split(",").forEach(function (p) {
+    var i = p.indexOf(":");
+    if (i > 0) vers[p.slice(0, i)] = p.slice(i + 1);
+  });
+  function pack(name) {
+    return "i18n/" + name + ".js" + (vers[name] ? "?v=" + vers[name] : "");
+  }
+
   if (lang !== "en") {
     html.className = (html.className ? html.className + " " : "") + "i18n-pending";
-    document.write('<script src="i18n/' + lang + '.js"><\/script>');
-    var me = document.currentScript;
-    var extra = me && me.getAttribute("data-extra");
+    document.write('<script src="' + pack(lang) + '"><\/script>');
     if (extra) {
-      document.write('<script src="i18n/' + extra + "-" + lang + '.js"><\/script>');
+      document.write('<script src="' + pack(extra + "-" + lang) + '"><\/script>');
     }
   }
 })();

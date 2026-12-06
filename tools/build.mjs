@@ -44,6 +44,28 @@ const CSS_VER = "style.css?v=" + hashAsset("style.css");
 const BOOT_VER = "i18n-boot.js?v=" + hashAsset("i18n-boot.js");
 const I18N_VER = "i18n.js?v=" + hashAsset("i18n.js");
 
+/* Language packs are picked at runtime (i18n-boot.js), so their versions travel
+   on the boot script tag as a name:hash list instead of in a stylesheet/script URL. */
+const DICT_DIR = path.join(ROOT, "i18n");
+const DICT_VER = {};
+for (const f of fs.readdirSync(DICT_DIR)) {
+  if (!f.endsWith(".js")) continue;
+  DICT_VER[f.slice(0, -3)] =
+    crypto.createHash("sha256").update(fs.readFileSync(path.join(DICT_DIR, f))).digest("hex").slice(0, 10);
+}
+
+/* Only the packs this page can request: <lang>.js for each non-English language,
+   plus <extra>-<lang>.js when the page passes a data-extra dictionary. */
+function dictVers(extra) {
+  const out = [];
+  for (const l of LANGS) {
+    if (l === "en") continue;
+    if (DICT_VER[l]) out.push(l + ":" + DICT_VER[l]);
+    if (extra && DICT_VER[extra + "-" + l]) out.push(extra + "-" + l + ":" + DICT_VER[extra + "-" + l]);
+  }
+  return out.join(",");
+}
+
 const esc = (s) => String(s == null ? "" : s)
   .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
@@ -240,7 +262,7 @@ ${alternates(page.file)}
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23003366'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='%2366cc33' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="${CSS_VER}">
 ${page.headExtra || ""}
-    <script src="${BOOT_VER}"${page.dict ? ` data-extra="${page.dict}"` : ""}></script>
+    <script src="${BOOT_VER}"${page.dict ? ` data-extra="${page.dict}"` : ""} data-dicts="${dictVers(page.dict)}"></script>
     <script id="ld" type="application/ld+json">
 ${ldGraph(page)}
     </script>
