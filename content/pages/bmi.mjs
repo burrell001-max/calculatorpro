@@ -104,6 +104,9 @@ export default {
   group: "fit",
   print: true,
   ads: { leaderboard: true, sidebar: true },
+  /* The gauge legend shows the same category names the script passes to T(),
+     so each label is marked data-calc: the build bakes it from
+     i18n/calc-<lang>.js and the wording lives in one place. */
   body: `<p data-i18n="bmi.lead">Body mass index compares your weight with your height. It is a screening number, not a diagnosis, and it does not distinguish muscle from fat.</p>
       <div class="banner" data-i18n="common.banner">Modify the values and click Calculate</div>
       <div class="calc">
@@ -139,10 +142,10 @@ export default {
               </svg>
             </div>
             <div class="bmi-legend" id="glegend">
-              <span class="bz" data-z="0"><i style="background:#5b8fc9"></i><span data-i18n="bmi.catUnder">Underweight</span></span>
-              <span class="bz" data-z="1"><i style="background:#336600"></i><span data-i18n="bmi.catNormal">Normal weight</span></span>
-              <span class="bz" data-z="2"><i style="background:#d98324"></i><span data-i18n="bmi.catOver">Overweight</span></span>
-              <span class="bz" data-z="3"><i style="background:#b02a20"></i><span data-i18n="bmi.catObese">Obese</span></span>
+              <span class="bz" data-z="0"><i style="background:#5b8fc9"></i><span data-calc="Underweight">Underweight</span></span>
+              <span class="bz" data-z="1"><i style="background:#336600"></i><span data-calc="Normal weight">Normal weight</span></span>
+              <span class="bz" data-z="2"><i style="background:#d98324"></i><span data-calc="Overweight">Overweight</span></span>
+              <span class="bz" data-z="3"><i style="background:#b02a20"></i><span data-calc="Obese">Obese</span></span>
             </div>
           </div>
           <div class="pay" id="out"></div>

@@ -56,6 +56,19 @@ const calcEnPath = path.join(ROOT, "i18n", "calc-en.js");
 const calcEn = fs.existsSync(calcEnPath) ? loadDict(calcEnPath, "CP_CALC") : null;
 if (calcEn) console.log(`calc-en: ${Object.keys(calcEn).length} strings`);
 
+/* Calculator strings shown in markup carry the English source as their value;
+   the build bakes them from i18n/calc-<lang>.js. */
+const calcUsed = new Set();
+for (const f of htmlFiles) {
+  const html = fs.readFileSync(path.join(ROOT, f), "utf8");
+  const cre = /data-calc="([^"]+)"/g;
+  let cm;
+  while ((cm = cre.exec(html))) calcUsed.add(cm[1]);
+}
+const calcMissing = [...calcUsed].filter((k) => !calcEn || !(k in calcEn));
+if (calcMissing.length) fail(`data-calc keys missing from calc-en.js: ${calcMissing.join(", ")}`);
+else if (calcUsed.size) console.log(`markup: ${calcUsed.size} calculator strings, all present`);
+
 for (const lang of LANGS) {
   const uiFile = path.join(ROOT, "i18n", lang + ".js");
   if (!fs.existsSync(uiFile)) { fail(`missing i18n/${lang}.js`); continue; }
@@ -105,7 +118,10 @@ for (const lang of LANGS) {
   const files = fs.readdirSync(dir).filter((f) => f.endsWith(".html"));
   if (files.slice().sort().join(",") !== enPages) fail(`${lang}/ does not hold the same pages as the root`);
   const dict = loadDict(path.join(ROOT, "i18n", lang + ".js"), "I18N");
-  let checked = 0, wrong = 0, tags = 0;
+  const calcDict = fs.existsSync(path.join(ROOT, "i18n", "calc-" + lang + ".js"))
+    ? loadDict(path.join(ROOT, "i18n", "calc-" + lang + ".js"), "CP_CALC")
+    : null;
+  let checked = 0, wrong = 0, tags = 0, calcChecked = 0, calcWrong = 0;
   for (const f of files) {
     const html = fs.readFileSync(path.join(dir, f), "utf8");
     const langAttr = (html.match(/<html lang="([^"]+)"/) || [])[1];
@@ -126,9 +142,22 @@ for (const lang of LANGS) {
         if (wrong <= 3) fail(`${lang}/${f} ${m[3]} shows "${m[4].slice(0, 48)}"`);
       }
     }
+    /* data-calc elements are baked from i18n/calc-<lang>.js, the dictionary
+       the page script uses for its results and table. */
+    const cre2 = /<([a-zA-Z][a-zA-Z0-9]*)([^>]*\sdata-calc="([^"]+)"[^>]*)>([^<]*)<\/\1>/g;
+    let cm2;
+    while ((cm2 = cre2.exec(html))) {
+      calcChecked++;
+      const calcWant = calcDict && calcDict[cm2[3]];
+      if (calcWant == null) continue;
+      if (cm2[4] !== escHtml(calcWant)) {
+        calcWrong++;
+        if (calcWrong <= 3) fail(`${lang}/${f} data-calc ${cm2[3]} shows "${cm2[4].slice(0, 48)}"`);
+      }
+    }
   }
   if (checked !== tags) fail(`${lang}: ${tags - checked} data-i18n element(s) not matched by the bake check`);
-  console.log(`${lang}: ${files.length} pages, ${checked} baked strings ${wrong ? `(${wrong} wrong)` : "(all match the dictionary)"}`);
+  console.log(`${lang}: ${files.length} pages, ${checked} baked strings ${wrong ? `(${wrong} wrong)` : "(all match the dictionary)"}, ${calcChecked} calculator strings ${calcWrong ? `(${calcWrong} wrong)` : "(all match calc)"}`);
 }
 
 console.log(errors ? `\n${errors} problem(s) found` : "\nAll localization checks passed");

@@ -81,6 +81,11 @@ for (const l of LANGS) {
     : {};
 }
 
+/* Calculator strings (i18n/calc-<lang>.js) are the single source for text the
+   page scripts pass to T() and for markup marked with data-calc. */
+const CALC = {};
+for (const l of LANGS) CALC[l] = loadGlobal("i18n/calc-" + l + ".js", "CP_CALC");
+
 /* Only the packs this page can request: <lang>.js for each non-English language,
    plus <extra>-<lang>.js when the page passes a data-extra dictionary. */
 function dictVers(extra) {
@@ -326,6 +331,28 @@ function bakeText(html, lang) {
   return { html: out, baked: baked, skipped: skipped };
 }
 
+/* Calculator strings are the ones a page script passes to T(), with the
+   English source string as the key ("Underweight"). Markup that shows one
+   carries it as data-calc, so the build bakes the translation from the same
+   i18n/calc-<lang>.js dictionary and the wording lives in one place. */
+const CALC_EL = /<([a-zA-Z][a-zA-Z0-9]*)([^>]*\sdata-calc="([^"]+)"[^>]*)>([^<]*)<\/\1>/g;
+
+function bakeCalc(html, lang) {
+  let baked = 0;
+  const skipped = [];
+  const out = html.replace(CALC_EL, (m, tag, attrs, key) => {
+    const map = CALC[lang];
+    const v = map && Object.prototype.hasOwnProperty.call(map, key) ? map[key] : null;
+    if (v == null || v === "") {
+      skipped.push(key);
+      return m;
+    }
+    baked++;
+    return `<${tag}${attrs}>${esc(v)}</${tag}>`;
+  });
+  return { html: out, baked: baked, skipped: skipped };
+}
+
 /* ---------------- content bodies that change per language ---------------- */
 function ctaBlock() {
   return `<div class="callout">
@@ -477,7 +504,9 @@ ${page.script ? `<script>\n${page.script}\n</script>` : ""}
 `;
 
   if (lang === "en") return { html: html, baked: 0, skipped: [] };
-  return bakeText(html, lang);
+  const ui = bakeText(html, lang);
+  const calc = bakeCalc(ui.html, lang);
+  return { html: calc.html, baked: ui.baked + calc.baked, skipped: ui.skipped.concat(calc.skipped) };
 }
 
 /* ---------------- load content ---------------- */

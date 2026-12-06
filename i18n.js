@@ -119,6 +119,13 @@
       var el = nodes[i], k = el.getAttribute("data-i18n"), v = dictLookup(k);
       if (v !== null) el.textContent = v;
     }
+    /* Calculator strings carry the English source as their value and are read
+       from CP_CALC, the same dictionary the page script uses. */
+    nodes = document.querySelectorAll("[data-calc]");
+    for (var e = 0; e < nodes.length; e++) {
+      var src = nodes[e].getAttribute("data-calc"), shown = T(src);
+      if (shown !== src) nodes[e].textContent = shown;
+    }
     nodes = document.querySelectorAll("[data-i18n-html]");
     for (var j = 0; j < nodes.length; j++) {
       var el2 = nodes[j], k2 = el2.getAttribute("data-i18n-html"), v2 = dictLookup(k2);
