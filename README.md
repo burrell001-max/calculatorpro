@@ -34,6 +34,10 @@ node tools/check-i18n.mjs   # verifies every language covers every key
 - `content/pages/*.mjs` — one module per page: metadata, body HTML, inline
   script, JSON-LD and the English `ui` strings for its `data-i18n` keys.
 - `content/blog/*.mjs` — the ten guides (front matter plus article body).
+- `content/site.mjs` — the public contact email (`CONTACT_EMAIL`), the only
+  place an address is set. The contact page and the privacy policy both read
+  it; while it is empty they show a `[contact email not set]` placeholder and
+  the contact form cannot send.
 - `content/calculators.mjs` — the single registry that feeds the Tools
   dropdown, sidebars, footer links and sitemaps. Add a calculator here once.
 - `content/ui-common.mjs` — shared chrome strings (nav, footer, ads, blog).

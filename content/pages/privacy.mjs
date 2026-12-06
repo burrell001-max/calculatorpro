@@ -1,5 +1,9 @@
-/* Privacy policy: explicit about cookies, analytics, advertising consent,
-   language storage and data rights. */
+/* Privacy policy: explicit about cookies, analytics, advertising status,
+   language storage and data rights. The contact address comes from
+   content/site.mjs (CONTACT_EMAIL) — the single site setting — and shows a
+   visible placeholder there while it is empty. */
+import { emailHtml } from "../site.mjs";
+
 export const ui = {
   "privacy.updated": "Last updated: December 6, 2026",
   "privacy.h2Calc": "Your calculations stay in your browser",
@@ -26,8 +30,6 @@ export const ui = {
   "privacy.pContact": "Questions about this policy or a data request can be sent through the contact page or by email at",
   "privacy.linkContact": "Contact page"
 };
-
-const EMAIL = "burrell001max@gmail.com";
 
 export default {
   file: "privacy.html",
@@ -62,6 +64,6 @@ export default {
         <h2 data-i18n="privacy.h2Changes">Changes to this policy</h2>
         <p data-i18n="privacy.pChanges">We may update this policy as the site changes, and we will change the date at the top when we do. Material changes, such as adding a new advertising or analytics provider, will be described here before they take effect.</p>
         <h2 data-i18n="privacy.h2Contact">Contact</h2>
-        <p><span data-i18n="privacy.pContact">Questions about this policy or a data request can be sent through the contact page or by email at</span> <a href="mailto:${EMAIL}">${EMAIL}</a> &middot; <a href="contact.html" data-i18n="privacy.linkContact">Contact page</a></p>
+        <p><span data-i18n="privacy.pContact">Questions about this policy or a data request can be sent through the contact page or by email at</span> ${emailHtml} &middot; <a href="contact.html" data-i18n="privacy.linkContact">Contact page</a></p>
       </div>`
 };

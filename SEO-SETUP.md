@@ -2,13 +2,28 @@
 
 Steps that happen outside the code, plus the one value to confirm.
 
-## 1. Confirm the contact address
+## 1. Set the contact address
 
-`content/pages/contact.mjs` and `content/pages/privacy.mjs` both contain
-`burrell001max@gmail.com`, and `CONTACT_EMAIL` at the top of the contact page
-module drives the form. Change it to the address that should receive messages,
-then run `node tools/build.mjs`. The form opens the visitor's mail client with
-the message prepared; nothing is sent from the page itself.
+The public contact email lives in one place: `CONTACT_EMAIL` in
+`content/site.mjs`. The contact page (address text, `mailto:` link and the
+form's send action) and the privacy policy both read it from there, so no other
+file needs editing.
+
+It is currently empty, which is deliberate: the pages show a visible
+`[contact email not set]` placeholder and the contact form's send button is
+disabled, so no address can be published by accident. Put the real address
+between the quotes, then rebuild:
+
+```
+export const CONTACT_EMAIL = "hello@example.com";
+```
+
+```
+node tools/make-en-dict.mjs && node tools/build.mjs
+```
+
+The form opens the visitor's mail client with the message prepared; nothing is
+sent from the page itself.
 
 ## 2. Google Search Console
 

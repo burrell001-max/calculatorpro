@@ -1,7 +1,10 @@
 /* Contact page with a validated, mobile-friendly form. The site is static, so
    the form composes an email in the visitor's mail client (mailto:) — no data
-   leaves the browser until they send it. Change CONTACT_EMAIL below to the
-   address that should receive messages. */
+   leaves the browser until they send it. The address is NOT set here: it comes
+   from content/site.mjs (CONTACT_EMAIL), the single site setting. While that is
+   empty this page shows a visible placeholder and the form cannot be sent. */
+import { CONTACT_EMAIL, EMAIL_SET, emailHtml } from "../site.mjs";
+
 export const ui = {
   "contact.lead": "Questions about a calculator, a correction, or a partnership request? Send a message and we will reply within two business days.",
   "contact.formTitle": "Send us a message",
@@ -31,14 +34,18 @@ export const ui = {
   "contact.note": "We do not sell or share contact details, and we never ask for account numbers, Social Security numbers or other sensitive financial data."
 };
 
-const CONTACT_EMAIL = "burrell001max@gmail.com";
+/* Shown on the page while CONTACT_EMAIL in content/site.mjs is empty. */
+const PLACEHOLDER_NOTE =
+  `<p class="note" role="note"><strong>Placeholder:</strong> the site's contact email has not been set, ` +
+  `so this form cannot send yet. Set <code>CONTACT_EMAIL</code> in <code>content/site.mjs</code> ` +
+  `and rebuild to enable it.</p>`;
 
 const script = `document.addEventListener("DOMContentLoaded", function () {
   var T = function (s) { return window.CP ? window.CP.T(s) : s; };
   var form = document.getElementById("contactform");
   if (!form) return;
   var status = document.getElementById("cstatus");
-  var MAIL = ${JSON.stringify(CONTACT_EMAIL)};
+  var MAIL = ${JSON.stringify(EMAIL_SET ? CONTACT_EMAIL : "")};
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var name = document.getElementById("cname").value.trim();
@@ -78,6 +85,7 @@ export default {
   group: "guides",
   ads: { sidebar: false },
   body: `<p data-i18n="contact.lead">Questions about a calculator, a correction, or a partnership request? Send a message and we will reply within two business days.</p>
+      ${EMAIL_SET ? "" : PLACEHOLDER_NOTE}
       <h2 data-i18n="contact.formTitle">Send us a message</h2>
       <form class="form" id="contactform" novalidate>
         <div class="row">
@@ -108,12 +116,12 @@ export default {
         </div>
         <div class="status" id="cstatus" role="status" aria-live="polite"></div>
         <div class="btns">
-          <button class="go" type="submit" data-i18n="contact.send">Open email and send</button>
+          <button class="go" type="submit"${EMAIL_SET ? "" : " disabled"} data-i18n="contact.send">Open email and send</button>
           <button class="clr" type="reset" data-i18n="contact.reset">Clear</button>
         </div>
       </form>
       <p data-i18n="contact.direct">Prefer email? Write to</p>
-      <p><a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a></p>
+      <p>${emailHtml}</p>
       <div class="txt">
         <h2 data-i18n="contact.h2Privacy">What happens to your message</h2>
         <p data-i18n="contact.pPrivacy">This page does not store or transmit anything. When you submit, your browser composes an email in your own mail app; the text only leaves your device if you press send there. We use your address only to answer you.</p>
