@@ -26,7 +26,7 @@ const body = `<div class="cols">
     <div id="tb"></div>
     <p class="note" data-i18n="calc.note">Estimates only. Not financial advice.</p>
   </main>
-  <aside class="side"><h3 id="sh"></h3><div id="side"></div></aside>
+  <aside class="side"><h3 id="sh"></h3><div id="side" class="sidelist"></div></aside>
 </div>`;
 
 const script = String.raw`document.addEventListener("DOMContentLoaded", function () {

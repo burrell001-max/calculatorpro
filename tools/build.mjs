@@ -126,7 +126,7 @@ function sidebar(groupId, withAd) {
     : "";
   return `<aside class="side">
       <h3 data-i18n="${g.labelKey}">${esc(g.label)}</h3>
-      <div>
+      <div class="sidelist">
 ${links}
       </div>
 ${ad}

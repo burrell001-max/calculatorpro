@@ -77,7 +77,8 @@ table{border-collapse:collapse;width:100%}
 .cat .hi td{background:#ffe9a8;font-weight:700}
 .side{border:1px solid #336699;align-self:start}
 .side h3{margin:0;background:#336699;color:#fff;padding:10px;font-size:21px}
-.side div{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;padding:12px}
+.side .sidelist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 10px;padding:12px}
+.side .sidelist a{overflow-wrap:break-word}
 .pie{display:flex;gap:18px;align-items:center;margin:14px 0;flex-wrap:wrap}
 .lg{font-size:16px}
 .lg div{margin:3px 0}
@@ -93,7 +94,7 @@ table{border-collapse:collapse;width:100%}
 .am tr:nth-child(even) td{background:#f2f2f2}
 .am td:nth-child(2){text-align:center;font-size:14px}
 
-/* ---------- Above-the-fold tool grid ---------- */
+/* ---------- Tool grid ---------- */
 .hero{margin:2px 0 14px}
 .hero p{margin:0;font-size:17px;max-width:780px;color:#26394d}
 .toolgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0 22px}
@@ -102,15 +103,13 @@ table{border-collapse:collapse;width:100%}
 .tool b{color:#003366;font-size:17px;line-height:1.25}
 .tool span{font-size:13.5px;color:#4a5b6d;line-height:1.35}
 .tool.primary{background:#eef5e8;border-top-color:#336600}
-.toolgrid.wide{grid-template-columns:repeat(4,minmax(0,1fr))}
 .toolgrid.more-tools{margin-top:28px}
 
 /* ---------- Ad slots (fixed size to avoid CLS) ---------- */
 .ad{display:block;margin:22px 0;text-align:center}
 .ad-slot{display:flex;align-items:center;justify-content:center;margin:0 auto;background:#f4f6f8;border:1px dashed #c3ccd6;color:#7b8896;font-size:12px;letter-spacing:.5px;text-transform:uppercase;overflow:hidden}
 .ad-leaderboard{width:100%;max-width:728px;height:90px}
-.ad-rectangle{width:300px;height:250px}
-.ad-halfpage{width:300px;height:600px}
+.ad-rectangle{width:300px;max-width:100%;height:250px}
 .ad-label{font-size:11px;color:#8a96a3;letter-spacing:.5px;text-align:center;margin-bottom:4px}
 @media(max-width:760px){.ad-leaderboard{height:100px;max-width:320px}}
 
@@ -170,7 +169,7 @@ html.i18n-pending body{visibility:hidden}
 
 /* ---------- Responsive ---------- */
 @media(max-width:1024px){
-  .toolgrid,.toolgrid.wide{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .toolgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
   .navwrap{justify-content:flex-start}
 }
 @media(max-width:900px){
@@ -185,7 +184,7 @@ html.i18n-pending body{visibility:hidden}
   .dd,.lang{width:100%}
   .ddbtn,.langbtn,.navlink{width:100%;justify-content:space-between;font-size:16px;padding:11px 12px}
   .ddmenu,.langmenu{position:static;width:100%;box-shadow:none;border-radius:4px;max-height:none}
-  .toolgrid,.toolgrid.wide{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .toolgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .posts{grid-template-columns:1fr}
   .side{margin-top:10px}
 }
@@ -193,11 +192,10 @@ html.i18n-pending body{visibility:hidden}
   .logo{font-size:27px}
   h1{font-size:27px}
   h2{font-size:22px}
-  .toolgrid,.toolgrid.wide{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .toolgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .tool{padding:10px 11px}
   .tool b{font-size:15px}
   .tool span{font-size:12.5px;line-height:1.3}
-  .ad-halfpage{display:none}
 }
 
 @media print{
@@ -211,19 +209,11 @@ html.i18n-pending body{visibility:hidden}
 .email-placeholder { border-bottom: 1px dashed currentColor; font-weight: 600; }
 .form button[disabled] { opacity: .55; cursor: not-allowed; }
 
-/* Desktop header compaction: keep the nav on one row at laptop widths so the
-   mortgage calculator starts higher on the home page. */
-@media(min-width:1024px){
-  .top .w{min-height:64px;gap:12px}
-  .logo{font-size:29px;padding:8px 0}
-  .cats a{padding:9px 10px;font-size:14px;letter-spacing:.2px}
-  .navlink{padding:8px 9px;font-size:14px}
-  .ddbtn,.langbtn{padding:8px 10px;font-size:14px}
+/* Compact header. Smaller logo and links keep the nav on one row from 901px
+   up, including German, the longest set of labels, so the home page
+   calculator starts higher. Below 901px the nav is the mobile menu. */
+@media(min-width:901px){
+  .top .w{min-height:60px;gap:10px}
+  .logo{font-size:26px;padding:5px 0}
+  .cats a,.navlink,.ddbtn,.langbtn{padding:7px 6px;font-size:13.5px}
 }
-
-/* Sidebar ad must never push the page wider than the column it sits in. */
-.ad-rectangle{max-width:100%}
-
-/* Sidebar ad width follows its column (290px sidebar, 300px unit). */
-.side .ad{display:block}
-.side .ad-rectangle{width:100%;max-width:300px}
