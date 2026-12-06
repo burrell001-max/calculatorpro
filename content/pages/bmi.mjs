@@ -70,6 +70,20 @@ const script = `document.addEventListener("DOMContentLoaded", function () {
     if (gnum) gnum.textContent = "\\u2014";
     for (var k = 0; k < zchips.length; k++) zchips[k].classList.remove("on");
   }
+  /* One anonymous GoatCounter event per visit, sent the first time a result the
+     visitor asked for is shown. Only the fixed name below travels: no BMI,
+     height, weight or other input. no_session keeps the hit out of sessions,
+     and the counter is optional: without it the page works as before. */
+  var tracked = false, wantTrack = false, user = false;
+  function trackResult() {
+    if (tracked) return;
+    wantTrack = true;
+    var gc = window.goatcounter;
+    if (!gc || typeof gc.count !== "function") return; /* retried on load */
+    tracked = true;
+    gc.count({ path: "bmi-result", title: "BMI result shown", event: true, no_session: true });
+  }
+  window.addEventListener("load", function () { if (wantTrack) trackResult(); });
   function calc() {
     var us = $("u").value === "us";
     $("h2").style.display = us ? "" : "none";
@@ -86,9 +100,11 @@ const script = `document.addEventListener("DOMContentLoaded", function () {
       return "<tr" + (c === cat ? ' class="hi"' : "") + "><td>" + T(c[0]) + "</td><td>" + T(c[1]) + "</td></tr>";
     }).join("");
     setGauge(b, C.indexOf(cat));
+    if (user) trackResult();
   }
-  $("go").addEventListener("click", calc);
-  Array.prototype.forEach.call(document.querySelectorAll("input,select"), function (e) { e.addEventListener("input", calc); });
+  var run = function () { user = true; calc(); };
+  $("go").addEventListener("click", run);
+  Array.prototype.forEach.call(document.querySelectorAll("input,select"), function (e) { e.addEventListener("input", run); });
   calc();
 });`;
 

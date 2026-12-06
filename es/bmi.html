@@ -26,7 +26,7 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23003366'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='%2366cc33' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="../style.css?v=f78e3bed81">
 
-    <script src="../i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:78f325ea8d,calc-es:08fa5892ba,fr:208858e1d2,calc-fr:e56862325b,de:b08dc61ddd,calc-de:3fd1b812e5,pt:11732504fe,calc-pt:37b85192c0,ar:6c9b908c5d,calc-ar:a23bfd235a"></script>
+    <script src="../i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:72a314b107,calc-es:08fa5892ba,fr:f11ca13d8a,calc-fr:e56862325b,de:6621ac05ad,calc-de:3fd1b812e5,pt:e18721ad2a,calc-pt:37b85192c0,ar:727028bdd3,calc-ar:a23bfd235a"></script>
     <script id="ld" type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -332,6 +332,20 @@ document.addEventListener("DOMContentLoaded", function () {
     if (gnum) gnum.textContent = "\u2014";
     for (var k = 0; k < zchips.length; k++) zchips[k].classList.remove("on");
   }
+  /* One anonymous GoatCounter event per visit, sent the first time a result the
+     visitor asked for is shown. Only the fixed name below travels: no BMI,
+     height, weight or other input. no_session keeps the hit out of sessions,
+     and the counter is optional: without it the page works as before. */
+  var tracked = false, wantTrack = false, user = false;
+  function trackResult() {
+    if (tracked) return;
+    wantTrack = true;
+    var gc = window.goatcounter;
+    if (!gc || typeof gc.count !== "function") return; /* retried on load */
+    tracked = true;
+    gc.count({ path: "bmi-result", title: "BMI result shown", event: true, no_session: true });
+  }
+  window.addEventListener("load", function () { if (wantTrack) trackResult(); });
   function calc() {
     var us = $("u").value === "us";
     $("h2").style.display = us ? "" : "none";
@@ -348,9 +362,11 @@ document.addEventListener("DOMContentLoaded", function () {
       return "<tr" + (c === cat ? ' class="hi"' : "") + "><td>" + T(c[0]) + "</td><td>" + T(c[1]) + "</td></tr>";
     }).join("");
     setGauge(b, C.indexOf(cat));
+    if (user) trackResult();
   }
-  $("go").addEventListener("click", calc);
-  Array.prototype.forEach.call(document.querySelectorAll("input,select"), function (e) { e.addEventListener("input", calc); });
+  var run = function () { user = true; calc(); };
+  $("go").addEventListener("click", run);
+  Array.prototype.forEach.call(document.querySelectorAll("input,select"), function (e) { e.addEventListener("input", run); });
   calc();
 });
 </script>
