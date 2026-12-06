@@ -211,13 +211,16 @@
         if (!isOpen()) { setOpen(true, true); closeAll(wrap); return; }
         if (wrap.classList.contains("pinned") || e.detail === 0) { setOpen(false, false); return; }
         setOpen(true, true);
+        closeAll(wrap);
       });
       btn.addEventListener("keydown", function (e) {
         if (e.key === "Escape") { setOpen(false, false); btn.focus(); }
       });
       if (window.matchMedia && window.matchMedia("(hover:hover) and (min-width:901px)").matches) {
         wrap.addEventListener("mouseenter", function () {
-          if (!isOpen()) setOpen(true, false);
+          if (isOpen()) return;
+          setOpen(true, false);
+          closeAll(wrap);
         });
         wrap.addEventListener("mouseleave", function () {
           if (!wrap.classList.contains("pinned")) setOpen(false, false);

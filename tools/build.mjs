@@ -213,6 +213,7 @@ ${cat("math", "math-calculator.html", "nav.math", "MATH")}
 ${cat("oth", "other-calculator.html", "nav.other", "OTHER")}
       </nav>
       <div class="navutil">
+        <a class="navlink" href="contact.html" data-i18n="nav.contact">Contact</a>
         <div class="dd">
           <button class="ddbtn" id="toolsbtn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="toolsmenu"><span data-i18n="nav.tools">Tools</span> <span aria-hidden="true">▾</span></button>
           <div class="ddmenu" id="toolsmenu" role="menu" aria-label="All calculators">
@@ -220,7 +221,6 @@ ${toolsMenu()}
           </div>
         </div>
         <a class="navlink" href="blog.html" data-i18n="nav.guides">Guides</a>
-        <a class="navlink" href="contact.html" data-i18n="nav.contact">Contact</a>
         <div class="lang">
           <button class="langbtn" id="langbtn" type="button" aria-expanded="false" aria-haspopup="listbox" aria-controls="langmenu" aria-label="${esc(uiText(lang, "nav.language"))}"><span aria-hidden="true">&#127760;</span> <span id="langlabel">${esc(LANG_LABEL[lang])}</span> <span aria-hidden="true">▾</span></button>
           <ul class="langmenu" id="langmenu" role="listbox" aria-label="${esc(uiText(lang, "nav.language"))}">
@@ -731,6 +731,128 @@ const sitemapPage = {
   ads: { sidebar: false }
 };
 
+/* ---------------- 404 ----------------
+   GitHub Pages answers every missing address with this one file, at whatever
+   depth and in whatever language was requested, so it cannot lean on relative
+   paths or on a language directory. The styles are inline, the copy for all six
+   languages ships in the file, and a small script shows the block that matches
+   a /de/... address, setting lang, dir and the title to match. Links are
+   absolute to SITE like every canonical on the site, then re-pointed at the
+   site root at runtime so the page also works when served from another origin.
+   An old calc.html?c=<key> link that ends up here is forwarded to that
+   calculator's own page, keeping any scenario parameters it carries. */
+const POPULAR_404 = [
+  ["index.html", "tool.mortgage"],
+  ["loan-calculator.html", "tool.loan"],
+  ["auto-loan-calculator.html", "tool.auto"],
+  ["bmi.html", "tool.bmi"],
+  ["tip.html", "tool.tip"],
+  ["percentage-calculator.html", "tool.percentage"]
+];
+
+function notFoundHtml() {
+  const blocks = LANGS.map((lang) => {
+    const dir = lang === "en" ? "" : lang + "/";
+    const href = (file) => SITE + dir + file;
+    /* The four calculator categories; the guides group is site furniture, not a
+       category to send a lost visitor to. */
+    const cats = groups
+      .filter((g) => g.id !== "guides")
+      .map((g) => `<li><a data-p="${dir}${g.landing}" href="${esc(href(g.landing))}">${esc(uiText(lang, g.labelKey))}</a></li>`)
+      .join("\n          ");
+    const tools = POPULAR_404
+      .map(([file, key]) => `<li><a data-p="${dir}${file}" href="${esc(href(file))}">${esc(uiText(lang, key))}</a></li>`)
+      .join("\n          ");
+    const heading = esc(uiText(lang, "notfound.h1"));
+    return `    <section class="card" data-lang="${lang}" data-title="${heading} | CalculatorPro"${lang === "en" ? "" : " hidden"}>
+      <h1>${heading}</h1>
+      <p class="lead">${esc(uiText(lang, "notfound.lead"))}</p>
+      <h2>${esc(uiText(lang, "notfound.cats"))}</h2>
+      <ul class="grid">
+          ${cats}
+      </ul>
+      <h2>${esc(uiText(lang, "sitemap.h2Calcs"))}</h2>
+      <ul class="grid">
+          ${tools}
+      </ul>
+    </section>`;
+  }).join("\n");
+
+  const script = `<script>
+(function () {
+  var SITE = ${JSON.stringify(SITE)};
+  var SLUGS = ${JSON.stringify(CALC_SLUGS)};
+  var LANGS = ["es", "fr", "de", "pt", "ar"];
+  var root = SITE;
+  try {
+    if (new URL(SITE).origin !== location.origin) root = location.origin + "/";
+  } catch (e) {}
+  var parts = (location.pathname || "/").split("/"), lang = "en", i;
+  for (i = 0; i < parts.length; i++) {
+    if (LANGS.indexOf(parts[i]) > -1) { lang = parts[i]; break; }
+  }
+  var keep = [];
+  try {
+    var q = new URLSearchParams(location.search), want = q.get("lang");
+    if (want && ("en " + LANGS.join(" ")).indexOf(want) > -1) lang = want;
+    var c = q.get("c");
+    if (c && Object.prototype.hasOwnProperty.call(SLUGS, c)) {
+      q.forEach(function (v, k) {
+        if (k !== "c" && k !== "lang") keep.push(encodeURIComponent(k) + "=" + encodeURIComponent(v));
+      });
+      location.replace(root + (lang === "en" ? "" : lang + "/") + SLUGS[c] + (keep.length ? "?" + keep.join("&") : ""));
+      return;
+    }
+  } catch (e) {}
+  document.documentElement.setAttribute("lang", lang);
+  document.documentElement.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
+  var blocks = document.querySelectorAll("section.card");
+  for (i = 0; i < blocks.length; i++) blocks[i].hidden = blocks[i].getAttribute("data-lang") !== lang;
+  var shown = document.querySelector('section.card[data-lang="' + lang + '"]');
+  if (shown) document.title = shown.getAttribute("data-title");
+  var links = document.querySelectorAll("a[data-p]");
+  for (i = 0; i < links.length; i++) links[i].setAttribute("href", root + links[i].getAttribute("data-p"));
+})();
+</script>`;
+
+  return `<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(uiText("en", "notfound.h1"))} | CalculatorPro</title>
+<meta name="robots" content="noindex,follow">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23003366'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='%2366cc33' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font:16px/1.5 Arial,Helvetica,sans-serif;color:#111;background:#fff}
+a{color:#0b6aa8}
+.w{max-width:1180px;margin:0 auto;padding:0 16px}
+.top{background:#003366;color:#fff}
+.top .w{display:flex;align-items:center;min-height:72px}
+.logo{font-size:34px;font-weight:700;color:#fff;text-decoration:none;padding:10px 0;line-height:1.1}
+.logo span{color:#66cc33}
+main{padding:28px 0 48px}
+h1{font-size:34px;margin:0 0 10px;color:#003366;line-height:1.2}
+h2{font-size:22px;margin:26px 0 10px;color:#003366}
+.lead{font-size:18px;max-width:60ch;margin:0}
+ul.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+ul.grid a{display:block;padding:11px 13px;border:1px solid #cfd8e3;border-radius:4px;text-decoration:none;color:#123}
+ul.grid a:hover,ul.grid a:focus-visible{background:#eef3fa;border-color:#0b6aa8}
+</style>
+</head>
+<body>
+<header class="top"><div class="w"><a class="logo" data-p="index.html" href="${SITE}index.html">Calculator<span>Pro</span></a></div></header>
+<main class="w">
+${blocks}
+</main>
+${script}
+</body>
+</html>
+`;
+}
+
 /* ---------------- write ---------------- */
 const all = [...pages, ...calcPages, ...blogPages, sitemapPage, blogIndex];
 all.sort((a, b) => a.file.localeCompare(b.file));
@@ -748,6 +870,8 @@ for (const lang of LANGS) {
   }
 }
 
+fs.writeFileSync(path.join(ROOT, "404.html"), notFoundHtml(), "utf8");
+
 if (missing.length) {
   console.error(`Missing translations, nothing was written:\n  ${missing.slice(0, 20).join("\n  ")}`);
   process.exit(1);
@@ -757,6 +881,18 @@ if (missing.length) {
    language version as an alternate, plus a sitemap index that points at them all. */
 const smUrl = (file, lang) => abs(langFile(file, lang));
 const indexable = all.filter((p) => !p.noindex);
+/* <priority> is only a hint, but it should still describe the page's role: the
+   mortgage home page first, then the other mortgage tools, then the calculator
+   pages and hubs, then the guides, then the policy pages. */
+const sitemapPriority = (p) => {
+  if (p.file === "index.html") return "1.0";
+  if (p.page === "blog") return "0.7";
+  if (p.page === "blog-post") return "0.6";
+  if (p.file === "privacy.html" || p.file === "terms.html") return "0.3";
+  if (p.file === "sitemap.html") return "0.1";
+  if (p.file === "about.html" || p.file === "contact.html") return "0.5";
+  return p.page === "calc" ? "0.8" : "0.9";
+};
 for (const lang of LANGS) {
   const urls = indexable.map((p) => {
     const alt = LANGS.map((l) =>
@@ -764,6 +900,7 @@ for (const lang of LANGS) {
     return `  <url>
     <loc>${smUrl(p.file, lang)}</loc>
     <lastmod>${TODAY}</lastmod>
+    <priority>${sitemapPriority(p)}</priority>
 ${alt}
     <xhtml:link rel="alternate" hreflang="x-default" href="${abs(p.file)}"/>
   </url>`;
@@ -798,5 +935,5 @@ fs.writeFileSync(path.join(ROOT, INDEXNOW_KEY + ".txt"), INDEXNOW_KEY, "utf8");
 
 console.log(
   `Built ${all.length * LANGS.length} pages (${all.length} pages x ${LANGS.length} languages, ${posts.length} guides, ` +
-  `${totalBaked} strings baked in), sitemap.xml + ${LANGS.length} language sitemaps, robots.txt, ${INDEXNOW_KEY}.txt`
+  `${totalBaked} strings baked in), 404.html, sitemap.xml + ${LANGS.length} language sitemaps, robots.txt, ${INDEXNOW_KEY}.txt`
 );

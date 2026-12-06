@@ -42,6 +42,12 @@ export const ui = {
   "blog.ctaDti": "Debt-to-income calculator",
   "blog.ctaAfford": "Home affordability calculator",
 
+  /* The 404 page is served for any address that does not exist; its heading and
+     lead are the only copy it carries beyond the category and tool labels. */
+  "notfound.cats": "Browse by category",
+  "notfound.h1": "Page not found",
+  "notfound.lead": "The page you asked for is not here. It may have moved, or the address may contain a typo.",
+
   "sitemap.lead": "Every public page on CalculatorPro, in one place.",
   "sitemap.h2Home": "Home and categories",
   "sitemap.h2Calcs": "Calculators",

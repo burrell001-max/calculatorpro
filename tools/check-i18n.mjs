@@ -29,7 +29,10 @@ const enKeys = Object.keys(en.ui || {});
 console.log(`en: ${enKeys.length} UI strings, ${Object.keys(en.meta || {}).length} meta entries`);
 
 /* 1. markup coverage */
-const htmlFiles = fs.readdirSync(ROOT).filter((f) => f.endsWith(".html"));
+/* 404.html is one generated file that answers a missing address in every
+   language, chosen in the browser from the requested path, so it has no
+   per-language twin to compare with. */
+const htmlFiles = fs.readdirSync(ROOT).filter((f) => f.endsWith(".html") && f !== "404.html");
 const used = new Set();
 for (const f of htmlFiles) {
   const html = fs.readFileSync(path.join(ROOT, f), "utf8");
