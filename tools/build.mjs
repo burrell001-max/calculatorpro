@@ -291,6 +291,8 @@ ${inner}
 </footer>
 <script src="${I18N_VER}" defer></script>
 ${page.script ? `<script>\n${page.script}\n</script>` : ""}
+<!-- GoatCounter: cookieless pageview counts, no personal data stored. -->
+<script data-goatcounter="https://yesno.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
 `;
