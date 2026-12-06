@@ -398,6 +398,26 @@ const script = String.raw`document.addEventListener("DOMContentLoaded", function
      to ?c=<key>. */
   var appEl = $("app"), dataKey = appEl && appEl.getAttribute ? appEl.getAttribute("data-calc-key") : null;
   var key = dataKey || new URLSearchParams(location.search).get("c"), C = D[key], cat = C && C.c || "fin", M = META[cat];
+  /* One anonymous GoatCounter event per visit, sent the first time the visitor
+     asks for a result (Calculate, or a keypress in the form), never for the
+     result this page shows on arrival. The event name carries the calculator's
+     fixed key and nothing else: no input value leaves the page. no_session
+     keeps the hit out of sessions, and the counter is optional, so the page
+     behaves the same without it. */
+  var tracked = false, wantTrack = false;
+  function trackResult() {
+    if (tracked || !key) return;
+    wantTrack = true;
+    var gc = window.goatcounter;
+    if (!gc || typeof gc.count !== "function") return; /* retried on load */
+    tracked = true;
+    /* The English name, so the same calculator reads the same way in the
+       dashboard whatever language the page was served in. calc.html carries no
+       data-calc, so it falls back to the calculator definition. */
+    var ttl = $("ttl"), en = (ttl && ttl.getAttribute ? ttl.getAttribute("data-calc") : null) || (C && C.t);
+    gc.count({ path: key + "-result", title: (en || "Calculator") + " result shown", event: true, no_session: true });
+  }
+  window.addEventListener("load", function () { if (wantTrack) trackResult(); });
   /* Old calc.html?c=<key> links still work, but the dedicated page is the one
      that should be indexed, so point their canonical and og:url at it. */
   if (key && SLUGS[key] && /[?&]c=/.test(location.search)) {
@@ -488,8 +508,8 @@ const script = String.raw`document.addEventListener("DOMContentLoaded", function
       "</tbody></table></div>" : "";
     say(msg, now);
   }
-  $("go").onclick = function () { run(true); };
-  $("panel").oninput = function () { run(false); };
+  $("go").onclick = function () { trackResult(); run(true); };
+  $("panel").oninput = function () { trackResult(); run(false); };
   run();
 });`;
 

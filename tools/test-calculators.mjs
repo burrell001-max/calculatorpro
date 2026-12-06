@@ -215,7 +215,9 @@ function runPage(page, search) {
     Promise,
     setTimeout,
     crypto: webcrypto,
-    window: { CP: { T: Tfn } },
+    /* A browser window fires load; the engine parks one listener there to retry
+       its GoatCounter event once count.js has arrived. */
+    window: { CP: { T: Tfn }, addEventListener() {} },
     document: doc,
     location: { search: search, pathname: "/" + page.file, href: "http://127.0.0.1/" + page.file },
     navigator: { languages: ["en"], language: "en" },
