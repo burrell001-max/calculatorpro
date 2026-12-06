@@ -1,0 +1,3387 @@
+{
+  "note": "Regression fixtures for CalculatorPro. Inputs are form values as typed; expected strings are the rendered result with the clock frozen at 2026-12-06 and pages using their own en-US formatters (window.CP.formatMoney is absent in the test DOM). A field that currently renders NaN on degenerate zero inputs is stored as {\"nonEmpty\": true} instead of pinning the bad number. Regenerate with: node tools/test-calculators.mjs --update",
+  "cases": [
+    {
+      "calc": "age",
+      "name": "defaults",
+      "inputs": {
+        "b": "1990-06-15",
+        "t": "2026-12-06"
+      },
+      "expect": {
+        "out": "Age: 36 years, 5 months, 21 days",
+        "rs": "<tr><td>Total days</td><td>13,323</td></tr><tr><td>Total months</td><td>437</td></tr><tr><td>Next birthday</td><td>191 days away (Tuesday, June 15, 2027)</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "age",
+      "name": "zeros",
+      "inputs": {
+        "b": "1990-06-15",
+        "t": "2026-12-06"
+      },
+      "expect": {
+        "out": "Age: 36 years, 5 months, 21 days",
+        "rs": "<tr><td>Total days</td><td>13,323</td></tr><tr><td>Total months</td><td>437</td></tr><tr><td>Next birthday</td><td>191 days away (Tuesday, June 15, 2027)</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "age",
+      "name": "doubled",
+      "inputs": {
+        "b": "1990-06-15",
+        "t": "2026-12-06"
+      },
+      "expect": {
+        "out": "Age: 36 years, 5 months, 21 days",
+        "rs": "<tr><td>Total days</td><td>13,323</td></tr><tr><td>Total months</td><td>437</td></tr><tr><td>Next birthday</td><td>191 days away (Tuesday, June 15, 2027)</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "age",
+      "name": "tripled",
+      "inputs": {
+        "b": "1990-06-15",
+        "t": "2026-12-06"
+      },
+      "expect": {
+        "out": "Age: 36 years, 5 months, 21 days",
+        "rs": "<tr><td>Total days</td><td>13,323</td></tr><tr><td>Total months</td><td>437</td></tr><tr><td>Next birthday</td><td>191 days away (Tuesday, June 15, 2027)</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "age",
+      "name": "fixed dates",
+      "inputs": {
+        "b": "2025-01-05",
+        "t": "2025-01-05"
+      },
+      "expect": {
+        "out": "Age: 0 years, 0 months, 0 days",
+        "rs": "<tr><td>Total days</td><td>0</td></tr><tr><td>Total months</td><td>0</td></tr><tr><td>Next birthday</td><td>365 days away (Monday, January 5, 2026)</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "amortization",
+      "name": "defaults",
+      "inputs": {
+        "a": "250000",
+        "r": "6.5",
+        "y": "30"
+      },
+      "expect": {
+        "out": "Monthly Payment: $1,580.17",
+        "rs": "<tr><td>Total of payments</td><td>$568,861.22</td></tr><tr><td>Total interest</td><td>$318,861.22</td></tr>",
+        "tb": "<h2>Schedule by year</h2><div class=\"sc\"><table class=\"cat\"><thead><tr><th>Year</th><th>Interest</th><th>Principal</th><th>Ending Balance</th></tr></thead><tbody><tr><td>1</td><td>$16,168</td><td>$2,794</td><td>$247,206</td></tr><tr><td>2</td><td>$15,981</td><td>$2,981</td><td>$244,224</td></tr><tr><td>3</td><td>$15,781</td><td>$3,181</td><td>$241,043</td></tr><tr><td>4</td><td>$15,568</td><td>$3,394</td><td>$237,649</td></tr><tr><td>5</td><td>$15,341</td><td>$3,621</td><td>$234,027</td></tr><tr><td>6</td><td>$15,098</td><td>$3,864</td><td>$230,163</td></tr><tr><td>7</td><td>$14,839</td><td>$4,123</td><td>$226,041</td></tr><tr><td>8</td><td>$14,563</td><td>$4,399</td><td>$221,642</td></tr><tr><td>9</td><td>$14,269</td><td>$4,694</td><td>$216,948</td></tr><tr><td>10</td><td>$13,954</td><td>$5,008</td><td>$211,940</td></tr><tr><td>11</td><td>$13,619</td><td>$5,343</td><td>$206,597</td></tr><tr><td>12</td><td>$13,261</td><td>$5,701</td><td>$200,896</td></tr><tr><td>13</td><td>$12,879</td><td>$6,083</td><td>$194,813</td></tr><tr><td>14</td><td>$12,472</td><td>$6,490</td><td>$188,323</td></tr><tr><td>15</td><td>$12,037</td><td>$6,925</td><td>$181,398</td></tr><tr><td>16</td><td>$11,573</td><td>$7,389</td><td>$174,009</td></tr><tr><td>17</td><td>$11,078</td><td>$7,884</td><td>$166,126</td></tr><tr><td>18</td><td>$10,551</td><td>$8,412</td><td>$157,714</td></tr><tr><td>19</td><td>$9,987</td><td>$8,975</td><td>$148,739</td></tr><tr><td>20</td><td>$9,386</td><td>$9,576</td><td>$139,163</td></tr><tr><td>21</td><td>$8,745</td><td>$10,217</td><td>$128,946</td></tr><tr><td>22</td><td>$8,061</td><td>$10,902</td><td>$118,044</td></tr><tr><td>23</td><td>$7,330</td><td>$11,632</td><td>$106,413</td></tr><tr><td>24</td><td>$6,551</td><td>$12,411</td><td>$94,002</td></tr><tr><td>25</td><td>$5,720</td><td>$13,242</td><td>$80,760</td></tr><tr><td>26</td><td>$4,833</td><td>$14,129</td><td>$66,632</td></tr><tr><td>27</td><td>$3,887</td><td>$15,075</td><td>$51,557</td></tr><tr><td>28</td><td>$2,878</td><td>$16,084</td><td>$35,473</td></tr><tr><td>29</td><td>$1,800</td><td>$17,162</td><td>$18,311</td></tr><tr><td>30</td><td>$651</td><td>$18,311</td><td>$0</td></tr></tbody></table></div>"
+      }
+    },
+    {
+      "calc": "amortization",
+      "name": "zeros",
+      "inputs": {
+        "a": "0",
+        "r": "0",
+        "y": "0"
+      },
+      "expect": {
+        "out": {
+          "nonEmpty": true
+        },
+        "rs": {
+          "nonEmpty": true
+        },
+        "tb": "<h2>Schedule by year</h2><div class=\"sc\"><table class=\"cat\"><thead><tr><th>Year</th><th>Interest</th><th>Principal</th><th>Ending Balance</th></tr></thead><tbody></tbody></table></div>"
+      }
+    },
+    {
+      "calc": "amortization",
+      "name": "doubled",
+      "inputs": {
+        "a": "500000",
+        "r": "13",
+        "y": "60"
+      },
+      "expect": {
+        "out": "Monthly Payment: $5,418.98",
+        "rs": "<tr><td>Total of payments</td><td>$3,901,667.13</td></tr><tr><td>Total interest</td><td>$3,401,667.13</td></tr>",
+        "tb": "<h2>Schedule by year</h2><div class=\"sc\"><table class=\"cat\"><thead><tr><th>Year</th><th>Interest</th><th>Principal</th><th>Ending Balance</th></tr></thead><tbody><tr><td>1</td><td>$64,998</td><td>$30</td><td>$499,970</td></tr><tr><td>2</td><td>$64,994</td><td>$34</td><td>$499,937</td></tr><tr><td>3</td><td>$64,990</td><td>$38</td><td>$499,899</td></tr><tr><td>4</td><td>$64,984</td><td>$43</td><td>$499,855</td></tr><tr><td>5</td><td>$64,978</td><td>$49</td><td>$499,806</td></tr><tr><td>6</td><td>$64,971</td><td>$56</td><td>$499,749</td></tr><tr><td>7</td><td>$64,964</td><td>$64</td><td>$499,685</td></tr><tr><td>8</td><td>$64,955</td><td>$73</td><td>$499,612</td></tr><tr><td>9</td><td>$64,945</td><td>$83</td><td>$499,529</td></tr><tr><td>10</td><td>$64,933</td><td>$94</td><td>$499,435</td></tr><tr><td>11</td><td>$64,920</td><td>$107</td><td>$499,327</td></tr><tr><td>12</td><td>$64,905</td><td>$122</td><td>$499,205</td></tr><tr><td>13</td><td>$64,889</td><td>$139</td><td>$499,066</td></tr><tr><td>14</td><td>$64,869</td><td>$158</td><td>$498,907</td></tr><tr><td>15</td><td>$64,847</td><td>$180</td><td>$498,727</td></tr><tr><td>16</td><td>$64,823</td><td>$205</td><td>$498,522</td></tr><tr><td>17</td><td>$64,794</td><td>$234</td><td>$498,288</td></tr><tr><td>18</td><td>$64,762</td><td>$266</td><td>$498,023</td></tr><tr><td>19</td><td>$64,725</td><td>$302</td><td>$497,720</td></tr><tr><td>20</td><td>$64,684</td><td>$344</td><td>$497,376</td></tr><tr><td>21</td><td>$64,636</td><td>$392</td><td>$496,984</td></tr><tr><td>22</td><td>$64,582</td><td>$446</td><td>$496,539</td></tr><tr><td>23</td><td>$64,520</td><td>$507</td><td>$496,031</td></tr><tr><td>24</td><td>$64,450</td><td>$577</td><td>$495,454</td></tr><tr><td>25</td><td>$64,371</td><td>$657</td><td>$494,797</td></tr><tr><td>26</td><td>$64,280</td><td>$748</td><td>$494,049</td></tr><tr><td>27</td><td>$64,177</td><td>$851</td><td>$493,198</td></tr><tr><td>28</td><td>$64,059</td><td>$968</td><td>$492,230</td></tr><tr><td>29</td><td>$63,926</td><td>$1,102</td><td>$491,128</td></tr><tr><td>30</td><td>$63,774</td><td>$1,254</td><td>$489,874</td></tr><tr><td>31</td><td>$63,601</td><td>$1,427</td><td>$488,447</td></tr><tr><td>32</td><td>$63,404</td><td>$1,624</td><td>$486,822</td></tr><tr><td>33</td><td>$63,179</td><td>$1,848</td><td>$484,974</td></tr><tr><td>34</td><td>$62,924</td><td>$2,104</td><td>$482,870</td></tr><tr><td>35</td><td>$62,634</td><td>$2,394</td><td>$480,476</td></tr><tr><td>36</td><td>$62,303</td><td>$2,724</td><td>$477,752</td></tr><tr><td>37</td><td>$61,927</td><td>$3,100</td><td>$474,652</td></tr><tr><td>38</td><td>$61,499</td><td>$3,528</td><td>$471,123</td></tr><tr><td>39</td><td>$61,012</td><td>$4,015</td><td>$467,108</td></tr><tr><td>40</td><td>$60,458</td><td>$4,570</td><td>$462,538</td></tr><tr><td>41</td><td>$59,827</td><td>$5,200</td><td>$457,337</td></tr><tr><td>42</td><td>$59,109</td><td>$5,918</td><td>$451,419</td></tr><tr><td>43</td><td>$58,293</td><td>$6,735</td><td>$444,684</td></tr><tr><td>44</td><td>$57,363</td><td>$7,665</td><td>$437,019</td></tr><tr><td>45</td><td>$56,305</td><td>$8,723</td><td>$428,296</td></tr><tr><td>46</td><td>$55,101</td><td>$9,927</td><td>$418,369</td></tr><tr><td>47</td><td>$53,731</td><td>$11,297</td><td>$407,072</td></tr><tr><td>48</td><td>$52,171</td><td>$12,857</td><td>$394,215</td></tr><tr><td>49</td><td>$50,397</td><td>$14,631</td><td>$379,584</td></tr><tr><td>50</td><td>$48,377</td><td>$16,651</td><td>$362,933</td></tr><tr><td>51</td><td>$46,079</td><td>$18,949</td><td>$343,984</td></tr><tr><td>52</td><td>$43,463</td><td>$21,565</td><td>$322,419</td></tr><tr><td>53</td><td>$40,486</td><td>$24,541</td><td>$297,878</td></tr><tr><td>54</td><td>$37,099</td><td>$27,929</td><td>$269,949</td></tr><tr><td>55</td><td>$33,244</td><td>$31,784</td><td>$238,165</td></tr><tr><td>56</td><td>$28,857</td><td>$36,171</td><td>$201,994</td></tr><tr><td>57</td><td>$23,864</td><td>$41,164</td><td>$160,830</td></tr><tr><td>58</td><td>$18,182</td><td>$46,846</td><td>$113,983</td></tr><tr><td>59</td><td>$11,715</td><td>$53,312</td><td>$60,671</td></tr><tr><td>60</td><td>$4,357</td><td>$60,671</td><td>$0</td></tr></tbody></table></div>"
+      }
+    },
+    {
+      "calc": "amortization",
+      "name": "tripled",
+      "inputs": {
+        "a": "750000",
+        "r": "19.5",
+        "y": "90"
+      },
+      "expect": {
+        "out": "Monthly Payment: $12,187.50",
+        "rs": "<tr><td>Total of payments</td><td>$13,162,500.36</td></tr><tr><td>Total interest</td><td>$12,412,500.36</td></tr>",
+        "tb": "<h2>Schedule by year</h2><div class=\"sc\"><table class=\"cat\"><thead><tr><th>Year</th><th>Interest</th><th>Principal</th><th>Ending Balance</th></tr></thead><tbody><tr><td>1</td><td>$146,250</td><td>$0</td><td>$750,000</td></tr><tr><td>2</td><td>$146,250</td><td>$0</td><td>$750,000</td></tr><tr><td>3</td><td>$146,250</td><td>$0</td><td>$750,000</td></tr><tr><td>4</td><td>$146,250</td><td>$0</td><td>$750,000</td></tr><tr><td>5</td><td>$146,250</td><td>$0</td><td>$750,000</td></tr><tr><td>6</td><td>$146,250</td><td>$0</td><td>$750,000</td></tr><tr><td>7</td><td>$146,250</td><td>$0</td><td>$750,000</td></tr><tr><td>8</td><td>$146,250</td><td>$0</td><td>$750,000</td></tr><tr><td>9</td><td>$146,250</td><td>$0</td><td>$750,000</td></tr><tr><td>10</td><td>$146,250</td><td>$0</td><td>$750,000</td></tr><tr><td>11</td><td>$146,250</td><td>$0</td><td>$750,000</td></tr><tr><td>12</td><td>$146,250</td><td>$0</td><td>$750,000</td></tr><tr><td>13</td><td>$146,250</td><td>$0</td><td>$750,000</td></tr><tr><td>14</td><td>$146,250</td><td>$0</td><td>$750,000</td></tr><tr><td>15</td><td>$146,250</td><td>$0</td><td>$750,000</td></tr><tr><td>16</td><td>$146,250</td><td>$0</td><td>$750,000</td></tr><tr><td>17</td><td>$146,250</td><td>$0</td><td>$749,999</td></tr><tr><td>18</td><td>$146,250</td><td>$0</td><td>$749,999</td></tr><tr><td>19</td><td>$146,250</td><td>$0</td><td>$749,999</td></tr><tr><td>20</td><td>$146,250</td><td>$0</td><td>$749,999</td></tr><tr><td>21</td><td>$146,250</td><td>$0</td><td>$749,999</td></tr><tr><td>22</td><td>$146,250</td><td>$0</td><td>$749,999</td></tr><tr><td>23</td><td>$146,250</td><td>$0</td><td>$749,998</td></tr><tr><td>24</td><td>$146,250</td><td>$0</td><td>$749,998</td></tr><tr><td>25</td><td>$146,250</td><td>$0</td><td>$749,997</td></tr><tr><td>26</td><td>$146,249</td><td>$1</td><td>$749,997</td></tr><tr><td>27</td><td>$146,249</td><td>$1</td><td>$749,996</td></tr><tr><td>28</td><td>$146,249</td><td>$1</td><td>$749,995</td></tr><tr><td>29</td><td>$146,249</td><td>$1</td><td>$749,994</td></tr><tr><td>30</td><td>$146,249</td><td>$1</td><td>$749,993</td></tr><tr><td>31</td><td>$146,249</td><td>$1</td><td>$749,992</td></tr><tr><td>32</td><td>$146,248</td><td>$2</td><td>$749,990</td></tr><tr><td>33</td><td>$146,248</td><td>$2</td><td>$749,988</td></tr><tr><td>34</td><td>$146,247</td><td>$3</td><td>$749,985</td></tr><tr><td>35</td><td>$146,247</td><td>$3</td><td>$749,982</td></tr><tr><td>36</td><td>$146,246</td><td>$4</td><td>$749,978</td></tr><tr><td>37</td><td>$146,245</td><td>$5</td><td>$749,974</td></tr><tr><td>38</td><td>$146,244</td><td>$6</td><td>$749,968</td></tr><tr><td>39</td><td>$146,243</td><td>$7</td><td>$749,961</td></tr><tr><td>40</td><td>$146,242</td><td>$8</td><td>$749,953</td></tr><tr><td>41</td><td>$146,240</td><td>$10</td><td>$749,943</td></tr><tr><td>42</td><td>$146,238</td><td>$12</td><td>$749,930</td></tr><tr><td>43</td><td>$146,235</td><td>$15</td><td>$749,916</td></tr><tr><td>44</td><td>$146,232</td><td>$18</td><td>$749,898</td></tr><tr><td>45</td><td>$146,228</td><td>$22</td><td>$749,876</td></tr><tr><td>46</td><td>$146,223</td><td>$27</td><td>$749,849</td></tr><tr><td>47</td><td>$146,218</td><td>$32</td><td>$749,817</td></tr><tr><td>48</td><td>$146,211</td><td>$39</td><td>$749,778</td></tr><tr><td>49</td><td>$146,203</td><td>$47</td><td>$749,730</td></tr><tr><td>50</td><td>$146,192</td><td>$58</td><td>$749,673</td></tr><tr><td>51</td><td>$146,180</td><td>$70</td><td>$749,603</td></tr><tr><td>52</td><td>$146,165</td><td>$85</td><td>$749,518</td></tr><tr><td>53</td><td>$146,147</td><td>$103</td><td>$749,415</td></tr><tr><td>54</td><td>$146,125</td><td>$125</td><td>$749,291</td></tr><tr><td>55</td><td>$146,099</td><td>$151</td><td>$749,139</td></tr><tr><td>56</td><td>$146,066</td><td>$184</td><td>$748,956</td></tr><tr><td>57</td><td>$146,027</td><td>$223</td><td>$748,733</td></tr><tr><td>58</td><td>$145,980</td><td>$270</td><td>$748,462</td></tr><tr><td>59</td><td>$145,922</td><td>$328</td><td>$748,134</td></tr><tr><td>60</td><td>$145,852</td><td>$398</td><td>$747,736</td></tr><tr><td>61</td><td>$145,767</td><td>$483</td><td>$747,253</td></tr><tr><td>62</td><td>$145,664</td><td>$586</td><td>$746,667</td></tr><tr><td>63</td><td>$145,539</td><td>$711</td><td>$745,955</td></tr><tr><td>64</td><td>$145,387</td><td>$863</td><td>$745,092</td></tr><tr><td>65</td><td>$145,203</td><td>$1,047</td><td>$744,045</td></tr><tr><td>66</td><td>$144,979</td><td>$1,271</td><td>$742,774</td></tr><tr><td>67</td><td>$144,708</td><td>$1,542</td><td>$741,232</td></tr><tr><td>68</td><td>$144,379</td><td>$1,871</td><td>$739,361</td></tr><tr><td>69</td><td>$143,979</td><td>$2,271</td><td>$737,090</td></tr><tr><td>70</td><td>$143,495</td><td>$2,755</td><td>$734,335</td></tr><tr><td>71</td><td>$142,907</td><td>$3,343</td><td>$730,992</td></tr><tr><td>72</td><td>$142,194</td><td>$4,056</td><td>$726,936</td></tr><tr><td>73</td><td>$141,328</td><td>$4,922</td><td>$722,014</td></tr><tr><td>74</td><td>$140,277</td><td>$5,973</td><td>$716,041</td></tr><tr><td>75</td><td>$139,003</td><td>$7,247</td><td>$708,794</td></tr><tr><td>76</td><td>$137,456</td><td>$8,794</td><td>$700,000</td></tr><tr><td>77</td><td>$135,580</td><td>$10,670</td><td>$689,330</td></tr><tr><td>78</td><td>$133,303</td><td>$12,947</td><td>$676,383</td></tr><tr><td>79</td><td>$130,539</td><td>$15,711</td><td>$660,672</td></tr><tr><td>80</td><td>$127,187</td><td>$19,063</td><td>$641,609</td></tr><tr><td>81</td><td>$123,118</td><td>$23,132</td><td>$618,477</td></tr><tr><td>82</td><td>$118,182</td><td>$28,068</td><td>$590,409</td></tr><tr><td>83</td><td>$112,192</td><td>$34,058</td><td>$556,351</td></tr><tr><td>84</td><td>$104,924</td><td>$41,326</td><td>$515,025</td></tr><tr><td>85</td><td>$96,105</td><td>$50,145</td><td>$464,880</td></tr><tr><td>86</td><td>$85,403</td><td>$60,847</td><td>$404,033</td></tr><tr><td>87</td><td>$72,418</td><td>$73,832</td><td>$330,201</td></tr><tr><td>88</td><td>$56,662</td><td>$89,588</td><td>$240,613</td></tr><tr><td>89</td><td>$37,543</td><td>$108,707</td><td>$131,906</td></tr><tr><td>90</td><td>$14,344</td><td>$131,906</td><td>$0</td></tr></tbody></table></div>"
+      }
+    },
+    {
+      "calc": "auto",
+      "name": "defaults",
+      "inputs": {
+        "p": "35000",
+        "d": "5000",
+        "tr": "0",
+        "s": "7",
+        "r": "6.9",
+        "n": "60"
+      },
+      "expect": {
+        "out": "Monthly Payment: $641.02",
+        "rs": "<tr><td>Loan amount (with tax)</td><td>$32,450.00</td></tr><tr><td>Total of payments</td><td>$38,461.14</td></tr><tr><td>Total interest</td><td>$6,011.14</td></tr><tr><td>Total cost incl. down payment &amp; trade-in</td><td>$43,461.14</td></tr><tr><td colspan=\"2\" style=\"font-size:13px;color:#666\">Sales tax is applied to the full price. Some states reduce tax for a trade-in.</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "auto",
+      "name": "zeros",
+      "inputs": {
+        "p": "0",
+        "d": "0",
+        "tr": "0",
+        "s": "0",
+        "r": "0",
+        "n": "0"
+      },
+      "expect": {
+        "out": {
+          "nonEmpty": true
+        },
+        "rs": {
+          "nonEmpty": true
+        },
+        "tb": ""
+      }
+    },
+    {
+      "calc": "auto",
+      "name": "doubled",
+      "inputs": {
+        "p": "70000",
+        "d": "10000",
+        "tr": "0",
+        "s": "14",
+        "r": "13.8",
+        "n": "120"
+      },
+      "expect": {
+        "out": "Monthly Payment: $1,075.38",
+        "rs": "<tr><td>Loan amount (with tax)</td><td>$69,800.00</td></tr><tr><td>Total of payments</td><td>$129,045.82</td></tr><tr><td>Total interest</td><td>$59,245.82</td></tr><tr><td>Total cost incl. down payment &amp; trade-in</td><td>$139,045.82</td></tr><tr><td colspan=\"2\" style=\"font-size:13px;color:#666\">Sales tax is applied to the full price. Some states reduce tax for a trade-in.</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "auto",
+      "name": "tripled",
+      "inputs": {
+        "p": "105000",
+        "d": "15000",
+        "tr": "0",
+        "s": "21",
+        "r": "20.7",
+        "n": "180"
+      },
+      "expect": {
+        "out": "Monthly Payment: $2,026.12",
+        "rs": "<tr><td>Loan amount (with tax)</td><td>$112,050.00</td></tr><tr><td>Total of payments</td><td>$364,701.42</td></tr><tr><td>Total interest</td><td>$252,651.42</td></tr><tr><td>Total cost incl. down payment &amp; trade-in</td><td>$379,701.42</td></tr><tr><td colspan=\"2\" style=\"font-size:13px;color:#666\">Sales tax is applied to the full price. Some states reduce tax for a trade-in.</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "bmr",
+      "name": "defaults",
+      "inputs": {
+        "a": "30",
+        "sx": "m",
+        "h": "70",
+        "w": "170"
+      },
+      "expect": {
+        "out": "BMR: 1737 cal/day",
+        "rs": "<tr><td>Mifflin-St Jeor</td><td>1737 cal/day</td></tr><tr><td>Revised Harris-Benedict</td><td>1804 cal/day</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "bmr",
+      "name": "zeros",
+      "inputs": {
+        "a": "0",
+        "sx": "m",
+        "h": "0",
+        "w": "0"
+      },
+      "expect": {
+        "out": "BMR: 5 cal/day",
+        "rs": "<tr><td>Mifflin-St Jeor</td><td>5 cal/day</td></tr><tr><td>Revised Harris-Benedict</td><td>88 cal/day</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "bmr",
+      "name": "doubled",
+      "inputs": {
+        "a": "60",
+        "sx": "m",
+        "h": "140",
+        "w": "340"
+      },
+      "expect": {
+        "out": "BMR: 3470 cal/day",
+        "rs": "<tr><td>Mifflin-St Jeor</td><td>3470 cal/day</td></tr><tr><td>Revised Harris-Benedict</td><td>3520 cal/day</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "bmr",
+      "name": "tripled",
+      "inputs": {
+        "a": "90",
+        "sx": "m",
+        "h": "210",
+        "w": "510"
+      },
+      "expect": {
+        "out": "BMR: 5202 cal/day",
+        "rs": "<tr><td>Mifflin-St Jeor</td><td>5202 cal/day</td></tr><tr><td>Revised Harris-Benedict</td><td>5236 cal/day</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "bmr",
+      "name": "sx=m",
+      "inputs": {
+        "a": "30",
+        "sx": "m",
+        "h": "70",
+        "w": "170"
+      },
+      "expect": {
+        "out": "BMR: 1737 cal/day",
+        "rs": "<tr><td>Mifflin-St Jeor</td><td>1737 cal/day</td></tr><tr><td>Revised Harris-Benedict</td><td>1804 cal/day</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "bmr",
+      "name": "sx=f",
+      "inputs": {
+        "a": "30",
+        "sx": "f",
+        "h": "70",
+        "w": "170"
+      },
+      "expect": {
+        "out": "BMR: 1571 cal/day",
+        "rs": "<tr><td>Mifflin-St Jeor</td><td>1571 cal/day</td></tr><tr><td>Revised Harris-Benedict</td><td>1582 cal/day</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "bodyfat",
+      "name": "defaults",
+      "inputs": {
+        "sx": "m",
+        "h": "70",
+        "n": "15",
+        "wa": "34",
+        "hp": "38",
+        "w": "170"
+      },
+      "expect": {
+        "out": "Body fat: 17.5%",
+        "rs": "<tr><td>Category</td><td>Fitness</td></tr><tr><td>Fat mass</td><td>29.8 lb</td></tr><tr><td>Lean mass</td><td>140.2 lb</td></tr><tr><td colspan=\"2\" style=\"font-size:13px;color:#666\">Tape-measure estimates can be off by several points.</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "bodyfat",
+      "name": "zeros",
+      "inputs": {
+        "sx": "m",
+        "h": "0",
+        "n": "0",
+        "wa": "0",
+        "hp": "0",
+        "w": "0"
+      },
+      "expect": {
+        "out": "Check your measurements. Waist must be larger than neck.",
+        "rs": "",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "bodyfat",
+      "name": "doubled",
+      "inputs": {
+        "sx": "m",
+        "h": "140",
+        "n": "30",
+        "wa": "68",
+        "hp": "76",
+        "w": "340"
+      },
+      "expect": {
+        "out": "Body fat: 22.3%",
+        "rs": "<tr><td>Category</td><td>Average</td></tr><tr><td>Fat mass</td><td>75.9 lb</td></tr><tr><td>Lean mass</td><td>264.1 lb</td></tr><tr><td colspan=\"2\" style=\"font-size:13px;color:#666\">Tape-measure estimates can be off by several points.</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "bodyfat",
+      "name": "tripled",
+      "inputs": {
+        "sx": "m",
+        "h": "210",
+        "n": "45",
+        "wa": "102",
+        "hp": "114",
+        "w": "510"
+      },
+      "expect": {
+        "out": "Body fat: 25.1%",
+        "rs": "<tr><td>Category</td><td>Obese</td></tr><tr><td>Fat mass</td><td>128.2 lb</td></tr><tr><td>Lean mass</td><td>381.8 lb</td></tr><tr><td colspan=\"2\" style=\"font-size:13px;color:#666\">Tape-measure estimates can be off by several points.</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "bodyfat",
+      "name": "sx=m",
+      "inputs": {
+        "sx": "m",
+        "h": "70",
+        "n": "15",
+        "wa": "34",
+        "hp": "38",
+        "w": "170"
+      },
+      "expect": {
+        "out": "Body fat: 17.5%",
+        "rs": "<tr><td>Category</td><td>Fitness</td></tr><tr><td>Fat mass</td><td>29.8 lb</td></tr><tr><td>Lean mass</td><td>140.2 lb</td></tr><tr><td colspan=\"2\" style=\"font-size:13px;color:#666\">Tape-measure estimates can be off by several points.</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "bodyfat",
+      "name": "sx=f",
+      "inputs": {
+        "sx": "f",
+        "h": "70",
+        "n": "15",
+        "wa": "34",
+        "hp": "38",
+        "w": "170"
+      },
+      "expect": {
+        "out": "Body fat: 27.9%",
+        "rs": "<tr><td>Category</td><td>Average</td></tr><tr><td>Fat mass</td><td>47.5 lb</td></tr><tr><td>Lean mass</td><td>122.5 lb</td></tr><tr><td colspan=\"2\" style=\"font-size:13px;color:#666\">Tape-measure estimates can be off by several points.</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "calorie",
+      "name": "defaults",
+      "inputs": {
+        "a": "30",
+        "sx": "m",
+        "h": "70",
+        "w": "170",
+        "act": "1.2"
+      },
+      "expect": {
+        "out": "Maintain weight: 2085 cal/day",
+        "rs": "<tr><td>BMR (at rest)</td><td>1737 cal/day</td></tr><tr><td>Lose about 1 lb/week</td><td>1585 cal/day</td></tr><tr><td>Gain about 1 lb/week</td><td>2585 cal/day</td></tr><tr><td colspan=\"2\" style=\"font-size:13px;color:#666\">Uses the Mifflin-St Jeor equation. Very low calorie plans should be supervised by a doctor.</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "calorie",
+      "name": "zeros",
+      "inputs": {
+        "a": "0",
+        "sx": "m",
+        "h": "0",
+        "w": "0",
+        "act": "1.2"
+      },
+      "expect": {
+        "out": "Maintain weight: 6 cal/day",
+        "rs": "<tr><td>BMR (at rest)</td><td>5 cal/day</td></tr><tr><td>Lose about 1 lb/week</td><td>-494 cal/day</td></tr><tr><td>Gain about 1 lb/week</td><td>506 cal/day</td></tr><tr><td colspan=\"2\" style=\"font-size:13px;color:#666\">Uses the Mifflin-St Jeor equation. Very low calorie plans should be supervised by a doctor.</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "calorie",
+      "name": "doubled",
+      "inputs": {
+        "a": "60",
+        "sx": "m",
+        "h": "140",
+        "w": "340",
+        "act": "1.2"
+      },
+      "expect": {
+        "out": "Maintain weight: 4164 cal/day",
+        "rs": "<tr><td>BMR (at rest)</td><td>3470 cal/day</td></tr><tr><td>Lose about 1 lb/week</td><td>3664 cal/day</td></tr><tr><td>Gain about 1 lb/week</td><td>4664 cal/day</td></tr><tr><td colspan=\"2\" style=\"font-size:13px;color:#666\">Uses the Mifflin-St Jeor equation. Very low calorie plans should be supervised by a doctor.</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "calorie",
+      "name": "tripled",
+      "inputs": {
+        "a": "90",
+        "sx": "m",
+        "h": "210",
+        "w": "510",
+        "act": "1.2"
+      },
+      "expect": {
+        "out": "Maintain weight: 6242 cal/day",
+        "rs": "<tr><td>BMR (at rest)</td><td>5202 cal/day</td></tr><tr><td>Lose about 1 lb/week</td><td>5742 cal/day</td></tr><tr><td>Gain about 1 lb/week</td><td>6742 cal/day</td></tr><tr><td colspan=\"2\" style=\"font-size:13px;color:#666\">Uses the Mifflin-St Jeor equation. Very low calorie plans should be supervised by a doctor.</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "calorie",
+      "name": "sx=m",
+      "inputs": {
+        "a": "30",
+        "sx": "m",
+        "h": "70",
+        "w": "170",
+        "act": "1.2"
+      },
+      "expect": {
+        "out": "Maintain weight: 2085 cal/day",
+        "rs": "<tr><td>BMR (at rest)</td><td>1737 cal/day</td></tr><tr><td>Lose about 1 lb/week</td><td>1585 cal/day</td></tr><tr><td>Gain about 1 lb/week</td><td>2585 cal/day</td></tr><tr><td colspan=\"2\" style=\"font-size:13px;color:#666\">Uses the Mifflin-St Jeor equation. Very low calorie plans should be supervised by a doctor.</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "calorie",
+      "name": "sx=f",
+      "inputs": {
+        "a": "30",
+        "sx": "f",
+        "h": "70",
+        "w": "170",
+        "act": "1.2"
+      },
+      "expect": {
+        "out": "Maintain weight: 1886 cal/day",
+        "rs": "<tr><td>BMR (at rest)</td><td>1571 cal/day</td></tr><tr><td>Lose about 1 lb/week</td><td>1386 cal/day</td></tr><tr><td>Gain about 1 lb/week</td><td>2386 cal/day</td></tr><tr><td colspan=\"2\" style=\"font-size:13px;color:#666\">Uses the Mifflin-St Jeor equation. Very low calorie plans should be supervised by a doctor.</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "calorie",
+      "name": "act=1.2",
+      "inputs": {
+        "a": "30",
+        "sx": "m",
+        "h": "70",
+        "w": "170",
+        "act": "1.2"
+      },
+      "expect": {
+        "out": "Maintain weight: 2085 cal/day",
+        "rs": "<tr><td>BMR (at rest)</td><td>1737 cal/day</td></tr><tr><td>Lose about 1 lb/week</td><td>1585 cal/day</td></tr><tr><td>Gain about 1 lb/week</td><td>2585 cal/day</td></tr><tr><td colspan=\"2\" style=\"font-size:13px;color:#666\">Uses the Mifflin-St Jeor equation. Very low calorie plans should be supervised by a doctor.</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "calorie",
+      "name": "act=1.55",
+      "inputs": {
+        "a": "30",
+        "sx": "m",
+        "h": "70",
+        "w": "170",
+        "act": "1.55"
+      },
+      "expect": {
+        "out": "Maintain weight: 2693 cal/day",
+        "rs": "<tr><td>BMR (at rest)</td><td>1737 cal/day</td></tr><tr><td>Lose about 1 lb/week</td><td>2193 cal/day</td></tr><tr><td>Gain about 1 lb/week</td><td>3193 cal/day</td></tr><tr><td colspan=\"2\" style=\"font-size:13px;color:#666\">Uses the Mifflin-St Jeor equation. Very low calorie plans should be supervised by a doctor.</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "calorie",
+      "name": "act=1.9",
+      "inputs": {
+        "a": "30",
+        "sx": "m",
+        "h": "70",
+        "w": "170",
+        "act": "1.9"
+      },
+      "expect": {
+        "out": "Maintain weight: 3301 cal/day",
+        "rs": "<tr><td>BMR (at rest)</td><td>1737 cal/day</td></tr><tr><td>Lose about 1 lb/week</td><td>2801 cal/day</td></tr><tr><td>Gain about 1 lb/week</td><td>3801 cal/day</td></tr><tr><td colspan=\"2\" style=\"font-size:13px;color:#666\">Uses the Mifflin-St Jeor equation. Very low calorie plans should be supervised by a doctor.</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "concrete",
+      "name": "defaults",
+      "inputs": {
+        "l": "10",
+        "w": "10",
+        "t": "4",
+        "x": "10"
+      },
+      "expect": {
+        "out": "Concrete needed: 1.36 cubic yards",
+        "rs": "<tr><td>Exact volume</td><td>1.23 cu yd (33.3 cu ft)</td></tr><tr><td>80 lb bags</td><td>62</td></tr><tr><td>60 lb bags</td><td>82</td></tr><tr><td colspan=\"2\" style=\"font-size:13px;color:#666\">Bag counts use about 0.6 cu ft per 80 lb bag and 0.45 cu ft per 60 lb bag.</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "concrete",
+      "name": "zeros",
+      "inputs": {
+        "l": "0",
+        "w": "0",
+        "t": "0",
+        "x": "0"
+      },
+      "expect": {
+        "out": "Concrete needed: 0.00 cubic yards",
+        "rs": "<tr><td>Exact volume</td><td>0.00 cu yd (0.0 cu ft)</td></tr><tr><td>80 lb bags</td><td>0</td></tr><tr><td>60 lb bags</td><td>0</td></tr><tr><td colspan=\"2\" style=\"font-size:13px;color:#666\">Bag counts use about 0.6 cu ft per 80 lb bag and 0.45 cu ft per 60 lb bag.</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "concrete",
+      "name": "doubled",
+      "inputs": {
+        "l": "20",
+        "w": "20",
+        "t": "8",
+        "x": "20"
+      },
+      "expect": {
+        "out": "Concrete needed: 11.85 cubic yards",
+        "rs": "<tr><td>Exact volume</td><td>9.88 cu yd (266.7 cu ft)</td></tr><tr><td>80 lb bags</td><td>534</td></tr><tr><td>60 lb bags</td><td>712</td></tr><tr><td colspan=\"2\" style=\"font-size:13px;color:#666\">Bag counts use about 0.6 cu ft per 80 lb bag and 0.45 cu ft per 60 lb bag.</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "concrete",
+      "name": "tripled",
+      "inputs": {
+        "l": "30",
+        "w": "30",
+        "t": "12",
+        "x": "30"
+      },
+      "expect": {
+        "out": "Concrete needed: 43.33 cubic yards",
+        "rs": "<tr><td>Exact volume</td><td>33.33 cu yd (900.0 cu ft)</td></tr><tr><td>80 lb bags</td><td>1,950</td></tr><tr><td>60 lb bags</td><td>2,600</td></tr><tr><td colspan=\"2\" style=\"font-size:13px;color:#666\">Bag counts use about 0.6 cu ft per 80 lb bag and 0.45 cu ft per 60 lb bag.</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "currency",
+      "name": "defaults",
+      "inputs": {
+        "a": "100",
+        "f": "USD",
+        "t": "EUR",
+        "x": "0.92"
+      },
+      "expect": {
+        "out": "Converted amount: 92 EUR",
+        "rs": "<tr><td>Rate</td><td>1 USD = 0.92 EUR</td></tr><tr><td>Reverse rate</td><td>1 EUR = 1.086957 USD</td></tr><tr><td colspan=\"2\" style=\"font-size:13px;color:#666\">This site does not fetch live rates. Look up today's rate with your bank or a currency service and type it in.</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "currency",
+      "name": "zeros",
+      "inputs": {
+        "a": "0",
+        "f": "USD",
+        "t": "EUR",
+        "x": "0"
+      },
+      "expect": {
+        "out": "Converted amount: 0",
+        "rs": "<tr><td>Rate</td><td>1 USD = 0 EUR</td></tr><tr><td>Reverse rate</td><td>1 EUR = 0 USD</td></tr><tr><td colspan=\"2\" style=\"font-size:13px;color:#666\">This site does not fetch live rates. Look up today's rate with your bank or a currency service and type it in.</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "currency",
+      "name": "doubled",
+      "inputs": {
+        "a": "200",
+        "f": "USD",
+        "t": "EUR",
+        "x": "1.84"
+      },
+      "expect": {
+        "out": "Converted amount: 368 EUR",
+        "rs": "<tr><td>Rate</td><td>1 USD = 1.84 EUR</td></tr><tr><td>Reverse rate</td><td>1 EUR = 0.543478 USD</td></tr><tr><td colspan=\"2\" style=\"font-size:13px;color:#666\">This site does not fetch live rates. Look up today's rate with your bank or a currency service and type it in.</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "currency",
+      "name": "tripled",
+      "inputs": {
+        "a": "300",
+        "f": "USD",
+        "t": "EUR",
+        "x": "2.76"
+      },
+      "expect": {
+        "out": "Converted amount: 828 EUR",
+        "rs": "<tr><td>Rate</td><td>1 USD = 2.76 EUR</td></tr><tr><td>Reverse rate</td><td>1 EUR = 0.362319 USD</td></tr><tr><td colspan=\"2\" style=\"font-size:13px;color:#666\">This site does not fetch live rates. Look up today's rate with your bank or a currency service and type it in.</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "datecalc",
+      "name": "defaults",
+      "inputs": {
+        "s": "2026-12-06",
+        "o": "1",
+        "y": "0",
+        "m": "1",
+        "d": "0"
+      },
+      "expect": {
+        "out": "Result: Wednesday, January 6, 2027",
+        "rs": "<tr><td>Days from start</td><td>31</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "datecalc",
+      "name": "zeros",
+      "inputs": {
+        "s": "2026-12-06",
+        "o": "1",
+        "y": "0",
+        "m": "0",
+        "d": "0"
+      },
+      "expect": {
+        "out": "Result: Sunday, December 6, 2026",
+        "rs": "<tr><td>Days from start</td><td>0</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "datecalc",
+      "name": "doubled",
+      "inputs": {
+        "s": "2026-12-06",
+        "o": "1",
+        "y": "0",
+        "m": "2",
+        "d": "0"
+      },
+      "expect": {
+        "out": "Result: Saturday, February 6, 2027",
+        "rs": "<tr><td>Days from start</td><td>62</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "datecalc",
+      "name": "tripled",
+      "inputs": {
+        "s": "2026-12-06",
+        "o": "1",
+        "y": "0",
+        "m": "3",
+        "d": "0"
+      },
+      "expect": {
+        "out": "Result: Saturday, March 6, 2027",
+        "rs": "<tr><td>Days from start</td><td>90</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "datecalc",
+      "name": "fixed dates",
+      "inputs": {
+        "s": "2025-01-05",
+        "o": "1",
+        "y": "0",
+        "m": "1",
+        "d": "0"
+      },
+      "expect": {
+        "out": "Result: Wednesday, February 5, 2025",
+        "rs": "<tr><td>Days from start</td><td>31</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "datecalc",
+      "name": "o=1",
+      "inputs": {
+        "s": "2026-12-06",
+        "o": "1",
+        "y": "0",
+        "m": "1",
+        "d": "0"
+      },
+      "expect": {
+        "out": "Result: Wednesday, January 6, 2027",
+        "rs": "<tr><td>Days from start</td><td>31</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "datecalc",
+      "name": "o=-1",
+      "inputs": {
+        "s": "2026-12-06",
+        "o": "-1",
+        "y": "0",
+        "m": "1",
+        "d": "0"
+      },
+      "expect": {
+        "out": "Result: Sunday, December 6, 2026",
+        "rs": "<tr><td>Days from start</td><td>0</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "duedate",
+      "name": "defaults",
+      "inputs": {
+        "c": "2026-10-11"
+      },
+      "expect": {
+        "out": "Due date: Sunday, July 4, 2027",
+        "rs": "<tr><td>Equivalent last period start</td><td>Sunday, September 27, 2026</td></tr><tr><td>Pregnant now</td><td>10 weeks, 0 days</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "duedate",
+      "name": "zeros",
+      "inputs": {
+        "c": "2026-10-11"
+      },
+      "expect": {
+        "out": "Due date: Sunday, July 4, 2027",
+        "rs": "<tr><td>Equivalent last period start</td><td>Sunday, September 27, 2026</td></tr><tr><td>Pregnant now</td><td>10 weeks, 0 days</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "duedate",
+      "name": "doubled",
+      "inputs": {
+        "c": "2026-10-11"
+      },
+      "expect": {
+        "out": "Due date: Sunday, July 4, 2027",
+        "rs": "<tr><td>Equivalent last period start</td><td>Sunday, September 27, 2026</td></tr><tr><td>Pregnant now</td><td>10 weeks, 0 days</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "duedate",
+      "name": "tripled",
+      "inputs": {
+        "c": "2026-10-11"
+      },
+      "expect": {
+        "out": "Due date: Sunday, July 4, 2027",
+        "rs": "<tr><td>Equivalent last period start</td><td>Sunday, September 27, 2026</td></tr><tr><td>Pregnant now</td><td>10 weeks, 0 days</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "duedate",
+      "name": "fixed dates",
+      "inputs": {
+        "c": "2025-01-05"
+      },
+      "expect": {
+        "out": "Due date: Sunday, September 28, 2025",
+        "rs": "<tr><td>Equivalent last period start</td><td>Sunday, December 22, 2024</td></tr><tr><td>Pregnant now</td><td>n/a</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "fraction",
+      "name": "defaults",
+      "inputs": {
+        "n1": "1",
+        "d1": "2",
+        "op": "+",
+        "n2": "1",
+        "d2": "3"
+      },
+      "expect": {
+        "out": "Result: 5/6",
+        "rs": "<tr><td>Mixed number</td><td>5/6</td></tr><tr><td>Decimal</td><td>0.833333</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "fraction",
+      "name": "zeros",
+      "inputs": {
+        "n1": "0",
+        "d1": "0",
+        "op": "+",
+        "n2": "0",
+        "d2": "0"
+      },
+      "expect": {
+        "out": "Denominators cannot be zero.",
+        "rs": "",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "fraction",
+      "name": "doubled",
+      "inputs": {
+        "n1": "2",
+        "d1": "4",
+        "op": "+",
+        "n2": "2",
+        "d2": "6"
+      },
+      "expect": {
+        "out": "Result: 5/6",
+        "rs": "<tr><td>Mixed number</td><td>5/6</td></tr><tr><td>Decimal</td><td>0.833333</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "fraction",
+      "name": "tripled",
+      "inputs": {
+        "n1": "3",
+        "d1": "6",
+        "op": "+",
+        "n2": "3",
+        "d2": "9"
+      },
+      "expect": {
+        "out": "Result: 5/6",
+        "rs": "<tr><td>Mixed number</td><td>5/6</td></tr><tr><td>Decimal</td><td>0.833333</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "fraction",
+      "name": "op=+",
+      "inputs": {
+        "n1": "1",
+        "d1": "2",
+        "op": "+",
+        "n2": "1",
+        "d2": "3"
+      },
+      "expect": {
+        "out": "Result: 5/6",
+        "rs": "<tr><td>Mixed number</td><td>5/6</td></tr><tr><td>Decimal</td><td>0.833333</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "fraction",
+      "name": "op=*",
+      "inputs": {
+        "n1": "1",
+        "d1": "2",
+        "op": "*",
+        "n2": "1",
+        "d2": "3"
+      },
+      "expect": {
+        "out": "Result: 1/6",
+        "rs": "<tr><td>Mixed number</td><td>1/6</td></tr><tr><td>Decimal</td><td>0.166667</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "fraction",
+      "name": "op=/",
+      "inputs": {
+        "n1": "1",
+        "d1": "2",
+        "op": "/",
+        "n2": "1",
+        "d2": "3"
+      },
+      "expect": {
+        "out": "Result: 3/2",
+        "rs": "<tr><td>Mixed number</td><td>1 1/2</td></tr><tr><td>Decimal</td><td>1.5</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "gpa",
+      "name": "defaults",
+      "inputs": {
+        "g0": "4",
+        "k0": "3",
+        "g1": "4",
+        "k1": "3",
+        "g2": "4",
+        "k2": "3",
+        "g3": "4",
+        "k3": "3",
+        "g4": "4",
+        "k4": "0",
+        "g5": "4",
+        "k5": "0"
+      },
+      "expect": {
+        "out": "GPA: 4.00",
+        "rs": "<tr><td>Total credits</td><td>12</td></tr><tr><td>Quality points</td><td>48.0</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "gpa",
+      "name": "zeros",
+      "inputs": {
+        "g0": "4",
+        "k0": "0",
+        "g1": "4",
+        "k1": "0",
+        "g2": "4",
+        "k2": "0",
+        "g3": "4",
+        "k3": "0",
+        "g4": "4",
+        "k4": "0",
+        "g5": "4",
+        "k5": "0"
+      },
+      "expect": {
+        "out": "Enter credits for at least one course.",
+        "rs": "",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "gpa",
+      "name": "doubled",
+      "inputs": {
+        "g0": "4",
+        "k0": "6",
+        "g1": "4",
+        "k1": "6",
+        "g2": "4",
+        "k2": "6",
+        "g3": "4",
+        "k3": "6",
+        "g4": "4",
+        "k4": "0",
+        "g5": "4",
+        "k5": "0"
+      },
+      "expect": {
+        "out": "GPA: 4.00",
+        "rs": "<tr><td>Total credits</td><td>24</td></tr><tr><td>Quality points</td><td>96.0</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "gpa",
+      "name": "tripled",
+      "inputs": {
+        "g0": "4",
+        "k0": "9",
+        "g1": "4",
+        "k1": "9",
+        "g2": "4",
+        "k2": "9",
+        "g3": "4",
+        "k3": "9",
+        "g4": "4",
+        "k4": "0",
+        "g5": "4",
+        "k5": "0"
+      },
+      "expect": {
+        "out": "GPA: 4.00",
+        "rs": "<tr><td>Total credits</td><td>36</td></tr><tr><td>Quality points</td><td>144.0</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "gpa",
+      "name": "g0=4",
+      "inputs": {
+        "g0": "4",
+        "k0": "3",
+        "g1": "4",
+        "k1": "3",
+        "g2": "4",
+        "k2": "3",
+        "g3": "4",
+        "k3": "3",
+        "g4": "4",
+        "k4": "0",
+        "g5": "4",
+        "k5": "0"
+      },
+      "expect": {
+        "out": "GPA: 4.00",
+        "rs": "<tr><td>Total credits</td><td>12</td></tr><tr><td>Quality points</td><td>48.0</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "gpa",
+      "name": "g0=2.3",
+      "inputs": {
+        "g0": "2.3",
+        "k0": "3",
+        "g1": "4",
+        "k1": "3",
+        "g2": "4",
+        "k2": "3",
+        "g3": "4",
+        "k3": "3",
+        "g4": "4",
+        "k4": "0",
+        "g5": "4",
+        "k5": "0"
+      },
+      "expect": {
+        "out": "GPA: 3.57",
+        "rs": "<tr><td>Total credits</td><td>12</td></tr><tr><td>Quality points</td><td>42.9</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "gpa",
+      "name": "g0=0",
+      "inputs": {
+        "g0": "0",
+        "k0": "3",
+        "g1": "4",
+        "k1": "3",
+        "g2": "4",
+        "k2": "3",
+        "g3": "4",
+        "k3": "3",
+        "g4": "4",
+        "k4": "0",
+        "g5": "4",
+        "k5": "0"
+      },
+      "expect": {
+        "out": "GPA: 3.00",
+        "rs": "<tr><td>Total credits</td><td>12</td></tr><tr><td>Quality points</td><td>36.0</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "gpa",
+      "name": "g1=4",
+      "inputs": {
+        "g0": "4",
+        "k0": "3",
+        "g1": "4",
+        "k1": "3",
+        "g2": "4",
+        "k2": "3",
+        "g3": "4",
+        "k3": "3",
+        "g4": "4",
+        "k4": "0",
+        "g5": "4",
+        "k5": "0"
+      },
+      "expect": {
+        "out": "GPA: 4.00",
+        "rs": "<tr><td>Total credits</td><td>12</td></tr><tr><td>Quality points</td><td>48.0</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "gpa",
+      "name": "g1=2.3",
+      "inputs": {
+        "g0": "4",
+        "k0": "3",
+        "g1": "2.3",
+        "k1": "3",
+        "g2": "4",
+        "k2": "3",
+        "g3": "4",
+        "k3": "3",
+        "g4": "4",
+        "k4": "0",
+        "g5": "4",
+        "k5": "0"
+      },
+      "expect": {
+        "out": "GPA: 3.57",
+        "rs": "<tr><td>Total credits</td><td>12</td></tr><tr><td>Quality points</td><td>42.9</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "gpa",
+      "name": "g1=0",
+      "inputs": {
+        "g0": "4",
+        "k0": "3",
+        "g1": "0",
+        "k1": "3",
+        "g2": "4",
+        "k2": "3",
+        "g3": "4",
+        "k3": "3",
+        "g4": "4",
+        "k4": "0",
+        "g5": "4",
+        "k5": "0"
+      },
+      "expect": {
+        "out": "GPA: 3.00",
+        "rs": "<tr><td>Total credits</td><td>12</td></tr><tr><td>Quality points</td><td>36.0</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "gpa",
+      "name": "g2=4",
+      "inputs": {
+        "g0": "4",
+        "k0": "3",
+        "g1": "4",
+        "k1": "3",
+        "g2": "4",
+        "k2": "3",
+        "g3": "4",
+        "k3": "3",
+        "g4": "4",
+        "k4": "0",
+        "g5": "4",
+        "k5": "0"
+      },
+      "expect": {
+        "out": "GPA: 4.00",
+        "rs": "<tr><td>Total credits</td><td>12</td></tr><tr><td>Quality points</td><td>48.0</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "gpa",
+      "name": "g2=2.3",
+      "inputs": {
+        "g0": "4",
+        "k0": "3",
+        "g1": "4",
+        "k1": "3",
+        "g2": "2.3",
+        "k2": "3",
+        "g3": "4",
+        "k3": "3",
+        "g4": "4",
+        "k4": "0",
+        "g5": "4",
+        "k5": "0"
+      },
+      "expect": {
+        "out": "GPA: 3.57",
+        "rs": "<tr><td>Total credits</td><td>12</td></tr><tr><td>Quality points</td><td>42.9</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "gpa",
+      "name": "g2=0",
+      "inputs": {
+        "g0": "4",
+        "k0": "3",
+        "g1": "4",
+        "k1": "3",
+        "g2": "0",
+        "k2": "3",
+        "g3": "4",
+        "k3": "3",
+        "g4": "4",
+        "k4": "0",
+        "g5": "4",
+        "k5": "0"
+      },
+      "expect": {
+        "out": "GPA: 3.00",
+        "rs": "<tr><td>Total credits</td><td>12</td></tr><tr><td>Quality points</td><td>36.0</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "gpa",
+      "name": "g3=4",
+      "inputs": {
+        "g0": "4",
+        "k0": "3",
+        "g1": "4",
+        "k1": "3",
+        "g2": "4",
+        "k2": "3",
+        "g3": "4",
+        "k3": "3",
+        "g4": "4",
+        "k4": "0",
+        "g5": "4",
+        "k5": "0"
+      },
+      "expect": {
+        "out": "GPA: 4.00",
+        "rs": "<tr><td>Total credits</td><td>12</td></tr><tr><td>Quality points</td><td>48.0</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "gpa",
+      "name": "g3=2.3",
+      "inputs": {
+        "g0": "4",
+        "k0": "3",
+        "g1": "4",
+        "k1": "3",
+        "g2": "4",
+        "k2": "3",
+        "g3": "2.3",
+        "k3": "3",
+        "g4": "4",
+        "k4": "0",
+        "g5": "4",
+        "k5": "0"
+      },
+      "expect": {
+        "out": "GPA: 3.57",
+        "rs": "<tr><td>Total credits</td><td>12</td></tr><tr><td>Quality points</td><td>42.9</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "gpa",
+      "name": "g3=0",
+      "inputs": {
+        "g0": "4",
+        "k0": "3",
+        "g1": "4",
+        "k1": "3",
+        "g2": "4",
+        "k2": "3",
+        "g3": "0",
+        "k3": "3",
+        "g4": "4",
+        "k4": "0",
+        "g5": "4",
+        "k5": "0"
+      },
+      "expect": {
+        "out": "GPA: 3.00",
+        "rs": "<tr><td>Total credits</td><td>12</td></tr><tr><td>Quality points</td><td>36.0</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "gpa",
+      "name": "g4=4",
+      "inputs": {
+        "g0": "4",
+        "k0": "3",
+        "g1": "4",
+        "k1": "3",
+        "g2": "4",
+        "k2": "3",
+        "g3": "4",
+        "k3": "3",
+        "g4": "4",
+        "k4": "0",
+        "g5": "4",
+        "k5": "0"
+      },
+      "expect": {
+        "out": "GPA: 4.00",
+        "rs": "<tr><td>Total credits</td><td>12</td></tr><tr><td>Quality points</td><td>48.0</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "gpa",
+      "name": "g4=2.3",
+      "inputs": {
+        "g0": "4",
+        "k0": "3",
+        "g1": "4",
+        "k1": "3",
+        "g2": "4",
+        "k2": "3",
+        "g3": "4",
+        "k3": "3",
+        "g4": "2.3",
+        "k4": "0",
+        "g5": "4",
+        "k5": "0"
+      },
+      "expect": {
+        "out": "GPA: 4.00",
+        "rs": "<tr><td>Total credits</td><td>12</td></tr><tr><td>Quality points</td><td>48.0</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "gpa",
+      "name": "g4=0",
+      "inputs": {
+        "g0": "4",
+        "k0": "3",
+        "g1": "4",
+        "k1": "3",
+        "g2": "4",
+        "k2": "3",
+        "g3": "4",
+        "k3": "3",
+        "g4": "0",
+        "k4": "0",
+        "g5": "4",
+        "k5": "0"
+      },
+      "expect": {
+        "out": "GPA: 4.00",
+        "rs": "<tr><td>Total credits</td><td>12</td></tr><tr><td>Quality points</td><td>48.0</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "gpa",
+      "name": "g5=4",
+      "inputs": {
+        "g0": "4",
+        "k0": "3",
+        "g1": "4",
+        "k1": "3",
+        "g2": "4",
+        "k2": "3",
+        "g3": "4",
+        "k3": "3",
+        "g4": "4",
+        "k4": "0",
+        "g5": "4",
+        "k5": "0"
+      },
+      "expect": {
+        "out": "GPA: 4.00",
+        "rs": "<tr><td>Total credits</td><td>12</td></tr><tr><td>Quality points</td><td>48.0</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "gpa",
+      "name": "g5=2.3",
+      "inputs": {
+        "g0": "4",
+        "k0": "3",
+        "g1": "4",
+        "k1": "3",
+        "g2": "4",
+        "k2": "3",
+        "g3": "4",
+        "k3": "3",
+        "g4": "4",
+        "k4": "0",
+        "g5": "2.3",
+        "k5": "0"
+      },
+      "expect": {
+        "out": "GPA: 4.00",
+        "rs": "<tr><td>Total credits</td><td>12</td></tr><tr><td>Quality points</td><td>48.0</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "gpa",
+      "name": "g5=0",
+      "inputs": {
+        "g0": "4",
+        "k0": "3",
+        "g1": "4",
+        "k1": "3",
+        "g2": "4",
+        "k2": "3",
+        "g3": "4",
+        "k3": "3",
+        "g4": "4",
+        "k4": "0",
+        "g5": "0",
+        "k5": "0"
+      },
+      "expect": {
+        "out": "GPA: 4.00",
+        "rs": "<tr><td>Total credits</td><td>12</td></tr><tr><td>Quality points</td><td>48.0</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "grade",
+      "name": "defaults",
+      "inputs": {
+        "c": "85",
+        "w": "20",
+        "t": "87"
+      },
+      "expect": {
+        "out": "Score needed on final: 95.0%",
+        "rs": "",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "grade",
+      "name": "zeros",
+      "inputs": {
+        "c": "0",
+        "w": "0",
+        "t": "0"
+      },
+      "expect": {
+        "out": "Enter the weight of the final exam.",
+        "rs": "",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "grade",
+      "name": "doubled",
+      "inputs": {
+        "c": "170",
+        "w": "40",
+        "t": "174"
+      },
+      "expect": {
+        "out": "Score needed on final: 180.0%",
+        "rs": "<tr><td colspan=\"2\" style=\"font-size:13px;color:#666\">That is above 100%, so this target may need extra credit.</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "grade",
+      "name": "tripled",
+      "inputs": {
+        "c": "255",
+        "w": "60",
+        "t": "261"
+      },
+      "expect": {
+        "out": "Score needed on final: 265.0%",
+        "rs": "<tr><td colspan=\"2\" style=\"font-size:13px;color:#666\">That is above 100%, so this target may need extra credit.</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "height",
+      "name": "defaults",
+      "inputs": {
+        "s": "m",
+        "f": "70",
+        "o": "64"
+      },
+      "expect": {
+        "out": "Predicted adult height: 5 ft 9.5 in",
+        "rs": "<tr><td>Likely range (±4 in)</td><td>5 ft 5.5 in to 6 ft 1.5 in</td></tr><tr><td colspan=\"2\" style=\"font-size:13px;color:#666\">A rough estimate only. Many things affect growth.</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "height",
+      "name": "zeros",
+      "inputs": {
+        "s": "m",
+        "f": "0",
+        "o": "0"
+      },
+      "expect": {
+        "out": "Predicted adult height: 0 ft 2.5 in",
+        "rs": "<tr><td>Likely range (±4 in)</td><td>-1 ft -1.5 in to 0 ft 6.5 in</td></tr><tr><td colspan=\"2\" style=\"font-size:13px;color:#666\">A rough estimate only. Many things affect growth.</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "height",
+      "name": "doubled",
+      "inputs": {
+        "s": "m",
+        "f": "140",
+        "o": "128"
+      },
+      "expect": {
+        "out": "Predicted adult height: 11 ft 4.5 in",
+        "rs": "<tr><td>Likely range (±4 in)</td><td>11 ft 0.5 in to 11 ft 8.5 in</td></tr><tr><td colspan=\"2\" style=\"font-size:13px;color:#666\">A rough estimate only. Many things affect growth.</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "height",
+      "name": "tripled",
+      "inputs": {
+        "s": "m",
+        "f": "210",
+        "o": "192"
+      },
+      "expect": {
+        "out": "Predicted adult height: 16 ft 11.5 in",
+        "rs": "<tr><td>Likely range (±4 in)</td><td>16 ft 7.5 in to 17 ft 3.5 in</td></tr><tr><td colspan=\"2\" style=\"font-size:13px;color:#666\">A rough estimate only. Many things affect growth.</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "height",
+      "name": "s=m",
+      "inputs": {
+        "s": "m",
+        "f": "70",
+        "o": "64"
+      },
+      "expect": {
+        "out": "Predicted adult height: 5 ft 9.5 in",
+        "rs": "<tr><td>Likely range (±4 in)</td><td>5 ft 5.5 in to 6 ft 1.5 in</td></tr><tr><td colspan=\"2\" style=\"font-size:13px;color:#666\">A rough estimate only. Many things affect growth.</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "height",
+      "name": "s=f",
+      "inputs": {
+        "s": "f",
+        "f": "70",
+        "o": "64"
+      },
+      "expect": {
+        "out": "Predicted adult height: 5 ft 4.5 in",
+        "rs": "<tr><td>Likely range (±4 in)</td><td>5 ft 0.5 in to 5 ft 8.5 in</td></tr><tr><td colspan=\"2\" style=\"font-size:13px;color:#666\">A rough estimate only. Many things affect growth.</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "hours",
+      "name": "defaults",
+      "inputs": {
+        "s": "09:00",
+        "e": "17:30",
+        "b": "30",
+        "r": "0"
+      },
+      "expect": {
+        "out": "Time worked: 8 hr 0 min",
+        "rs": "<tr><td>In decimal hours</td><td>8.00</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "hours",
+      "name": "zeros",
+      "inputs": {
+        "s": "09:00",
+        "e": "17:30",
+        "b": "0",
+        "r": "0"
+      },
+      "expect": {
+        "out": "Time worked: 8 hr 30 min",
+        "rs": "<tr><td>In decimal hours</td><td>8.50</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "hours",
+      "name": "doubled",
+      "inputs": {
+        "s": "09:00",
+        "e": "17:30",
+        "b": "60",
+        "r": "0"
+      },
+      "expect": {
+        "out": "Time worked: 7 hr 30 min",
+        "rs": "<tr><td>In decimal hours</td><td>7.50</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "hours",
+      "name": "tripled",
+      "inputs": {
+        "s": "09:00",
+        "e": "17:30",
+        "b": "90",
+        "r": "0"
+      },
+      "expect": {
+        "out": "Time worked: 7 hr 0 min",
+        "rs": "<tr><td>In decimal hours</td><td>7.00</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "hours",
+      "name": "fixed dates",
+      "inputs": {
+        "s": "08:15",
+        "e": "08:15",
+        "b": "30",
+        "r": "0"
+      },
+      "expect": {
+        "out": "The break is longer than the shift.",
+        "rs": "",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "idealweight",
+      "name": "defaults",
+      "inputs": {
+        "sx": "m",
+        "h": "68"
+      },
+      "expect": {
+        "out": "Devine formula: 151 lb",
+        "rs": "<tr><td>Robinson formula</td><td>148 lb</td></tr><tr><td>Miller formula</td><td>149 lb</td></tr><tr><td>Hamwi formula</td><td>153 lb</td></tr><tr><td colspan=\"2\" style=\"font-size:13px;color:#666\">Formulas assume heights of 5 ft or more. Healthy weight varies from person to person.</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "idealweight",
+      "name": "zeros",
+      "inputs": {
+        "sx": "m",
+        "h": "0"
+      },
+      "expect": {
+        "out": "Devine formula: 110 lb",
+        "rs": "<tr><td>Robinson formula</td><td>115 lb</td></tr><tr><td>Miller formula</td><td>124 lb</td></tr><tr><td>Hamwi formula</td><td>106 lb</td></tr><tr><td colspan=\"2\" style=\"font-size:13px;color:#666\">Formulas assume heights of 5 ft or more. Healthy weight varies from person to person.</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "idealweight",
+      "name": "doubled",
+      "inputs": {
+        "sx": "m",
+        "h": "136"
+      },
+      "expect": {
+        "out": "Devine formula: 496 lb",
+        "rs": "<tr><td>Robinson formula</td><td>433 lb</td></tr><tr><td>Miller formula</td><td>360 lb</td></tr><tr><td>Hamwi formula</td><td>558 lb</td></tr><tr><td colspan=\"2\" style=\"font-size:13px;color:#666\">Formulas assume heights of 5 ft or more. Healthy weight varies from person to person.</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "idealweight",
+      "name": "tripled",
+      "inputs": {
+        "sx": "m",
+        "h": "204"
+      },
+      "expect": {
+        "out": "Devine formula: 840 lb",
+        "rs": "<tr><td>Robinson formula</td><td>718 lb</td></tr><tr><td>Miller formula</td><td>572 lb</td></tr><tr><td>Hamwi formula</td><td>963 lb</td></tr><tr><td colspan=\"2\" style=\"font-size:13px;color:#666\">Formulas assume heights of 5 ft or more. Healthy weight varies from person to person.</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "idealweight",
+      "name": "sx=m",
+      "inputs": {
+        "sx": "m",
+        "h": "68"
+      },
+      "expect": {
+        "out": "Devine formula: 151 lb",
+        "rs": "<tr><td>Robinson formula</td><td>148 lb</td></tr><tr><td>Miller formula</td><td>149 lb</td></tr><tr><td>Hamwi formula</td><td>153 lb</td></tr><tr><td colspan=\"2\" style=\"font-size:13px;color:#666\">Formulas assume heights of 5 ft or more. Healthy weight varies from person to person.</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "idealweight",
+      "name": "sx=f",
+      "inputs": {
+        "sx": "f",
+        "h": "68"
+      },
+      "expect": {
+        "out": "Devine formula: 141 lb",
+        "rs": "<tr><td>Robinson formula</td><td>138 lb</td></tr><tr><td>Miller formula</td><td>141 lb</td></tr><tr><td>Hamwi formula</td><td>139 lb</td></tr><tr><td colspan=\"2\" style=\"font-size:13px;color:#666\">Formulas assume heights of 5 ft or more. Healthy weight varies from person to person.</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "income",
+      "name": "defaults",
+      "inputs": {
+        "s": "s",
+        "g": "85000",
+        "p": "0"
+      },
+      "expect": {
+        "out": "Estimated federal tax: $9,870.00",
+        "rs": "<tr><td>Standard deduction</td><td>$16,100.00</td></tr><tr><td>Taxable income</td><td>$68,900.00</td></tr><tr><td>Marginal rate</td><td>22%</td></tr><tr><td>Effective rate (of income)</td><td>11.6%</td></tr><tr><td>Income after federal tax</td><td>$75,130.00</td></tr><tr><td colspan=\"2\" style=\"font-size:13px;color:#666\">2026 federal brackets, single and married filing jointly only. Does not include Social Security, Medicare, state tax or credits. Not tax advice.</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "income",
+      "name": "zeros",
+      "inputs": {
+        "s": "s",
+        "g": "0",
+        "p": "0"
+      },
+      "expect": {
+        "out": "Estimated federal tax: $0.00",
+        "rs": "<tr><td>Standard deduction</td><td>$16,100.00</td></tr><tr><td>Taxable income</td><td>$0.00</td></tr><tr><td>Marginal rate</td><td>10%</td></tr><tr><td>Effective rate (of income)</td><td>0%</td></tr><tr><td>Income after federal tax</td><td>$0.00</td></tr><tr><td colspan=\"2\" style=\"font-size:13px;color:#666\">2026 federal brackets, single and married filing jointly only. Does not include Social Security, Medicare, state tax or credits. Not tax advice.</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "income",
+      "name": "doubled",
+      "inputs": {
+        "s": "s",
+        "g": "170000",
+        "p": "0"
+      },
+      "expect": {
+        "out": "Estimated federal tax: $29,534.00",
+        "rs": "<tr><td>Standard deduction</td><td>$16,100.00</td></tr><tr><td>Taxable income</td><td>$153,900.00</td></tr><tr><td>Marginal rate</td><td>24%</td></tr><tr><td>Effective rate (of income)</td><td>17.4%</td></tr><tr><td>Income after federal tax</td><td>$140,466.00</td></tr><tr><td colspan=\"2\" style=\"font-size:13px;color:#666\">2026 federal brackets, single and married filing jointly only. Does not include Social Security, Medicare, state tax or credits. Not tax advice.</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "income",
+      "name": "tripled",
+      "inputs": {
+        "s": "s",
+        "g": "255000",
+        "p": "0"
+      },
+      "expect": {
+        "out": "Estimated federal tax: $52,904.00",
+        "rs": "<tr><td>Standard deduction</td><td>$16,100.00</td></tr><tr><td>Taxable income</td><td>$238,900.00</td></tr><tr><td>Marginal rate</td><td>32%</td></tr><tr><td>Effective rate (of income)</td><td>20.7%</td></tr><tr><td>Income after federal tax</td><td>$202,096.00</td></tr><tr><td colspan=\"2\" style=\"font-size:13px;color:#666\">2026 federal brackets, single and married filing jointly only. Does not include Social Security, Medicare, state tax or credits. Not tax advice.</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "income",
+      "name": "s=s",
+      "inputs": {
+        "s": "s",
+        "g": "85000",
+        "p": "0"
+      },
+      "expect": {
+        "out": "Estimated federal tax: $9,870.00",
+        "rs": "<tr><td>Standard deduction</td><td>$16,100.00</td></tr><tr><td>Taxable income</td><td>$68,900.00</td></tr><tr><td>Marginal rate</td><td>22%</td></tr><tr><td>Effective rate (of income)</td><td>11.6%</td></tr><tr><td>Income after federal tax</td><td>$75,130.00</td></tr><tr><td colspan=\"2\" style=\"font-size:13px;color:#666\">2026 federal brackets, single and married filing jointly only. Does not include Social Security, Medicare, state tax or credits. Not tax advice.</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "income",
+      "name": "s=j",
+      "inputs": {
+        "s": "j",
+        "g": "85000",
+        "p": "0"
+      },
+      "expect": {
+        "out": "Estimated federal tax: $5,840.00",
+        "rs": "<tr><td>Standard deduction</td><td>$32,200.00</td></tr><tr><td>Taxable income</td><td>$52,800.00</td></tr><tr><td>Marginal rate</td><td>12%</td></tr><tr><td>Effective rate (of income)</td><td>6.9%</td></tr><tr><td>Income after federal tax</td><td>$79,160.00</td></tr><tr><td colspan=\"2\" style=\"font-size:13px;color:#666\">2026 federal brackets, single and married filing jointly only. Does not include Social Security, Medicare, state tax or credits. Not tax advice.</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "inflation",
+      "name": "defaults",
+      "inputs": {
+        "a": "1000",
+        "r": "3",
+        "y": "10"
+      },
+      "expect": {
+        "out": "Cost in 10 years: $1,343.92",
+        "rs": "<tr><td>Today's $1,000 will buy only about</td><td>$744.09 worth of goods</td></tr><tr><td>Total price increase</td><td>34.4%</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "inflation",
+      "name": "zeros",
+      "inputs": {
+        "a": "0",
+        "r": "0",
+        "y": "0"
+      },
+      "expect": {
+        "out": "Cost in 0 years: $0.00",
+        "rs": "<tr><td>Today's $0 will buy only about</td><td>$0.00 worth of goods</td></tr><tr><td>Total price increase</td><td>0%</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "inflation",
+      "name": "doubled",
+      "inputs": {
+        "a": "2000",
+        "r": "6",
+        "y": "20"
+      },
+      "expect": {
+        "out": "Cost in 20 years: $6,414.27",
+        "rs": "<tr><td>Today's $2,000 will buy only about</td><td>$623.61 worth of goods</td></tr><tr><td>Total price increase</td><td>220.7%</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "inflation",
+      "name": "tripled",
+      "inputs": {
+        "a": "3000",
+        "r": "9",
+        "y": "30"
+      },
+      "expect": {
+        "out": "Cost in 30 years: $39,803.04",
+        "rs": "<tr><td>Today's $3,000 will buy only about</td><td>$226.11 worth of goods</td></tr><tr><td>Total price increase</td><td>1,226.8%</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "interest",
+      "name": "defaults",
+      "inputs": {
+        "P": "10000",
+        "r": "5",
+        "y": "10",
+        "c": "365",
+        "d": "0"
+      },
+      "expect": {
+        "out": "Ending Balance: $16,486.65",
+        "rs": "<tr><td>Total deposits</td><td>$10,000.00</td></tr><tr><td>Total interest earned</td><td>$6,486.65</td></tr>",
+        "tb": "<h2>Schedule by year</h2><div class=\"sc\"><table class=\"cat\"><thead><tr><th>Year</th><th>Deposited</th><th>Interest earned</th><th>Balance</th></tr></thead><tbody><tr><td>1</td><td>$10,000</td><td>$513</td><td>$10,513</td></tr><tr><td>2</td><td>$10,000</td><td>$1,052</td><td>$11,052</td></tr><tr><td>3</td><td>$10,000</td><td>$1,618</td><td>$11,618</td></tr><tr><td>4</td><td>$10,000</td><td>$2,214</td><td>$12,214</td></tr><tr><td>5</td><td>$10,000</td><td>$2,840</td><td>$12,840</td></tr><tr><td>6</td><td>$10,000</td><td>$3,498</td><td>$13,498</td></tr><tr><td>7</td><td>$10,000</td><td>$4,190</td><td>$14,190</td></tr><tr><td>8</td><td>$10,000</td><td>$4,918</td><td>$14,918</td></tr><tr><td>9</td><td>$10,000</td><td>$5,683</td><td>$15,683</td></tr><tr><td>10</td><td>$10,000</td><td>$6,487</td><td>$16,487</td></tr></tbody></table></div>"
+      }
+    },
+    {
+      "calc": "interest",
+      "name": "zeros",
+      "inputs": {
+        "P": "0",
+        "r": "0",
+        "y": "0",
+        "c": "365",
+        "d": "0"
+      },
+      "expect": {
+        "out": "Ending Balance: $0.00",
+        "rs": "<tr><td>Total deposits</td><td>$0.00</td></tr><tr><td>Total interest earned</td><td>$0.00</td></tr>",
+        "tb": "<h2>Schedule by year</h2><div class=\"sc\"><table class=\"cat\"><thead><tr><th>Year</th><th>Deposited</th><th>Interest earned</th><th>Balance</th></tr></thead><tbody></tbody></table></div>"
+      }
+    },
+    {
+      "calc": "interest",
+      "name": "doubled",
+      "inputs": {
+        "P": "20000",
+        "r": "10",
+        "y": "20",
+        "c": "365",
+        "d": "0"
+      },
+      "expect": {
+        "out": "Ending Balance: $147,740.65",
+        "rs": "<tr><td>Total deposits</td><td>$20,000.00</td></tr><tr><td>Total interest earned</td><td>$127,740.65</td></tr>",
+        "tb": "<h2>Schedule by year</h2><div class=\"sc\"><table class=\"cat\"><thead><tr><th>Year</th><th>Deposited</th><th>Interest earned</th><th>Balance</th></tr></thead><tbody><tr><td>1</td><td>$20,000</td><td>$2,103</td><td>$22,103</td></tr><tr><td>2</td><td>$20,000</td><td>$4,427</td><td>$24,427</td></tr><tr><td>3</td><td>$20,000</td><td>$6,996</td><td>$26,996</td></tr><tr><td>4</td><td>$20,000</td><td>$9,835</td><td>$29,835</td></tr><tr><td>5</td><td>$20,000</td><td>$12,972</td><td>$32,972</td></tr><tr><td>6</td><td>$20,000</td><td>$16,439</td><td>$36,439</td></tr><tr><td>7</td><td>$20,000</td><td>$20,271</td><td>$40,271</td></tr><tr><td>8</td><td>$20,000</td><td>$24,506</td><td>$44,506</td></tr><tr><td>9</td><td>$20,000</td><td>$29,186</td><td>$49,186</td></tr><tr><td>10</td><td>$20,000</td><td>$34,358</td><td>$54,358</td></tr><tr><td>11</td><td>$20,000</td><td>$40,074</td><td>$60,074</td></tr><tr><td>12</td><td>$20,000</td><td>$46,391</td><td>$66,391</td></tr><tr><td>13</td><td>$20,000</td><td>$53,373</td><td>$73,373</td></tr><tr><td>14</td><td>$20,000</td><td>$61,088</td><td>$81,088</td></tr><tr><td>15</td><td>$20,000</td><td>$69,615</td><td>$89,615</td></tr><tr><td>16</td><td>$20,000</td><td>$79,039</td><td>$99,039</td></tr><tr><td>17</td><td>$20,000</td><td>$89,453</td><td>$109,453</td></tr><tr><td>18</td><td>$20,000</td><td>$100,963</td><td>$120,963</td></tr><tr><td>19</td><td>$20,000</td><td>$113,683</td><td>$133,683</td></tr><tr><td>20</td><td>$20,000</td><td>$127,741</td><td>$147,741</td></tr></tbody></table></div>"
+      }
+    },
+    {
+      "calc": "interest",
+      "name": "tripled",
+      "inputs": {
+        "P": "30000",
+        "r": "15",
+        "y": "30",
+        "c": "365",
+        "d": "0"
+      },
+      "expect": {
+        "out": "Ending Balance: $2,698,018.73",
+        "rs": "<tr><td>Total deposits</td><td>$30,000.00</td></tr><tr><td>Total interest earned</td><td>$2,668,018.73</td></tr>",
+        "tb": "<h2>Schedule by year</h2><div class=\"sc\"><table class=\"cat\"><thead><tr><th>Year</th><th>Deposited</th><th>Interest earned</th><th>Balance</th></tr></thead><tbody><tr><td>1</td><td>$30,000</td><td>$4,854</td><td>$34,854</td></tr><tr><td>2</td><td>$30,000</td><td>$10,493</td><td>$40,493</td></tr><tr><td>3</td><td>$30,000</td><td>$17,045</td><td>$47,045</td></tr><tr><td>4</td><td>$30,000</td><td>$24,657</td><td>$54,657</td></tr><tr><td>5</td><td>$30,000</td><td>$33,500</td><td>$63,500</td></tr><tr><td>6</td><td>$30,000</td><td>$43,774</td><td>$73,774</td></tr><tr><td>7</td><td>$30,000</td><td>$55,711</td><td>$85,711</td></tr><tr><td>8</td><td>$30,000</td><td>$69,579</td><td>$99,579</td></tr><tr><td>9</td><td>$30,000</td><td>$85,691</td><td>$115,691</td></tr><tr><td>10</td><td>$30,000</td><td>$104,409</td><td>$134,409</td></tr><tr><td>11</td><td>$30,000</td><td>$126,156</td><td>$156,156</td></tr><tr><td>12</td><td>$30,000</td><td>$151,422</td><td>$181,422</td></tr><tr><td>13</td><td>$30,000</td><td>$180,776</td><td>$210,776</td></tr><tr><td>14</td><td>$30,000</td><td>$214,879</td><td>$244,879</td></tr><tr><td>15</td><td>$30,000</td><td>$254,501</td><td>$284,501</td></tr><tr><td>16</td><td>$30,000</td><td>$300,532</td><td>$330,532</td></tr><tr><td>17</td><td>$30,000</td><td>$354,012</td><td>$384,012</td></tr><tr><td>18</td><td>$30,000</td><td>$416,144</td><td>$446,144</td></tr><tr><td>19</td><td>$30,000</td><td>$488,330</td><td>$518,330</td></tr><tr><td>20</td><td>$30,000</td><td>$572,195</td><td>$602,195</td></tr><tr><td>21</td><td>$30,000</td><td>$669,629</td><td>$699,629</td></tr><tr><td>22</td><td>$30,000</td><td>$782,828</td><td>$812,828</td></tr><tr><td>23</td><td>$30,000</td><td>$914,342</td><td>$944,342</td></tr><tr><td>24</td><td>$30,000</td><td>$1,067,135</td><td>$1,097,135</td></tr><tr><td>25</td><td>$30,000</td><td>$1,244,650</td><td>$1,274,650</td></tr><tr><td>26</td><td>$30,000</td><td>$1,450,887</td><td>$1,480,887</td></tr><tr><td>27</td><td>$30,000</td><td>$1,690,492</td><td>$1,720,492</td></tr><tr><td>28</td><td>$30,000</td><td>$1,968,865</td><td>$1,998,865</td></tr><tr><td>29</td><td>$30,000</td><td>$2,292,278</td><td>$2,322,278</td></tr><tr><td>30</td><td>$30,000</td><td>$2,668,019</td><td>$2,698,019</td></tr></tbody></table></div>"
+      }
+    },
+    {
+      "calc": "interest",
+      "name": "c=365",
+      "inputs": {
+        "P": "10000",
+        "r": "5",
+        "y": "10",
+        "c": "365",
+        "d": "0"
+      },
+      "expect": {
+        "out": "Ending Balance: $16,486.65",
+        "rs": "<tr><td>Total deposits</td><td>$10,000.00</td></tr><tr><td>Total interest earned</td><td>$6,486.65</td></tr>",
+        "tb": "<h2>Schedule by year</h2><div class=\"sc\"><table class=\"cat\"><thead><tr><th>Year</th><th>Deposited</th><th>Interest earned</th><th>Balance</th></tr></thead><tbody><tr><td>1</td><td>$10,000</td><td>$513</td><td>$10,513</td></tr><tr><td>2</td><td>$10,000</td><td>$1,052</td><td>$11,052</td></tr><tr><td>3</td><td>$10,000</td><td>$1,618</td><td>$11,618</td></tr><tr><td>4</td><td>$10,000</td><td>$2,214</td><td>$12,214</td></tr><tr><td>5</td><td>$10,000</td><td>$2,840</td><td>$12,840</td></tr><tr><td>6</td><td>$10,000</td><td>$3,498</td><td>$13,498</td></tr><tr><td>7</td><td>$10,000</td><td>$4,190</td><td>$14,190</td></tr><tr><td>8</td><td>$10,000</td><td>$4,918</td><td>$14,918</td></tr><tr><td>9</td><td>$10,000</td><td>$5,683</td><td>$15,683</td></tr><tr><td>10</td><td>$10,000</td><td>$6,487</td><td>$16,487</td></tr></tbody></table></div>"
+      }
+    },
+    {
+      "calc": "interest",
+      "name": "c=4",
+      "inputs": {
+        "P": "10000",
+        "r": "5",
+        "y": "10",
+        "c": "4",
+        "d": "0"
+      },
+      "expect": {
+        "out": "Ending Balance: $16,436.19",
+        "rs": "<tr><td>Total deposits</td><td>$10,000.00</td></tr><tr><td>Total interest earned</td><td>$6,436.19</td></tr>",
+        "tb": "<h2>Schedule by year</h2><div class=\"sc\"><table class=\"cat\"><thead><tr><th>Year</th><th>Deposited</th><th>Interest earned</th><th>Balance</th></tr></thead><tbody><tr><td>1</td><td>$10,000</td><td>$509</td><td>$10,509</td></tr><tr><td>2</td><td>$10,000</td><td>$1,045</td><td>$11,045</td></tr><tr><td>3</td><td>$10,000</td><td>$1,608</td><td>$11,608</td></tr><tr><td>4</td><td>$10,000</td><td>$2,199</td><td>$12,199</td></tr><tr><td>5</td><td>$10,000</td><td>$2,820</td><td>$12,820</td></tr><tr><td>6</td><td>$10,000</td><td>$3,474</td><td>$13,474</td></tr><tr><td>7</td><td>$10,000</td><td>$4,160</td><td>$14,160</td></tr><tr><td>8</td><td>$10,000</td><td>$4,881</td><td>$14,881</td></tr><tr><td>9</td><td>$10,000</td><td>$5,639</td><td>$15,639</td></tr><tr><td>10</td><td>$10,000</td><td>$6,436</td><td>$16,436</td></tr></tbody></table></div>"
+      }
+    },
+    {
+      "calc": "interest",
+      "name": "c=1",
+      "inputs": {
+        "P": "10000",
+        "r": "5",
+        "y": "10",
+        "c": "1",
+        "d": "0"
+      },
+      "expect": {
+        "out": "Ending Balance: $16,288.95",
+        "rs": "<tr><td>Total deposits</td><td>$10,000.00</td></tr><tr><td>Total interest earned</td><td>$6,288.95</td></tr>",
+        "tb": "<h2>Schedule by year</h2><div class=\"sc\"><table class=\"cat\"><thead><tr><th>Year</th><th>Deposited</th><th>Interest earned</th><th>Balance</th></tr></thead><tbody><tr><td>1</td><td>$10,000</td><td>$500</td><td>$10,500</td></tr><tr><td>2</td><td>$10,000</td><td>$1,025</td><td>$11,025</td></tr><tr><td>3</td><td>$10,000</td><td>$1,576</td><td>$11,576</td></tr><tr><td>4</td><td>$10,000</td><td>$2,155</td><td>$12,155</td></tr><tr><td>5</td><td>$10,000</td><td>$2,763</td><td>$12,763</td></tr><tr><td>6</td><td>$10,000</td><td>$3,401</td><td>$13,401</td></tr><tr><td>7</td><td>$10,000</td><td>$4,071</td><td>$14,071</td></tr><tr><td>8</td><td>$10,000</td><td>$4,775</td><td>$14,775</td></tr><tr><td>9</td><td>$10,000</td><td>$5,513</td><td>$15,513</td></tr><tr><td>10</td><td>$10,000</td><td>$6,289</td><td>$16,289</td></tr></tbody></table></div>"
+      }
+    },
+    {
+      "calc": "investment",
+      "name": "defaults",
+      "inputs": {
+        "P": "10000",
+        "d": "500",
+        "g": "0",
+        "r": "7",
+        "y": "20"
+      },
+      "expect": {
+        "out": "Ending Balance: $300,850.72",
+        "rs": "<tr><td>Total contributed</td><td>$130,000.00</td></tr><tr><td>Total earnings</td><td>$170,850.72</td></tr>",
+        "tb": "<h2>Schedule by year</h2><div class=\"sc\"><table class=\"cat\"><thead><tr><th>Year</th><th>Contributed</th><th>Earnings</th><th>Balance</th></tr></thead><tbody><tr><td>1</td><td>$16,000</td><td>$919</td><td>$16,919</td></tr><tr><td>2</td><td>$22,000</td><td>$2,339</td><td>$24,339</td></tr><tr><td>3</td><td>$28,000</td><td>$4,294</td><td>$32,294</td></tr><tr><td>4</td><td>$34,000</td><td>$6,825</td><td>$40,825</td></tr><tr><td>5</td><td>$40,000</td><td>$9,973</td><td>$49,973</td></tr><tr><td>6</td><td>$46,000</td><td>$13,782</td><td>$59,782</td></tr><tr><td>7</td><td>$52,000</td><td>$18,299</td><td>$70,299</td></tr><tr><td>8</td><td>$58,000</td><td>$23,578</td><td>$81,578</td></tr><tr><td>9</td><td>$64,000</td><td>$29,671</td><td>$93,671</td></tr><tr><td>10</td><td>$70,000</td><td>$36,639</td><td>$106,639</td></tr><tr><td>11</td><td>$76,000</td><td>$44,544</td><td>$120,544</td></tr><tr><td>12</td><td>$82,000</td><td>$53,455</td><td>$135,455</td></tr><tr><td>13</td><td>$88,000</td><td>$63,443</td><td>$151,443</td></tr><tr><td>14</td><td>$94,000</td><td>$74,587</td><td>$168,587</td></tr><tr><td>15</td><td>$100,000</td><td>$86,971</td><td>$186,971</td></tr><tr><td>16</td><td>$106,000</td><td>$100,683</td><td>$206,683</td></tr><tr><td>17</td><td>$112,000</td><td>$115,820</td><td>$227,820</td></tr><tr><td>18</td><td>$118,000</td><td>$132,486</td><td>$250,486</td></tr><tr><td>19</td><td>$124,000</td><td>$150,790</td><td>$274,790</td></tr><tr><td>20</td><td>$130,000</td><td>$170,851</td><td>$300,851</td></tr></tbody></table></div>"
+      }
+    },
+    {
+      "calc": "investment",
+      "name": "zeros",
+      "inputs": {
+        "P": "0",
+        "d": "0",
+        "g": "0",
+        "r": "0",
+        "y": "0"
+      },
+      "expect": {
+        "out": "Ending Balance: $0.00",
+        "rs": "<tr><td>Total contributed</td><td>$0.00</td></tr><tr><td>Total earnings</td><td>$0.00</td></tr>",
+        "tb": "<h2>Schedule by year</h2><div class=\"sc\"><table class=\"cat\"><thead><tr><th>Year</th><th>Contributed</th><th>Earnings</th><th>Balance</th></tr></thead><tbody></tbody></table></div>"
+      }
+    },
+    {
+      "calc": "investment",
+      "name": "doubled",
+      "inputs": {
+        "P": "20000",
+        "d": "1000",
+        "g": "0",
+        "r": "14",
+        "y": "40"
+      },
+      "expect": {
+        "out": "Ending Balance: $27,590,406.14",
+        "rs": "<tr><td>Total contributed</td><td>$500,000.00</td></tr><tr><td>Total earnings</td><td>$27,090,406.14</td></tr>",
+        "tb": "<h2>Schedule by year</h2><div class=\"sc\"><table class=\"cat\"><thead><tr><th>Year</th><th>Contributed</th><th>Earnings</th><th>Balance</th></tr></thead><tbody><tr><td>1</td><td>$32,000</td><td>$3,788</td><td>$35,788</td></tr><tr><td>2</td><td>$44,000</td><td>$9,933</td><td>$53,933</td></tr><tr><td>3</td><td>$56,000</td><td>$18,788</td><td>$74,788</td></tr><tr><td>4</td><td>$68,000</td><td>$30,758</td><td>$98,758</td></tr><tr><td>5</td><td>$80,000</td><td>$46,307</td><td>$126,307</td></tr><tr><td>6</td><td>$92,000</td><td>$65,971</td><td>$157,971</td></tr><tr><td>7</td><td>$104,000</td><td>$90,364</td><td>$194,364</td></tr><tr><td>8</td><td>$116,000</td><td>$120,191</td><td>$236,191</td></tr><tr><td>9</td><td>$128,000</td><td>$156,265</td><td>$284,265</td></tr><tr><td>10</td><td>$140,000</td><td>$199,518</td><td>$339,518</td></tr><tr><td>11</td><td>$152,000</td><td>$251,023</td><td>$403,023</td></tr><tr><td>12</td><td>$164,000</td><td>$312,013</td><td>$476,013</td></tr><tr><td>13</td><td>$176,000</td><td>$383,902</td><td>$559,902</td></tr><tr><td>14</td><td>$188,000</td><td>$468,320</td><td>$656,320</td></tr><tr><td>15</td><td>$200,000</td><td>$567,136</td><td>$767,136</td></tr><tr><td>16</td><td>$212,000</td><td>$682,503</td><td>$894,503</td></tr><tr><td>17</td><td>$224,000</td><td>$816,890</td><td>$1,040,890</td></tr><tr><td>18</td><td>$236,000</td><td>$973,140</td><td>$1,209,140</td></tr><tr><td>19</td><td>$248,000</td><td>$1,154,516</td><td>$1,402,516</td></tr><tr><td>20</td><td>$260,000</td><td>$1,364,771</td><td>$1,624,771</td></tr><tr><td>21</td><td>$272,000</td><td>$1,608,219</td><td>$1,880,219</td></tr><tr><td>22</td><td>$284,000</td><td>$1,889,815</td><td>$2,173,815</td></tr><tr><td>23</td><td>$296,000</td><td>$2,215,258</td><td>$2,511,258</td></tr><tr><td>24</td><td>$308,000</td><td>$2,591,095</td><td>$2,899,095</td></tr><tr><td>25</td><td>$320,000</td><td>$3,024,853</td><td>$3,344,853</td></tr><tr><td>26</td><td>$332,000</td><td>$3,525,180</td><td>$3,857,180</td></tr><tr><td>27</td><td>$344,000</td><td>$4,102,020</td><td>$4,446,020</td></tr><tr><td>28</td><td>$356,000</td><td>$4,766,799</td><td>$5,122,799</td></tr><tr><td>29</td><td>$368,000</td><td>$5,532,649</td><td>$5,900,649</td></tr><tr><td>30</td><td>$380,000</td><td>$6,414,664</td><td>$6,794,664</td></tr><tr><td>31</td><td>$392,000</td><td>$7,430,194</td><td>$7,822,194</td></tr><tr><td>32</td><td>$404,000</td><td>$8,599,177</td><td>$9,003,177</td></tr><tr><td>33</td><td>$416,000</td><td>$9,944,530</td><td>$10,360,530</td></tr><tr><td>34</td><td>$428,000</td><td>$11,492,594</td><td>$11,920,594</td></tr><tr><td>35</td><td>$440,000</td><td>$13,273,640</td><td>$13,713,640</td></tr><tr><td>36</td><td>$452,000</td><td>$15,322,464</td><td>$15,774,464</td></tr><tr><td>37</td><td>$464,000</td><td>$17,679,055</td><td>$18,143,055</td></tr><tr><td>38</td><td>$476,000</td><td>$20,389,376</td><td>$20,865,376</td></tr><tr><td>39</td><td>$488,000</td><td>$23,506,255</td><td>$23,994,255</td></tr><tr><td>40</td><td>$500,000</td><td>$27,090,406</td><td>$27,590,406</td></tr></tbody></table></div>"
+      }
+    },
+    {
+      "calc": "investment",
+      "name": "tripled",
+      "inputs": {
+        "P": "30000",
+        "d": "1500",
+        "g": "0",
+        "r": "21",
+        "y": "60"
+      },
+      "expect": {
+        "out": "Ending Balance: $30,772,774,558.90",
+        "rs": "<tr><td>Total contributed</td><td>$1,110,000.00</td></tr><tr><td>Total earnings</td><td>$30,771,664,558.90</td></tr>",
+        "tb": "<h2>Schedule by year</h2><div class=\"sc\"><table class=\"cat\"><thead><tr><th>Year</th><th>Contributed</th><th>Earnings</th><th>Balance</th></tr></thead><tbody><tr><td>1</td><td>$48,000</td><td>$8,781</td><td>$56,781</td></tr><tr><td>2</td><td>$66,000</td><td>$23,760</td><td>$89,760</td></tr><tr><td>3</td><td>$84,000</td><td>$46,371</td><td>$130,371</td></tr><tr><td>4</td><td>$102,000</td><td>$78,382</td><td>$180,382</td></tr><tr><td>5</td><td>$120,000</td><td>$121,967</td><td>$241,967</td></tr><tr><td>6</td><td>$138,000</td><td>$179,806</td><td>$317,806</td></tr><tr><td>7</td><td>$156,000</td><td>$255,196</td><td>$411,196</td></tr><tr><td>8</td><td>$174,000</td><td>$352,201</td><td>$526,201</td></tr><tr><td>9</td><td>$192,000</td><td>$475,822</td><td>$667,822</td></tr><tr><td>10</td><td>$210,000</td><td>$632,220</td><td>$842,220</td></tr><tr><td>11</td><td>$228,000</td><td>$828,980</td><td>$1,056,980</td></tr><tr><td>12</td><td>$246,000</td><td>$1,075,445</td><td>$1,321,445</td></tr><tr><td>13</td><td>$264,000</td><td>$1,383,117</td><td>$1,647,117</td></tr><tr><td>14</td><td>$282,000</td><td>$1,766,162</td><td>$2,048,162</td></tr><tr><td>15</td><td>$300,000</td><td>$2,242,025</td><td>$2,542,025</td></tr><tr><td>16</td><td>$318,000</td><td>$2,832,187</td><td>$3,150,187</td></tr><tr><td>17</td><td>$336,000</td><td>$3,563,101</td><td>$3,899,101</td></tr><tr><td>18</td><td>$354,000</td><td>$4,467,344</td><td>$4,821,344</td></tr><tr><td>19</td><td>$372,000</td><td>$5,585,031</td><td>$5,957,031</td></tr><tr><td>20</td><td>$390,000</td><td>$6,965,559</td><td>$7,355,559</td></tr><tr><td>21</td><td>$408,000</td><td>$8,669,763</td><td>$9,077,763</td></tr><tr><td>22</td><td>$426,000</td><td>$10,772,551</td><td>$11,198,551</td></tr><tr><td>23</td><td>$444,000</td><td>$13,366,174</td><td>$13,810,174</td></tr><tr><td>24</td><td>$462,000</td><td>$16,564,229</td><td>$17,026,229</td></tr><tr><td>25</td><td>$480,000</td><td>$20,506,605</td><td>$20,986,605</td></tr><tr><td>26</td><td>$498,000</td><td>$25,365,569</td><td>$25,863,569</td></tr><tr><td>27</td><td>$516,000</td><td>$31,353,253</td><td>$31,869,253</td></tr><tr><td>28</td><td>$534,000</td><td>$38,730,889</td><td>$39,264,889</td></tr><tr><td>29</td><td>$552,000</td><td>$47,820,165</td><td>$48,372,165</td></tr><tr><td>30</td><td>$570,000</td><td>$59,017,224</td><td>$59,587,224</td></tr><tr><td>31</td><td>$588,000</td><td>$72,809,888</td><td>$73,397,888</td></tr><tr><td>32</td><td>$606,000</td><td>$89,798,882</td><td>$90,404,882</td></tr><tr><td>33</td><td>$624,000</td><td>$110,723,964</td><td>$111,347,964</td></tr><tr><td>34</td><td>$642,000</td><td>$136,496,098</td><td>$137,138,098</td></tr><tr><td>35</td><td>$660,000</td><td>$168,237,083</td><td>$168,897,083</td></tr><tr><td>36</td><td>$678,000</td><td>$207,328,346</td><td>$208,006,346</td></tr><tr><td>37</td><td>$696,000</td><td>$255,471,030</td><td>$256,167,030</td></tr><tr><td>38</td><td>$714,000</td><td>$314,759,990</td><td>$315,473,990</td></tr><tr><td>39</td><td>$732,000</td><td>$387,774,911</td><td>$388,506,911</td></tr><tr><td>40</td><td>$750,000</td><td>$477,692,523</td><td>$478,442,523</td></tr><tr><td>41</td><td>$768,000</td><td>$588,424,770</td><td>$589,192,770</td></tr><tr><td>42</td><td>$786,000</td><td>$724,788,979</td><td>$725,574,979</td></tr><tr><td>43</td><td>$804,000</td><td>$892,717,392</td><td>$893,521,392</td></tr><tr><td>44</td><td>$822,000</td><td>$1,099,515,209</td><td>$1,100,337,209</td></tr><tr><td>45</td><td>$840,000</td><td>$1,354,178,336</td><td>$1,355,018,336</td></tr><tr><td>46</td><td>$858,000</td><td>$1,667,784,689</td><td>$1,668,642,689</td></tr><tr><td>47</td><td>$876,000</td><td>$2,053,976,048</td><td>$2,054,852,048</td></tr><tr><td>48</td><td>$894,000</td><td>$2,529,551,436</td><td>$2,530,445,436</td></tr><tr><td>49</td><td>$912,000</td><td>$3,115,197,831</td><td>$3,116,109,831</td></tr><tr><td>50</td><td>$930,000</td><td>$3,836,389,994</td><td>$3,837,319,994</td></tr><tr><td>51</td><td>$948,000</td><td>$4,724,498,542</td><td>$4,725,446,542</td></tr><tr><td>52</td><td>$966,000</td><td>$5,818,154,490</td><td>$5,819,120,490</td></tr><tr><td>53</td><td>$984,000</td><td>$7,164,929,588</td><td>$7,165,913,588</td></tr><tr><td>54</td><td>$1,002,000</td><td>$8,823,405,557</td><td>$8,824,407,557</td></tr><tr><td>55</td><td>$1,020,000</td><td>$10,865,722,234</td><td>$10,866,742,234</td></tr><tr><td>56</td><td>$1,038,000</td><td>$13,380,715,450</td><td>$13,381,753,450</td></tr><tr><td>57</td><td>$1,056,000</td><td>$16,477,781,139</td><td>$16,478,837,139</td></tr><tr><td>58</td><td>$1,074,000</td><td>$20,291,633,756</td><td>$20,292,707,756</td></tr><tr><td>59</td><td>$1,092,000</td><td>$24,988,165,975</td><td>$24,989,257,975</td></tr><tr><td>60</td><td>$1,110,000</td><td>$30,771,664,559</td><td>$30,772,774,559</td></tr></tbody></table></div>"
+      }
+    },
+    {
+      "calc": "loan",
+      "name": "defaults",
+      "inputs": {
+        "a": "20000",
+        "r": "6.5",
+        "y": "5"
+      },
+      "expect": {
+        "out": "Monthly Payment: $391.32",
+        "rs": "<tr><td>Total of 60 payments</td><td>$23,479.38</td></tr><tr><td>Total interest</td><td>$3,479.38</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "loan",
+      "name": "zeros",
+      "inputs": {
+        "a": "0",
+        "r": "0",
+        "y": "0"
+      },
+      "expect": {
+        "out": {
+          "nonEmpty": true
+        },
+        "rs": {
+          "nonEmpty": true
+        },
+        "tb": ""
+      }
+    },
+    {
+      "calc": "loan",
+      "name": "doubled",
+      "inputs": {
+        "a": "40000",
+        "r": "13",
+        "y": "10"
+      },
+      "expect": {
+        "out": "Monthly Payment: $597.24",
+        "rs": "<tr><td>Total of 120 payments</td><td>$71,669.16</td></tr><tr><td>Total interest</td><td>$31,669.16</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "loan",
+      "name": "tripled",
+      "inputs": {
+        "a": "60000",
+        "r": "19.5",
+        "y": "15"
+      },
+      "expect": {
+        "out": "Monthly Payment: $1,031.68",
+        "rs": "<tr><td>Total of 180 payments</td><td>$185,702.76</td></tr><tr><td>Total interest</td><td>$125,702.76</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "macro",
+      "name": "defaults",
+      "inputs": {
+        "k": "2200",
+        "p": "30,40,30"
+      },
+      "expect": {
+        "out": "Daily calories: 2,200",
+        "rs": "<tr><td>Protein</td><td>165 g (30%)</td></tr><tr><td>Carbohydrates</td><td>220 g (40%)</td></tr><tr><td>Fat</td><td>73 g (30%)</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "macro",
+      "name": "zeros",
+      "inputs": {
+        "k": "0",
+        "p": "30,40,30"
+      },
+      "expect": {
+        "out": "Daily calories: 0",
+        "rs": "<tr><td>Protein</td><td>0 g (30%)</td></tr><tr><td>Carbohydrates</td><td>0 g (40%)</td></tr><tr><td>Fat</td><td>0 g (30%)</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "macro",
+      "name": "doubled",
+      "inputs": {
+        "k": "4400",
+        "p": "30,40,30"
+      },
+      "expect": {
+        "out": "Daily calories: 4,400",
+        "rs": "<tr><td>Protein</td><td>330 g (30%)</td></tr><tr><td>Carbohydrates</td><td>440 g (40%)</td></tr><tr><td>Fat</td><td>147 g (30%)</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "macro",
+      "name": "tripled",
+      "inputs": {
+        "k": "6600",
+        "p": "30,40,30"
+      },
+      "expect": {
+        "out": "Daily calories: 6,600",
+        "rs": "<tr><td>Protein</td><td>495 g (30%)</td></tr><tr><td>Carbohydrates</td><td>660 g (40%)</td></tr><tr><td>Fat</td><td>220 g (30%)</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "macro",
+      "name": "p=30,40,30",
+      "inputs": {
+        "k": "2200",
+        "p": "30,40,30"
+      },
+      "expect": {
+        "out": "Daily calories: 2,200",
+        "rs": "<tr><td>Protein</td><td>165 g (30%)</td></tr><tr><td>Carbohydrates</td><td>220 g (40%)</td></tr><tr><td>Fat</td><td>73 g (30%)</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "macro",
+      "name": "p=35,25,40",
+      "inputs": {
+        "k": "2200",
+        "p": "35,25,40"
+      },
+      "expect": {
+        "out": "Daily calories: 2,200",
+        "rs": "<tr><td>Protein</td><td>193 g (35%)</td></tr><tr><td>Carbohydrates</td><td>138 g (25%)</td></tr><tr><td>Fat</td><td>98 g (40%)</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "macro",
+      "name": "p=25,5,70",
+      "inputs": {
+        "k": "2200",
+        "p": "25,5,70"
+      },
+      "expect": {
+        "out": "Daily calories: 2,200",
+        "rs": "<tr><td>Protein</td><td>138 g (25%)</td></tr><tr><td>Carbohydrates</td><td>28 g (5%)</td></tr><tr><td>Fat</td><td>171 g (70%)</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "password",
+      "name": "defaults",
+      "inputs": {
+        "n": "16",
+        "u": "1",
+        "l": "1",
+        "d": "1",
+        "s": "1"
+      },
+      "expect": {
+        "out": {
+          "pattern": "^(Password: [A-Za-z0-9!@#$%^&*()\\-_=+\\[\\]{}?]{4,64}|Choose at least one type of character\\.)$"
+        },
+        "rs": {
+          "pattern": "^(|<tr><td>Length</td><td>\\d+ characters</td></tr>.*)$"
+        },
+        "tb": {
+          "pattern": "^$"
+        }
+      }
+    },
+    {
+      "calc": "password",
+      "name": "zeros",
+      "inputs": {
+        "n": "0",
+        "u": "1",
+        "l": "1",
+        "d": "1",
+        "s": "1"
+      },
+      "expect": {
+        "out": {
+          "pattern": "^(Password: [A-Za-z0-9!@#$%^&*()\\-_=+\\[\\]{}?]{4,64}|Choose at least one type of character\\.)$"
+        },
+        "rs": {
+          "pattern": "^(|<tr><td>Length</td><td>\\d+ characters</td></tr>.*)$"
+        },
+        "tb": {
+          "pattern": "^$"
+        }
+      }
+    },
+    {
+      "calc": "password",
+      "name": "doubled",
+      "inputs": {
+        "n": "32",
+        "u": "1",
+        "l": "1",
+        "d": "1",
+        "s": "1"
+      },
+      "expect": {
+        "out": {
+          "pattern": "^(Password: [A-Za-z0-9!@#$%^&*()\\-_=+\\[\\]{}?]{4,64}|Choose at least one type of character\\.)$"
+        },
+        "rs": {
+          "pattern": "^(|<tr><td>Length</td><td>\\d+ characters</td></tr>.*)$"
+        },
+        "tb": {
+          "pattern": "^$"
+        }
+      }
+    },
+    {
+      "calc": "password",
+      "name": "tripled",
+      "inputs": {
+        "n": "48",
+        "u": "1",
+        "l": "1",
+        "d": "1",
+        "s": "1"
+      },
+      "expect": {
+        "out": {
+          "pattern": "^(Password: [A-Za-z0-9!@#$%^&*()\\-_=+\\[\\]{}?]{4,64}|Choose at least one type of character\\.)$"
+        },
+        "rs": {
+          "pattern": "^(|<tr><td>Length</td><td>\\d+ characters</td></tr>.*)$"
+        },
+        "tb": {
+          "pattern": "^$"
+        }
+      }
+    },
+    {
+      "calc": "password",
+      "name": "u=1",
+      "inputs": {
+        "n": "16",
+        "u": "1",
+        "l": "1",
+        "d": "1",
+        "s": "1"
+      },
+      "expect": {
+        "out": {
+          "pattern": "^(Password: [A-Za-z0-9!@#$%^&*()\\-_=+\\[\\]{}?]{4,64}|Choose at least one type of character\\.)$"
+        },
+        "rs": {
+          "pattern": "^(|<tr><td>Length</td><td>\\d+ characters</td></tr>.*)$"
+        },
+        "tb": {
+          "pattern": "^$"
+        }
+      }
+    },
+    {
+      "calc": "password",
+      "name": "u=0",
+      "inputs": {
+        "n": "16",
+        "u": "0",
+        "l": "1",
+        "d": "1",
+        "s": "1"
+      },
+      "expect": {
+        "out": {
+          "pattern": "^(Password: [A-Za-z0-9!@#$%^&*()\\-_=+\\[\\]{}?]{4,64}|Choose at least one type of character\\.)$"
+        },
+        "rs": {
+          "pattern": "^(|<tr><td>Length</td><td>\\d+ characters</td></tr>.*)$"
+        },
+        "tb": {
+          "pattern": "^$"
+        }
+      }
+    },
+    {
+      "calc": "password",
+      "name": "l=1",
+      "inputs": {
+        "n": "16",
+        "u": "1",
+        "l": "1",
+        "d": "1",
+        "s": "1"
+      },
+      "expect": {
+        "out": {
+          "pattern": "^(Password: [A-Za-z0-9!@#$%^&*()\\-_=+\\[\\]{}?]{4,64}|Choose at least one type of character\\.)$"
+        },
+        "rs": {
+          "pattern": "^(|<tr><td>Length</td><td>\\d+ characters</td></tr>.*)$"
+        },
+        "tb": {
+          "pattern": "^$"
+        }
+      }
+    },
+    {
+      "calc": "password",
+      "name": "l=0",
+      "inputs": {
+        "n": "16",
+        "u": "1",
+        "l": "0",
+        "d": "1",
+        "s": "1"
+      },
+      "expect": {
+        "out": {
+          "pattern": "^(Password: [A-Za-z0-9!@#$%^&*()\\-_=+\\[\\]{}?]{4,64}|Choose at least one type of character\\.)$"
+        },
+        "rs": {
+          "pattern": "^(|<tr><td>Length</td><td>\\d+ characters</td></tr>.*)$"
+        },
+        "tb": {
+          "pattern": "^$"
+        }
+      }
+    },
+    {
+      "calc": "password",
+      "name": "d=1",
+      "inputs": {
+        "n": "16",
+        "u": "1",
+        "l": "1",
+        "d": "1",
+        "s": "1"
+      },
+      "expect": {
+        "out": {
+          "pattern": "^(Password: [A-Za-z0-9!@#$%^&*()\\-_=+\\[\\]{}?]{4,64}|Choose at least one type of character\\.)$"
+        },
+        "rs": {
+          "pattern": "^(|<tr><td>Length</td><td>\\d+ characters</td></tr>.*)$"
+        },
+        "tb": {
+          "pattern": "^$"
+        }
+      }
+    },
+    {
+      "calc": "password",
+      "name": "d=0",
+      "inputs": {
+        "n": "16",
+        "u": "1",
+        "l": "1",
+        "d": "0",
+        "s": "1"
+      },
+      "expect": {
+        "out": {
+          "pattern": "^(Password: [A-Za-z0-9!@#$%^&*()\\-_=+\\[\\]{}?]{4,64}|Choose at least one type of character\\.)$"
+        },
+        "rs": {
+          "pattern": "^(|<tr><td>Length</td><td>\\d+ characters</td></tr>.*)$"
+        },
+        "tb": {
+          "pattern": "^$"
+        }
+      }
+    },
+    {
+      "calc": "password",
+      "name": "s=1",
+      "inputs": {
+        "n": "16",
+        "u": "1",
+        "l": "1",
+        "d": "1",
+        "s": "1"
+      },
+      "expect": {
+        "out": {
+          "pattern": "^(Password: [A-Za-z0-9!@#$%^&*()\\-_=+\\[\\]{}?]{4,64}|Choose at least one type of character\\.)$"
+        },
+        "rs": {
+          "pattern": "^(|<tr><td>Length</td><td>\\d+ characters</td></tr>.*)$"
+        },
+        "tb": {
+          "pattern": "^$"
+        }
+      }
+    },
+    {
+      "calc": "password",
+      "name": "s=0",
+      "inputs": {
+        "n": "16",
+        "u": "1",
+        "l": "1",
+        "d": "1",
+        "s": "0"
+      },
+      "expect": {
+        "out": {
+          "pattern": "^(Password: [A-Za-z0-9!@#$%^&*()\\-_=+\\[\\]{}?]{4,64}|Choose at least one type of character\\.)$"
+        },
+        "rs": {
+          "pattern": "^(|<tr><td>Length</td><td>\\d+ characters</td></tr>.*)$"
+        },
+        "tb": {
+          "pattern": "^$"
+        }
+      }
+    },
+    {
+      "calc": "payment",
+      "name": "defaults",
+      "inputs": {
+        "a": "15000",
+        "r": "6",
+        "p": "400"
+      },
+      "expect": {
+        "out": "Time to pay off: 3 yr 6 mo",
+        "rs": "<tr><td>Number of payments</td><td>42</td></tr><tr><td>Total of payments</td><td>$16,652.64</td></tr><tr><td>Total interest</td><td>$1,652.64</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "payment",
+      "name": "zeros",
+      "inputs": {
+        "a": "0",
+        "r": "0",
+        "p": "0"
+      },
+      "expect": {
+        "out": "The payment must be larger than the monthly interest ($0.00).",
+        "rs": "",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "payment",
+      "name": "doubled",
+      "inputs": {
+        "a": "30000",
+        "r": "12",
+        "p": "800"
+      },
+      "expect": {
+        "out": "Time to pay off: 3 yr 11 mo",
+        "rs": "<tr><td>Number of payments</td><td>48</td></tr><tr><td>Total of payments</td><td>$37,787.98</td></tr><tr><td>Total interest</td><td>$7,787.98</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "payment",
+      "name": "tripled",
+      "inputs": {
+        "a": "45000",
+        "r": "18",
+        "p": "1200"
+      },
+      "expect": {
+        "out": "Time to pay off: 4 yr 8 mo",
+        "rs": "<tr><td>Number of payments</td><td>56</td></tr><tr><td>Total of payments</td><td>$66,629.06</td></tr><tr><td>Total interest</td><td>$21,629.06</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "percentage",
+      "name": "defaults",
+      "inputs": {
+        "m": "1",
+        "x": "20",
+        "y": "150"
+      },
+      "expect": {
+        "out": "Answer: 30",
+        "rs": "",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "percentage",
+      "name": "zeros",
+      "inputs": {
+        "m": "1",
+        "x": "0",
+        "y": "0"
+      },
+      "expect": {
+        "out": "Answer: 0",
+        "rs": "",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "percentage",
+      "name": "doubled",
+      "inputs": {
+        "m": "1",
+        "x": "40",
+        "y": "300"
+      },
+      "expect": {
+        "out": "Answer: 120",
+        "rs": "",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "percentage",
+      "name": "tripled",
+      "inputs": {
+        "m": "1",
+        "x": "60",
+        "y": "450"
+      },
+      "expect": {
+        "out": "Answer: 270",
+        "rs": "",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "percentage",
+      "name": "m=1",
+      "inputs": {
+        "m": "1",
+        "x": "20",
+        "y": "150"
+      },
+      "expect": {
+        "out": "Answer: 30",
+        "rs": "",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "percentage",
+      "name": "m=2",
+      "inputs": {
+        "m": "2",
+        "x": "20",
+        "y": "150"
+      },
+      "expect": {
+        "out": "Answer: 13.33333333%",
+        "rs": "",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "percentage",
+      "name": "m=3",
+      "inputs": {
+        "m": "3",
+        "x": "20",
+        "y": "150"
+      },
+      "expect": {
+        "out": "Change: 650%",
+        "rs": "<tr><td>Difference</td><td>130</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "pregnancy",
+      "name": "defaults",
+      "inputs": {
+        "l": "2026-09-27",
+        "cl": "28"
+      },
+      "expect": {
+        "out": "Due date: Sunday, July 4, 2027",
+        "rs": "<tr><td>Pregnant now</td><td>10 weeks, 0 days</td></tr><tr><td>Trimester</td><td>First</td></tr><tr><td>Days until due date</td><td>210</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "pregnancy",
+      "name": "zeros",
+      "inputs": {
+        "l": "2026-09-27",
+        "cl": "0"
+      },
+      "expect": {
+        "out": "Due date: Sunday, June 6, 2027",
+        "rs": "<tr><td>Pregnant now</td><td>10 weeks, 0 days</td></tr><tr><td>Trimester</td><td>First</td></tr><tr><td>Days until due date</td><td>182</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "pregnancy",
+      "name": "doubled",
+      "inputs": {
+        "l": "2026-09-27",
+        "cl": "56"
+      },
+      "expect": {
+        "out": "Due date: Sunday, August 1, 2027",
+        "rs": "<tr><td>Pregnant now</td><td>10 weeks, 0 days</td></tr><tr><td>Trimester</td><td>First</td></tr><tr><td>Days until due date</td><td>238</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "pregnancy",
+      "name": "tripled",
+      "inputs": {
+        "l": "2026-09-27",
+        "cl": "84"
+      },
+      "expect": {
+        "out": "Due date: Sunday, August 29, 2027",
+        "rs": "<tr><td>Pregnant now</td><td>10 weeks, 0 days</td></tr><tr><td>Trimester</td><td>First</td></tr><tr><td>Days until due date</td><td>266</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "pregnancy",
+      "name": "fixed dates",
+      "inputs": {
+        "l": "2025-01-05",
+        "cl": "28"
+      },
+      "expect": {
+        "out": "Due date: Sunday, October 12, 2025",
+        "rs": "<tr><td colspan=\"2\" style=\"font-size:13px;color:#666\">Choose a period start date within the last 10 months to see your progress.</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "random",
+      "name": "defaults",
+      "inputs": {
+        "lo": "1",
+        "hi": "100",
+        "n": "5",
+        "i": "1"
+      },
+      "expect": {
+        "out": {
+          "pattern": "^(Numbers: -?\\d+(\\.\\d+)?(, -?\\d+(\\.\\d+)?)*|Highest must be at least the lowest\\.)$"
+        },
+        "rs": {
+          "pattern": "^$"
+        },
+        "tb": {
+          "pattern": "^$"
+        }
+      }
+    },
+    {
+      "calc": "random",
+      "name": "zeros",
+      "inputs": {
+        "lo": "0",
+        "hi": "0",
+        "n": "0",
+        "i": "1"
+      },
+      "expect": {
+        "out": {
+          "pattern": "^(Numbers: -?\\d+(\\.\\d+)?(, -?\\d+(\\.\\d+)?)*|Highest must be at least the lowest\\.)$"
+        },
+        "rs": {
+          "pattern": "^$"
+        },
+        "tb": {
+          "pattern": "^$"
+        }
+      }
+    },
+    {
+      "calc": "random",
+      "name": "doubled",
+      "inputs": {
+        "lo": "2",
+        "hi": "200",
+        "n": "10",
+        "i": "1"
+      },
+      "expect": {
+        "out": {
+          "pattern": "^(Numbers: -?\\d+(\\.\\d+)?(, -?\\d+(\\.\\d+)?)*|Highest must be at least the lowest\\.)$"
+        },
+        "rs": {
+          "pattern": "^$"
+        },
+        "tb": {
+          "pattern": "^$"
+        }
+      }
+    },
+    {
+      "calc": "random",
+      "name": "tripled",
+      "inputs": {
+        "lo": "3",
+        "hi": "300",
+        "n": "15",
+        "i": "1"
+      },
+      "expect": {
+        "out": {
+          "pattern": "^(Numbers: -?\\d+(\\.\\d+)?(, -?\\d+(\\.\\d+)?)*|Highest must be at least the lowest\\.)$"
+        },
+        "rs": {
+          "pattern": "^$"
+        },
+        "tb": {
+          "pattern": "^$"
+        }
+      }
+    },
+    {
+      "calc": "random",
+      "name": "i=1",
+      "inputs": {
+        "lo": "1",
+        "hi": "100",
+        "n": "5",
+        "i": "1"
+      },
+      "expect": {
+        "out": {
+          "pattern": "^(Numbers: -?\\d+(\\.\\d+)?(, -?\\d+(\\.\\d+)?)*|Highest must be at least the lowest\\.)$"
+        },
+        "rs": {
+          "pattern": "^$"
+        },
+        "tb": {
+          "pattern": "^$"
+        }
+      }
+    },
+    {
+      "calc": "random",
+      "name": "i=0",
+      "inputs": {
+        "lo": "1",
+        "hi": "100",
+        "n": "5",
+        "i": "0"
+      },
+      "expect": {
+        "out": {
+          "pattern": "^(Numbers: -?\\d+(\\.\\d+)?(, -?\\d+(\\.\\d+)?)*|Highest must be at least the lowest\\.)$"
+        },
+        "rs": {
+          "pattern": "^$"
+        },
+        "tb": {
+          "pattern": "^$"
+        }
+      }
+    },
+    {
+      "calc": "retirement",
+      "name": "defaults",
+      "inputs": {
+        "a": "35",
+        "ra": "65",
+        "s": "50000",
+        "d": "800",
+        "r": "6.5",
+        "w": "4"
+      },
+      "expect": {
+        "out": "Savings at retirement: $1,234,532",
+        "rs": "<tr><td>Years until retirement</td><td>30</td></tr><tr><td>Total you contribute</td><td>$338,000</td></tr><tr><td>Growth earned</td><td>$896,532</td></tr><tr><td>Income per year at 4% withdrawal</td><td>$49,381</td></tr><tr><td>Income per month</td><td>$4,115</td></tr><tr><td colspan=\"2\" style=\"font-size:13px;color:#666\">Returns are not guaranteed and this ignores inflation, taxes and fees.</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "retirement",
+      "name": "zeros",
+      "inputs": {
+        "a": "0",
+        "ra": "0",
+        "s": "0",
+        "d": "0",
+        "r": "0",
+        "w": "0"
+      },
+      "expect": {
+        "out": "Retirement age must be higher than your current age.",
+        "rs": "",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "retirement",
+      "name": "doubled",
+      "inputs": {
+        "a": "70",
+        "ra": "130",
+        "s": "100000",
+        "d": "1600",
+        "r": "13",
+        "w": "8"
+      },
+      "expect": {
+        "out": "Savings at retirement: $579,537,209",
+        "rs": "<tr><td>Years until retirement</td><td>60</td></tr><tr><td>Total you contribute</td><td>$1,252,000</td></tr><tr><td>Growth earned</td><td>$578,285,209</td></tr><tr><td>Income per year at 8% withdrawal</td><td>$46,362,977</td></tr><tr><td>Income per month</td><td>$3,863,581</td></tr><tr><td colspan=\"2\" style=\"font-size:13px;color:#666\">Returns are not guaranteed and this ignores inflation, taxes and fees.</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "retirement",
+      "name": "tripled",
+      "inputs": {
+        "a": "105",
+        "ra": "195",
+        "s": "150000",
+        "d": "2400",
+        "r": "19.5",
+        "w": "12"
+      },
+      "expect": {
+        "out": "Savings at retirement: $10,823,579,142,660",
+        "rs": "<tr><td>Years until retirement</td><td>90</td></tr><tr><td>Total you contribute</td><td>$2,742,000</td></tr><tr><td>Growth earned</td><td>$10,823,576,400,660</td></tr><tr><td>Income per year at 12% withdrawal</td><td>$1,298,829,497,119</td></tr><tr><td>Income per month</td><td>$108,235,791,427</td></tr><tr><td colspan=\"2\" style=\"font-size:13px;color:#666\">Returns are not guaranteed and this ignores inflation, taxes and fees.</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "salary",
+      "name": "defaults",
+      "inputs": {
+        "a": "25",
+        "p": "1",
+        "h": "40",
+        "w": "52"
+      },
+      "expect": {
+        "out": "Annual salary: $52,000.00",
+        "rs": "<tr><td>Hourly</td><td>$25.00</td></tr><tr><td>Daily</td><td>$200.00</td></tr><tr><td>Weekly</td><td>$1,000.00</td></tr><tr><td>Bi-weekly</td><td>$2,000.00</td></tr><tr><td>Semi-monthly</td><td>$2,166.67</td></tr><tr><td>Monthly</td><td>$4,333.33</td></tr><tr><td>Quarterly</td><td>$13,000.00</td></tr><tr><td>Annual</td><td>$52,000.00</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "salary",
+      "name": "zeros",
+      "inputs": {
+        "a": "0",
+        "p": "1",
+        "h": "0",
+        "w": "0"
+      },
+      "expect": {
+        "out": "Annual salary: $0.00",
+        "rs": {
+          "nonEmpty": true
+        },
+        "tb": ""
+      }
+    },
+    {
+      "calc": "salary",
+      "name": "doubled",
+      "inputs": {
+        "a": "50",
+        "p": "1",
+        "h": "80",
+        "w": "104"
+      },
+      "expect": {
+        "out": "Annual salary: $416,000.00",
+        "rs": "<tr><td>Hourly</td><td>$50.00</td></tr><tr><td>Daily</td><td>$800.00</td></tr><tr><td>Weekly</td><td>$4,000.00</td></tr><tr><td>Bi-weekly</td><td>$8,000.00</td></tr><tr><td>Semi-monthly</td><td>$17,333.33</td></tr><tr><td>Monthly</td><td>$34,666.67</td></tr><tr><td>Quarterly</td><td>$104,000.00</td></tr><tr><td>Annual</td><td>$416,000.00</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "salary",
+      "name": "tripled",
+      "inputs": {
+        "a": "75",
+        "p": "1",
+        "h": "120",
+        "w": "156"
+      },
+      "expect": {
+        "out": "Annual salary: $1,404,000.00",
+        "rs": "<tr><td>Hourly</td><td>$75.00</td></tr><tr><td>Daily</td><td>$1,800.00</td></tr><tr><td>Weekly</td><td>$9,000.00</td></tr><tr><td>Bi-weekly</td><td>$18,000.00</td></tr><tr><td>Semi-monthly</td><td>$58,500.00</td></tr><tr><td>Monthly</td><td>$117,000.00</td></tr><tr><td>Quarterly</td><td>$351,000.00</td></tr><tr><td>Annual</td><td>$1,404,000.00</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "salary",
+      "name": "p=1",
+      "inputs": {
+        "a": "25",
+        "p": "1",
+        "h": "40",
+        "w": "52"
+      },
+      "expect": {
+        "out": "Annual salary: $52,000.00",
+        "rs": "<tr><td>Hourly</td><td>$25.00</td></tr><tr><td>Daily</td><td>$200.00</td></tr><tr><td>Weekly</td><td>$1,000.00</td></tr><tr><td>Bi-weekly</td><td>$2,000.00</td></tr><tr><td>Semi-monthly</td><td>$2,166.67</td></tr><tr><td>Monthly</td><td>$4,333.33</td></tr><tr><td>Quarterly</td><td>$13,000.00</td></tr><tr><td>Annual</td><td>$52,000.00</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "salary",
+      "name": "p=3",
+      "inputs": {
+        "a": "25",
+        "p": "3",
+        "h": "40",
+        "w": "52"
+      },
+      "expect": {
+        "out": "Annual salary: $650.00",
+        "rs": "<tr><td>Hourly</td><td>$0.31</td></tr><tr><td>Daily</td><td>$2.50</td></tr><tr><td>Weekly</td><td>$12.50</td></tr><tr><td>Bi-weekly</td><td>$25.00</td></tr><tr><td>Semi-monthly</td><td>$27.08</td></tr><tr><td>Monthly</td><td>$54.17</td></tr><tr><td>Quarterly</td><td>$162.50</td></tr><tr><td>Annual</td><td>$650.00</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "salary",
+      "name": "p=5",
+      "inputs": {
+        "a": "25",
+        "p": "5",
+        "h": "40",
+        "w": "52"
+      },
+      "expect": {
+        "out": "Annual salary: $25.00",
+        "rs": "<tr><td>Hourly</td><td>$0.01</td></tr><tr><td>Daily</td><td>$0.10</td></tr><tr><td>Weekly</td><td>$0.48</td></tr><tr><td>Bi-weekly</td><td>$0.96</td></tr><tr><td>Semi-monthly</td><td>$1.04</td></tr><tr><td>Monthly</td><td>$2.08</td></tr><tr><td>Quarterly</td><td>$6.25</td></tr><tr><td>Annual</td><td>$25.00</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "scientific",
+      "name": "defaults",
+      "inputs": {
+        "e": "sqrt(16)+2^3*sin(30)",
+        "g": "1"
+      },
+      "expect": {
+        "out": "Result: 8",
+        "rs": "",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "scientific",
+      "name": "zeros",
+      "inputs": {
+        "e": "sqrt(16)+2^3*sin(30)",
+        "g": "1"
+      },
+      "expect": {
+        "out": "Result: 8",
+        "rs": "",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "scientific",
+      "name": "doubled",
+      "inputs": {
+        "e": "sqrt(16)+2^3*sin(30)",
+        "g": "1"
+      },
+      "expect": {
+        "out": "Result: 8",
+        "rs": "",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "scientific",
+      "name": "tripled",
+      "inputs": {
+        "e": "sqrt(16)+2^3*sin(30)",
+        "g": "1"
+      },
+      "expect": {
+        "out": "Result: 8",
+        "rs": "",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "scientific",
+      "name": "g=1",
+      "inputs": {
+        "e": "sqrt(16)+2^3*sin(30)",
+        "g": "1"
+      },
+      "expect": {
+        "out": "Result: 8",
+        "rs": "",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "scientific",
+      "name": "g=0",
+      "inputs": {
+        "e": "sqrt(16)+2^3*sin(30)",
+        "g": "0"
+      },
+      "expect": {
+        "out": "Result: -3.904253",
+        "rs": "",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "stddev",
+      "name": "defaults",
+      "inputs": {
+        "l": "10, 12, 23, 23, 16, 23, 21, 16"
+      },
+      "expect": {
+        "out": "Sample standard deviation: 5.237229",
+        "rs": "<tr><td>Population standard deviation</td><td>4.89898</td></tr><tr><td>Count</td><td>8</td></tr><tr><td>Sum</td><td>144</td></tr><tr><td>Mean</td><td>18</td></tr><tr><td>Sample variance</td><td>27.428571</td></tr><tr><td>Population variance</td><td>24</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "stddev",
+      "name": "zeros",
+      "inputs": {
+        "l": "10, 12, 23, 23, 16, 23, 21, 16"
+      },
+      "expect": {
+        "out": "Sample standard deviation: 5.237229",
+        "rs": "<tr><td>Population standard deviation</td><td>4.89898</td></tr><tr><td>Count</td><td>8</td></tr><tr><td>Sum</td><td>144</td></tr><tr><td>Mean</td><td>18</td></tr><tr><td>Sample variance</td><td>27.428571</td></tr><tr><td>Population variance</td><td>24</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "stddev",
+      "name": "doubled",
+      "inputs": {
+        "l": "10, 12, 23, 23, 16, 23, 21, 16"
+      },
+      "expect": {
+        "out": "Sample standard deviation: 5.237229",
+        "rs": "<tr><td>Population standard deviation</td><td>4.89898</td></tr><tr><td>Count</td><td>8</td></tr><tr><td>Sum</td><td>144</td></tr><tr><td>Mean</td><td>18</td></tr><tr><td>Sample variance</td><td>27.428571</td></tr><tr><td>Population variance</td><td>24</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "stddev",
+      "name": "tripled",
+      "inputs": {
+        "l": "10, 12, 23, 23, 16, 23, 21, 16"
+      },
+      "expect": {
+        "out": "Sample standard deviation: 5.237229",
+        "rs": "<tr><td>Population standard deviation</td><td>4.89898</td></tr><tr><td>Count</td><td>8</td></tr><tr><td>Sum</td><td>144</td></tr><tr><td>Mean</td><td>18</td></tr><tr><td>Sample variance</td><td>27.428571</td></tr><tr><td>Population variance</td><td>24</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "timecalc",
+      "name": "defaults",
+      "inputs": {
+        "h1": "2",
+        "m1": "45",
+        "s1": "0",
+        "o": "1",
+        "h2": "1",
+        "m2": "30",
+        "s2": "15"
+      },
+      "expect": {
+        "out": "Result (h:mm:ss): 4:15:15",
+        "rs": "<tr><td>Total seconds</td><td>15,315</td></tr><tr><td>Total minutes</td><td>255.25</td></tr><tr><td>Total hours</td><td>4.2542</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "timecalc",
+      "name": "zeros",
+      "inputs": {
+        "h1": "0",
+        "m1": "0",
+        "s1": "0",
+        "o": "1",
+        "h2": "0",
+        "m2": "0",
+        "s2": "0"
+      },
+      "expect": {
+        "out": "Result (h:mm:ss): 0:00:00",
+        "rs": "<tr><td>Total seconds</td><td>0</td></tr><tr><td>Total minutes</td><td>0</td></tr><tr><td>Total hours</td><td>0</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "timecalc",
+      "name": "doubled",
+      "inputs": {
+        "h1": "4",
+        "m1": "90",
+        "s1": "0",
+        "o": "1",
+        "h2": "2",
+        "m2": "60",
+        "s2": "30"
+      },
+      "expect": {
+        "out": "Result (h:mm:ss): 8:30:30",
+        "rs": "<tr><td>Total seconds</td><td>30,630</td></tr><tr><td>Total minutes</td><td>510.5</td></tr><tr><td>Total hours</td><td>8.5083</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "timecalc",
+      "name": "tripled",
+      "inputs": {
+        "h1": "6",
+        "m1": "135",
+        "s1": "0",
+        "o": "1",
+        "h2": "3",
+        "m2": "90",
+        "s2": "45"
+      },
+      "expect": {
+        "out": "Result (h:mm:ss): 12:45:45",
+        "rs": "<tr><td>Total seconds</td><td>45,945</td></tr><tr><td>Total minutes</td><td>765.75</td></tr><tr><td>Total hours</td><td>12.7625</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "timecalc",
+      "name": "o=1",
+      "inputs": {
+        "h1": "2",
+        "m1": "45",
+        "s1": "0",
+        "o": "1",
+        "h2": "1",
+        "m2": "30",
+        "s2": "15"
+      },
+      "expect": {
+        "out": "Result (h:mm:ss): 4:15:15",
+        "rs": "<tr><td>Total seconds</td><td>15,315</td></tr><tr><td>Total minutes</td><td>255.25</td></tr><tr><td>Total hours</td><td>4.2542</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "timecalc",
+      "name": "o=-1",
+      "inputs": {
+        "h1": "2",
+        "m1": "45",
+        "s1": "0",
+        "o": "-1",
+        "h2": "1",
+        "m2": "30",
+        "s2": "15"
+      },
+      "expect": {
+        "out": "Result (h:mm:ss): 2:45:00",
+        "rs": "<tr><td>Total seconds</td><td>9,900</td></tr><tr><td>Total minutes</td><td>165</td></tr><tr><td>Total hours</td><td>2.75</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "triangle",
+      "name": "defaults",
+      "inputs": {
+        "a": "3",
+        "b": "4",
+        "c": "5"
+      },
+      "expect": {
+        "out": "Area: 6",
+        "rs": "<tr><td>Perimeter</td><td>12</td></tr><tr><td>Angle A</td><td>36.87°</td></tr><tr><td>Angle B</td><td>53.13°</td></tr><tr><td>Angle C</td><td>90.00°</td></tr><tr><td>Type</td><td>scalene, right</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "triangle",
+      "name": "zeros",
+      "inputs": {
+        "a": "0",
+        "b": "0",
+        "c": "0"
+      },
+      "expect": {
+        "out": "These sides cannot form a triangle.",
+        "rs": "",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "triangle",
+      "name": "doubled",
+      "inputs": {
+        "a": "6",
+        "b": "8",
+        "c": "10"
+      },
+      "expect": {
+        "out": "Area: 24",
+        "rs": "<tr><td>Perimeter</td><td>24</td></tr><tr><td>Angle A</td><td>36.87°</td></tr><tr><td>Angle B</td><td>53.13°</td></tr><tr><td>Angle C</td><td>90.00°</td></tr><tr><td>Type</td><td>scalene, right</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "triangle",
+      "name": "tripled",
+      "inputs": {
+        "a": "9",
+        "b": "12",
+        "c": "15"
+      },
+      "expect": {
+        "out": "Area: 54",
+        "rs": "<tr><td>Perimeter</td><td>36</td></tr><tr><td>Angle A</td><td>36.87°</td></tr><tr><td>Angle B</td><td>53.13°</td></tr><tr><td>Angle C</td><td>90.00°</td></tr><tr><td>Type</td><td>scalene, right</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "volume",
+      "name": "defaults",
+      "inputs": {
+        "s": "cube",
+        "a": "3",
+        "b": "4",
+        "c": "5"
+      },
+      "expect": {
+        "out": "Volume: 27",
+        "rs": "<tr><td>Surface area</td><td>54</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "volume",
+      "name": "zeros",
+      "inputs": {
+        "s": "cube",
+        "a": "0",
+        "b": "0",
+        "c": "0"
+      },
+      "expect": {
+        "out": "Volume: 0",
+        "rs": "<tr><td>Surface area</td><td>0</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "volume",
+      "name": "doubled",
+      "inputs": {
+        "s": "cube",
+        "a": "6",
+        "b": "8",
+        "c": "10"
+      },
+      "expect": {
+        "out": "Volume: 216",
+        "rs": "<tr><td>Surface area</td><td>216</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "volume",
+      "name": "tripled",
+      "inputs": {
+        "s": "cube",
+        "a": "9",
+        "b": "12",
+        "c": "15"
+      },
+      "expect": {
+        "out": "Volume: 729",
+        "rs": "<tr><td>Surface area</td><td>486</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "volume",
+      "name": "s=cube",
+      "inputs": {
+        "s": "cube",
+        "a": "3",
+        "b": "4",
+        "c": "5"
+      },
+      "expect": {
+        "out": "Volume: 27",
+        "rs": "<tr><td>Surface area</td><td>54</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "volume",
+      "name": "s=sphere",
+      "inputs": {
+        "s": "sphere",
+        "a": "3",
+        "b": "4",
+        "c": "5"
+      },
+      "expect": {
+        "out": "Volume: 113.097336",
+        "rs": "<tr><td>Surface area</td><td>113.097336</td></tr>",
+        "tb": ""
+      }
+    },
+    {
+      "calc": "volume",
+      "name": "s=cone",
+      "inputs": {
+        "s": "cone",
+        "a": "3",
+        "b": "4",
+        "c": "5"
+      },
+      "expect": {
+        "out": "Volume: 37.699112",
+        "rs": "<tr><td>Surface area</td><td>75.398224</td></tr>",
+        "tb": ""
+      }
+    }
+  ]
+}

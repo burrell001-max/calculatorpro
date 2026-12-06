@@ -45,6 +45,36 @@ node tools/check-i18n.mjs   # verifies every language covers every key
 Generated pages are committed, so the live site needs no build step. If you
 edit a generated `.html` directly, the next build overwrites it.
 
+## Calculator regression tests
+
+Every calculator in `calc.html?c=…` and the five mortgage tool pages are covered
+by fixtures that run each page's real inline script in a stub DOM with the clock
+frozen, then compare the rendered result:
+
+```
+node tools/test-calculators.mjs
+```
+
+- `tools/fixtures/calculators.json` — inputs and expected rendered output for all
+  34 calculators: default values, zeroed, doubled and tripled numbers, fixed
+  dates, and every branch of every select.
+- `tools/fixtures/mortgage-tools.json` — the same for `index.html`, the extra
+  payment, rent vs. buy, debt-to-income and affordability pages.
+
+A failure names the page, case and element, and prints the expected string next
+to what the page rendered. The password generator and the random number
+calculator are checked by shape, because their output cannot be pinned.
+
+After an intentional change to a formula or a formatter, regenerate the
+expectations and review the diff:
+
+```
+node tools/test-calculators.mjs --update
+```
+
+The update rewrites every expectation from the current code, so it blesses
+regressions as readily as intended changes.
+
 ## Local preview
 
 ```
