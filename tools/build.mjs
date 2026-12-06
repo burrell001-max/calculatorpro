@@ -237,7 +237,7 @@ ${ldGraph(page)}
 <body data-page="${page.page}"${page.article ? ` data-article="${page.article}"` : ""}>
 ${header(active)}
 <div class="w">
-${crumbs(page.crumbs)}
+${page.page === "index" ? "" : crumbs(page.crumbs)}
 ${page.h1 ? `  <div class="hd"><h1${page.article ? ' id="article-title"' : ""}${!page.article && H1_KEYS[page.page] ? ` data-i18n="${H1_KEYS[page.page]}"` : ""}>${page.h1}</h1>${page.print ? '<a href="#" onclick="print();return false" data-i18n="common.print">Print</a>' : ""}</div>` : ""}
 ${inner}
 </div>

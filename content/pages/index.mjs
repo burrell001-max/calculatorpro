@@ -1,6 +1,6 @@
-/* Mortgage calculator home page: above-the-fold tool grid, full mortgage
-   calculator with taxes, PMI, HOA, extra payments, amortization schedule,
-   FAQ and structured data. */
+/* Mortgage calculator home page. Above the fold: the H1, the description and
+   the calculator itself. The grid of other tools sits below the calculator
+   and its amortization schedule, followed by the ad slot, FAQ and copy. */
 export const ui = {
   "index.lead": "Work out the monthly payment on a fixed-rate mortgage, including property tax, insurance and PMI, then see what extra principal does to the payoff date. Free, no sign-up, everything runs in your browser.",
   "index.cardMortgage": "Mortgage Calculator",
@@ -281,16 +281,6 @@ export default {
   body: `<div class="hero">
         <p data-i18n="index.lead">Work out the monthly payment on a fixed-rate mortgage, including property tax, insurance and PMI, then see what extra principal does to the payoff date. Free, no sign-up, everything runs in your browser.</p>
       </div>
-      <div class="toolgrid">
-        <a class="tool primary" href="index.html"><b data-i18n="index.cardMortgage">Mortgage Calculator</b><span data-i18n="index.cardMortgageD">Payment, interest and full payoff schedule</span></a>
-        <a class="tool" href="extra-payment-calculator.html"><b data-i18n="index.cardExtra">Extra Payment</b><span data-i18n="index.cardExtraD">See the interest an extra payment saves</span></a>
-        <a class="tool" href="rent-vs-buy-calculator.html"><b data-i18n="index.cardRent">Rent vs. Buy</b><span data-i18n="index.cardRentD">Compare the real cost of both over time</span></a>
-        <a class="tool" href="dti-calculator.html"><b data-i18n="index.cardDti">Debt-to-Income</b><span data-i18n="index.cardDtiD">Check the ratio lenders look at</span></a>
-        <a class="tool" href="home-affordability-calculator.html"><b data-i18n="index.cardAfford">Home Affordability</b><span data-i18n="index.cardAffordD">Find the price your budget supports</span></a>
-        <a class="tool" href="calc.html?c=loan"><b data-i18n="index.cardLoan">Loan Calculator</b><span data-i18n="index.cardLoanD">Any fixed-rate loan, any term</span></a>
-        <a class="tool" href="calc.html?c=amortization"><b data-i18n="index.cardAmort">Amortization</b><span data-i18n="index.cardAmortD">Interest and principal, year by year</span></a>
-        <a class="tool" href="bmi.html"><b data-i18n="index.cardBmi">BMI Calculator</b><span data-i18n="index.cardBmiD">A quick health screening number</span></a>
-      </div>
       <div class="banner" data-i18n="common.banner">Modify the values and click Calculate</div>
       <form id="f" class="calc" onsubmit="return false">
         <div class="panel">
@@ -327,6 +317,17 @@ export default {
           <table><thead><tr><th id="h1" data-i18n="index.thYear">Year</th><th data-i18n="index.thDate">Date</th><th data-i18n="index.thInterest">Interest</th><th data-i18n="index.thPrincipal">Principal</th><th data-i18n="index.thBalance">Ending Balance</th></tr></thead><tbody id="am"></tbody></table>
         </div>
         <svg id="ch" viewBox="0 0 450 250" width="100%" role="img" aria-label="Balance, interest and payment over time"><title>Balance, interest and payment over time</title></svg>
+      </div>
+
+      <div class="toolgrid more-tools">
+        <a class="tool primary" href="index.html"><b data-i18n="index.cardMortgage">Mortgage Calculator</b><span data-i18n="index.cardMortgageD">Payment, interest and full payoff schedule</span></a>
+        <a class="tool" href="extra-payment-calculator.html"><b data-i18n="index.cardExtra">Extra Payment</b><span data-i18n="index.cardExtraD">See the interest an extra payment saves</span></a>
+        <a class="tool" href="rent-vs-buy-calculator.html"><b data-i18n="index.cardRent">Rent vs. Buy</b><span data-i18n="index.cardRentD">Compare the real cost of both over time</span></a>
+        <a class="tool" href="dti-calculator.html"><b data-i18n="index.cardDti">Debt-to-Income</b><span data-i18n="index.cardDtiD">Check the ratio lenders look at</span></a>
+        <a class="tool" href="home-affordability-calculator.html"><b data-i18n="index.cardAfford">Home Affordability</b><span data-i18n="index.cardAffordD">Find the price your budget supports</span></a>
+        <a class="tool" href="calc.html?c=loan"><b data-i18n="index.cardLoan">Loan Calculator</b><span data-i18n="index.cardLoanD">Any fixed-rate loan, any term</span></a>
+        <a class="tool" href="calc.html?c=amortization"><b data-i18n="index.cardAmort">Amortization</b><span data-i18n="index.cardAmortD">Interest and principal, year by year</span></a>
+        <a class="tool" href="bmi.html"><b data-i18n="index.cardBmi">BMI Calculator</b><span data-i18n="index.cardBmiD">A quick health screening number</span></a>
       </div>
 
       <div class="ad" aria-label="Advertisement">

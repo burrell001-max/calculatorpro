@@ -94,8 +94,8 @@ table{border-collapse:collapse;width:100%}
 .am td:nth-child(2){text-align:center;font-size:14px}
 
 /* ---------- Above-the-fold tool grid ---------- */
-.hero{margin:4px 0 18px}
-.hero p{margin:0;font-size:17px;max-width:820px;color:#26394d}
+.hero{margin:2px 0 14px}
+.hero p{margin:0;font-size:17px;max-width:780px;color:#26394d}
 .toolgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0 22px}
 .tool{display:flex;flex-direction:column;gap:4px;border:1px solid #cfd8e3;border-top:4px solid #336600;border-radius:6px;padding:12px 14px;text-decoration:none;color:#111;background:#fbfcfd;transition:box-shadow .15s,transform .15s}
 .tool:hover,.tool:focus-visible{box-shadow:0 6px 18px rgba(0,51,102,.16);transform:translateY(-1px)}
@@ -103,6 +103,7 @@ table{border-collapse:collapse;width:100%}
 .tool span{font-size:13.5px;color:#4a5b6d;line-height:1.35}
 .tool.primary{background:#eef5e8;border-top-color:#336600}
 .toolgrid.wide{grid-template-columns:repeat(4,minmax(0,1fr))}
+.toolgrid.more-tools{margin-top:28px}
 
 /* ---------- Ad slots (fixed size to avoid CLS) ---------- */
 .ad{display:block;margin:22px 0;text-align:center}
@@ -209,3 +210,20 @@ html.i18n-pending body{visibility:hidden}
    plus the disabled send button in that state. */
 .email-placeholder { border-bottom: 1px dashed currentColor; font-weight: 600; }
 .form button[disabled] { opacity: .55; cursor: not-allowed; }
+
+/* Desktop header compaction: keep the nav on one row at laptop widths so the
+   mortgage calculator starts higher on the home page. */
+@media(min-width:1024px){
+  .top .w{min-height:64px;gap:12px}
+  .logo{font-size:29px;padding:8px 0}
+  .cats a{padding:9px 10px;font-size:14px;letter-spacing:.2px}
+  .navlink{padding:8px 9px;font-size:14px}
+  .ddbtn,.langbtn{padding:8px 10px;font-size:14px}
+}
+
+/* Sidebar ad must never push the page wider than the column it sits in. */
+.ad-rectangle{max-width:100%}
+
+/* Sidebar ad width follows its column (290px sidebar, 300px unit). */
+.side .ad{display:block}
+.side .ad-rectangle{width:100%;max-width:300px}
