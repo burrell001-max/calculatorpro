@@ -307,7 +307,7 @@ export default {
           <div class="btns"><button class="go" id="calc" type="button" data-i18n="common.calculate">Calculate</button><button class="clr" type="button" id="clr" data-i18n="common.clear">Clear</button></div>
         </div>
         <div>
-          <div class="pay"><span data-i18n="index.monthlyPay">Monthly Pay</span>: <span id="mp"></span></div>
+          <div class="pay" role="status" aria-live="polite" aria-atomic="true"><span data-i18n="index.monthlyPay">Monthly Pay</span>: <span id="mp"></span></div>
           <table class="res"><thead><tr><th></th><th data-i18n="index.thMonthly">Monthly</th><th data-i18n="index.thTotal">Total</th></tr></thead><tbody id="rows"></tbody></table>
           <div class="pie"><svg id="pie" width="170" height="170" viewBox="0 0 170 170" role="img" aria-label="Payment breakdown"><title>Payment breakdown</title></svg><div class="lg" id="lg"></div></div>
           <table class="sum" id="sum"></table>

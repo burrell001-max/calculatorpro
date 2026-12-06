@@ -25,7 +25,7 @@ const body = `<div class="cols">
     <div class="calc">
       <div class="panel" id="panel"></div>
       <div>
-        <div class="pay" id="out"></div>
+        <div class="pay" id="out" role="status" aria-live="polite" aria-atomic="true"></div>
         <table class="cat"><tbody id="rs"></tbody></table>
       </div>
     </div>

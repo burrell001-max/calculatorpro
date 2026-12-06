@@ -230,7 +230,7 @@
               <span class="bz" data-z="3"><i style="background:#b02a20"></i><span data-calc="Obese">Obese</span></span>
             </div>
           </div>
-          <div class="pay" id="out"></div>
+          <div class="pay" id="out" role="status" aria-live="polite" aria-atomic="true"></div>
           <p id="rng" style="font-size:18px"></p>
           <table class="cat"><thead><tr><th data-i18n="bmi.thCategory">Category</th><th data-i18n="bmi.thBmi">BMI</th></tr></thead><tbody id="cat"></tbody></table>
         </div>
@@ -330,10 +330,19 @@ document.addEventListener("DOMContentLoaded", function () {
     };
     raf = requestAnimationFrame(step);
   }
+  /* The dial is decoration for sighted visitors: its SVG is aria-hidden, so the
+     number and band have to be named in text for screen readers. role="img"
+     with a label that follows the needle gives it that text alternative; the
+     label reuses the result sentence already translated for #out. */
+  function dialAlt(b, i) {
+    gauge.setAttribute("role", "img");
+    gauge.setAttribute("aria-label", T("BMI = {0} kg/m² ({1})", [fmtN(b, { minimumFractionDigits: 1, maximumFractionDigits: 1 }), T(C[i][0])]));
+  }
   function setGauge(b, i) {
     if (!gauge) return;
     gauge.classList.remove("is-empty");
     if (gnum) gnum.textContent = fmtN(b, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    dialAlt(b, i);
     point(b);
     for (var k = 0; k < zchips.length; k++) zchips[k].classList.toggle("on", k === i);
   }
@@ -341,6 +350,8 @@ document.addEventListener("DOMContentLoaded", function () {
     if (!gauge) return;
     gauge.classList.add("is-empty");
     if (gnum) gnum.textContent = "\u2014";
+    gauge.setAttribute("role", "img");
+    gauge.setAttribute("aria-label", T("Enter height and weight"));
     for (var k = 0; k < zchips.length; k++) zchips[k].classList.remove("on");
   }
   /* One anonymous GoatCounter event per visit, sent the first time a result the
