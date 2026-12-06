@@ -55,19 +55,19 @@ export default {
   body: `<div class="banner" data-i18n="common.banner">Modify the values and click Calculate</div>
       <div class="calc">
         <div class="panel">
-          <div class="r"><label for="price" data-i18n="rentbuy.price">Home price</label><input class="s2" id="price" value="400000" inputmode="decimal"></div>
-          <div class="r"><label for="down" data-i18n="rentbuy.down">Down payment (%)</label><input class="s2" id="down" value="20" inputmode="decimal"></div>
-          <div class="r"><label for="rate" data-i18n="rentbuy.rate">Mortgage rate (%)</label><input class="s2" id="rate" value="6.5" inputmode="decimal"></div>
-          <div class="r"><label for="term" data-i18n="rentbuy.term">Loan term (years)</label><input class="s2" id="term" value="30" inputmode="decimal"></div>
-          <div class="r"><label for="tax" data-i18n="rentbuy.tax">Property tax (% of price per year)</label><input class="s2" id="tax" value="1.2" inputmode="decimal"></div>
-          <div class="r"><label for="ins" data-i18n="rentbuy.ins">Home insurance per year</label><input class="s2" id="ins" value="1500" inputmode="decimal"></div>
-          <div class="r"><label for="hoa" data-i18n="rentbuy.hoa">HOA fee per month</label><input class="s2" id="hoa" value="0" inputmode="decimal"></div>
-          <div class="r"><label for="maint" data-i18n="rentbuy.maint">Maintenance (% of price per year)</label><input class="s2" id="maint" value="1" inputmode="decimal"></div>
-          <div class="r"><label for="rent" data-i18n="rentbuy.rent">Current monthly rent</label><input class="s2" id="rent" value="2200" inputmode="decimal"></div>
-          <div class="r"><label for="rentgrow" data-i18n="rentbuy.rentgrow">Rent increase (% per year)</label><input class="s2" id="rentgrow" value="3" inputmode="decimal"></div>
-          <div class="r"><label for="appr" data-i18n="rentbuy.appr">Home appreciation (% per year)</label><input class="s2" id="appr" value="3" inputmode="decimal"></div>
-          <div class="r"><label for="invest" data-i18n="rentbuy.invest">Investment return on savings (%)</label><input class="s2" id="invest" value="5" inputmode="decimal"></div>
-          <div class="r"><label for="years" data-i18n="rentbuy.years">Years to compare</label><input class="s2" id="years" value="10" inputmode="decimal"></div>
+          <div class="r"><label for="price" data-i18n="rentbuy.price">Home price</label><input class="s2" id="price" value="400000" inputmode="decimal" autocomplete="off"></div>
+          <div class="r"><label for="down" data-i18n="rentbuy.down">Down payment (%)</label><input class="s2" id="down" value="20" inputmode="decimal" autocomplete="off"></div>
+          <div class="r"><label for="rate" data-i18n="rentbuy.rate">Mortgage rate (%)</label><input class="s2" id="rate" value="6.5" inputmode="decimal" autocomplete="off"></div>
+          <div class="r"><label for="term" data-i18n="rentbuy.term">Loan term (years)</label><input class="s2" id="term" value="30" inputmode="decimal" autocomplete="off"></div>
+          <div class="r"><label for="tax" data-i18n="rentbuy.tax">Property tax (% of price per year)</label><input class="s2" id="tax" value="1.2" inputmode="decimal" autocomplete="off"></div>
+          <div class="r"><label for="ins" data-i18n="rentbuy.ins">Home insurance per year</label><input class="s2" id="ins" value="1500" inputmode="decimal" autocomplete="off"></div>
+          <div class="r"><label for="hoa" data-i18n="rentbuy.hoa">HOA fee per month</label><input class="s2" id="hoa" value="0" inputmode="decimal" autocomplete="off"></div>
+          <div class="r"><label for="maint" data-i18n="rentbuy.maint">Maintenance (% of price per year)</label><input class="s2" id="maint" value="1" inputmode="decimal" autocomplete="off"></div>
+          <div class="r"><label for="rent" data-i18n="rentbuy.rent">Current monthly rent</label><input class="s2" id="rent" value="2200" inputmode="decimal" autocomplete="off"></div>
+          <div class="r"><label for="rentgrow" data-i18n="rentbuy.rentgrow">Rent increase (% per year)</label><input class="s2" id="rentgrow" value="3" inputmode="decimal" autocomplete="off"></div>
+          <div class="r"><label for="appr" data-i18n="rentbuy.appr">Home appreciation (% per year)</label><input class="s2" id="appr" value="3" inputmode="decimal" autocomplete="off"></div>
+          <div class="r"><label for="invest" data-i18n="rentbuy.invest">Investment return on savings (%)</label><input class="s2" id="invest" value="5" inputmode="decimal" autocomplete="off"></div>
+          <div class="r"><label for="years" data-i18n="rentbuy.years">Years to compare</label><input class="s2" id="years" value="10" inputmode="decimal" autocomplete="off"></div>
           <div class="btns"><button class="go" id="go" type="button" data-i18n="common.calculate">Calculate</button></div>
         </div>
         <div>

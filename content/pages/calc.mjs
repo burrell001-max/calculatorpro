@@ -379,7 +379,13 @@ const script = String.raw`document.addEventListener("DOMContentLoaded", function
     }
     var isDT = f[3] === "date" || f[3] === "time";
     var unit = f[3] && ST.indexOf(f[3]) === -1 ? f[3] : "";
-    return '<div class="r"><label for="' + f[0] + '">' + f[1] + '</label><input id="' + f[0] + '" type="' + (isDT ? f[3] : "text") + '" value="' + f[2] + '" class="' + (unit ? "" : "s2") + '">' +
+    /* Phones show an alphabetic keyboard for a plain text input, which makes
+       money amounts and rates painful to type. Numeric fields ask for the
+       decimal keypad; date and time keep their native pickers and free-text
+       fields (fractions, text answers) keep the normal keyboard. Autocomplete
+       stays off so the browser does not offer earlier amounts as suggestions. */
+    var kb = isDT || f[3] === "txt" ? "" : ' inputmode="decimal"';
+    return '<div class="r"><label for="' + f[0] + '">' + f[1] + '</label><input id="' + f[0] + '" type="' + (isDT ? f[3] : "text") + '" value="' + f[2] + '" class="' + (unit ? "" : "s2") + '"' + kb + ' autocomplete="off">' +
       (unit ? "<span>" + unit + "</span>" : "") + "</div>";
   }).join("") + '<button class="go" id="go">' + T("Calculate") + "</button>";
 

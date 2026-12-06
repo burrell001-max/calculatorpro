@@ -47,15 +47,15 @@ export default {
   body: `<div class="banner" data-i18n="common.banner">Modify the values and click Calculate</div>
       <div class="calc">
         <div class="panel">
-          <div class="r"><label for="income" data-i18n="afford.income">Annual gross income</label><input class="s2" id="income" value="120000" inputmode="decimal"></div>
-          <div class="r"><label for="debts" data-i18n="afford.debts">Monthly debt payments</label><input class="s2" id="debts" value="500" inputmode="decimal"></div>
-          <div class="r"><label for="down" data-i18n="afford.down">Down payment</label><input class="s2" id="down" value="60000" inputmode="decimal"></div>
-          <div class="r"><label for="rate" data-i18n="afford.rate">Mortgage rate (%)</label><input class="s2" id="rate" value="6.5" inputmode="decimal"></div>
-          <div class="r"><label for="term" data-i18n="afford.term">Loan term (years)</label><input class="s2" id="term" value="30" inputmode="decimal"></div>
-          <div class="r"><label for="tax" data-i18n="afford.tax">Property tax (% of price per year)</label><input class="s2" id="tax" value="1.2" inputmode="decimal"></div>
-          <div class="r"><label for="ins" data-i18n="afford.ins">Home insurance per year</label><input class="s2" id="ins" value="1500" inputmode="decimal"></div>
-          <div class="r"><label for="hoa" data-i18n="afford.hoa">HOA fee per month</label><input class="s2" id="hoa" value="0" inputmode="decimal"></div>
-          <div class="r"><label for="dti" data-i18n="afford.dti">Target debt-to-income limit (%)</label><input class="s2" id="dti" value="36" inputmode="decimal"></div>
+          <div class="r"><label for="income" data-i18n="afford.income">Annual gross income</label><input class="s2" id="income" value="120000" inputmode="decimal" autocomplete="off"></div>
+          <div class="r"><label for="debts" data-i18n="afford.debts">Monthly debt payments</label><input class="s2" id="debts" value="500" inputmode="decimal" autocomplete="off"></div>
+          <div class="r"><label for="down" data-i18n="afford.down">Down payment</label><input class="s2" id="down" value="60000" inputmode="decimal" autocomplete="off"></div>
+          <div class="r"><label for="rate" data-i18n="afford.rate">Mortgage rate (%)</label><input class="s2" id="rate" value="6.5" inputmode="decimal" autocomplete="off"></div>
+          <div class="r"><label for="term" data-i18n="afford.term">Loan term (years)</label><input class="s2" id="term" value="30" inputmode="decimal" autocomplete="off"></div>
+          <div class="r"><label for="tax" data-i18n="afford.tax">Property tax (% of price per year)</label><input class="s2" id="tax" value="1.2" inputmode="decimal" autocomplete="off"></div>
+          <div class="r"><label for="ins" data-i18n="afford.ins">Home insurance per year</label><input class="s2" id="ins" value="1500" inputmode="decimal" autocomplete="off"></div>
+          <div class="r"><label for="hoa" data-i18n="afford.hoa">HOA fee per month</label><input class="s2" id="hoa" value="0" inputmode="decimal" autocomplete="off"></div>
+          <div class="r"><label for="dti" data-i18n="afford.dti">Target debt-to-income limit (%)</label><input class="s2" id="dti" value="36" inputmode="decimal" autocomplete="off"></div>
           <div class="btns"><button class="go" id="go" type="button" data-i18n="common.calculate">Calculate</button></div>
         </div>
         <div>

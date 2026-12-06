@@ -288,22 +288,22 @@ export default {
       <div class="banner" data-i18n="common.banner">Modify the values and click Calculate</div>
       <form id="f" class="calc" onsubmit="return false">
         <div class="panel">
-          <div class="r"><label for="price" data-i18n="index.price">Home Price</label><input class="s2" id="price" value="400000" inputmode="decimal"></div>
-          <div class="r"><label for="down" data-i18n="index.down">Down Payment</label><input id="down" value="20" inputmode="decimal"><select id="downU"><option>%</option><option>$</option></select></div>
-          <div class="r"><label for="term" data-i18n="index.term">Loan Term</label><input id="term" value="30" inputmode="decimal"><span data-i18n="index.years">years</span></div>
-          <div class="r"><label for="rate" data-i18n="index.rate">Interest Rate</label><input id="rate" value="6.5" inputmode="decimal"><span>%</span></div>
-          <div class="r"><label for="mo" data-i18n="index.start">Start Date</label><select id="mo"></select><input id="yr" value="2026" inputmode="numeric"></div>
+          <div class="r"><label for="price" data-i18n="index.price">Home Price</label><input class="s2" id="price" value="400000" inputmode="decimal" autocomplete="off"></div>
+          <div class="r"><label for="down" data-i18n="index.down">Down Payment</label><input id="down" value="20" inputmode="decimal" autocomplete="off"><select id="downU"><option>%</option><option>$</option></select></div>
+          <div class="r"><label for="term" data-i18n="index.term">Loan Term</label><input id="term" value="30" inputmode="decimal" autocomplete="off"><span data-i18n="index.years">years</span></div>
+          <div class="r"><label for="rate" data-i18n="index.rate">Interest Rate</label><input id="rate" value="6.5" inputmode="decimal" autocomplete="off"><span>%</span></div>
+          <div class="r"><label for="mo" data-i18n="index.start">Start Date</label><select id="mo"></select><input id="yr" value="2026" inputmode="numeric" autocomplete="off"></div>
           <div class="chk"><label><input type="checkbox" id="inc" checked> <span data-i18n="index.include">Include Taxes &amp; Costs Below</span></label></div>
           <div class="sub" data-i18n="index.taxes">Annual Tax &amp; Cost</div>
           <div id="costs">
-            <div class="r"><label for="tax" data-i18n="index.tax">Property Taxes</label><input id="tax" value="1.2" inputmode="decimal"><select id="taxU"><option>%</option><option>$</option></select></div>
-            <div class="r"><label for="ins" data-i18n="index.ins">Home Insurance</label><input id="ins" value="1500" inputmode="decimal"><select id="insU"><option>$</option><option>%</option></select></div>
-            <div class="r"><label for="pmi" data-i18n="index.pmi">PMI Insurance</label><input id="pmi" value="0" inputmode="decimal"><select id="pmiU"><option>$</option><option>%</option></select></div>
-            <div class="r"><label for="hoa" data-i18n="index.hoa">HOA Fee</label><input id="hoa" value="0" inputmode="decimal"><select id="hoaU"><option>$</option><option>%</option></select></div>
-            <div class="r"><label for="oth" data-i18n="index.oth">Other Costs</label><input id="oth" value="4000" inputmode="decimal"><select id="othU"><option>$</option><option>%</option></select></div>
+            <div class="r"><label for="tax" data-i18n="index.tax">Property Taxes</label><input id="tax" value="1.2" inputmode="decimal" autocomplete="off"><select id="taxU"><option>%</option><option>$</option></select></div>
+            <div class="r"><label for="ins" data-i18n="index.ins">Home Insurance</label><input id="ins" value="1500" inputmode="decimal" autocomplete="off"><select id="insU"><option>$</option><option>%</option></select></div>
+            <div class="r"><label for="pmi" data-i18n="index.pmi">PMI Insurance</label><input id="pmi" value="0" inputmode="decimal" autocomplete="off"><select id="pmiU"><option>$</option><option>%</option></select></div>
+            <div class="r"><label for="hoa" data-i18n="index.hoa">HOA Fee</label><input id="hoa" value="0" inputmode="decimal" autocomplete="off"><select id="hoaU"><option>$</option><option>%</option></select></div>
+            <div class="r"><label for="oth" data-i18n="index.oth">Other Costs</label><input id="oth" value="4000" inputmode="decimal" autocomplete="off"><select id="othU"><option>$</option><option>%</option></select></div>
           </div>
           <a class="more" id="more" href="#" data-i18n="index.more">+ More Options</a>
-          <div id="xr"><div class="r"><label for="extra" data-i18n="index.extra">Extra monthly payment</label><input class="s2" id="extra" value="0" inputmode="decimal"></div></div>
+          <div id="xr"><div class="r"><label for="extra" data-i18n="index.extra">Extra monthly payment</label><input class="s2" id="extra" value="0" inputmode="decimal" autocomplete="off"></div></div>
           <div class="btns"><button class="go" id="calc" type="button" data-i18n="common.calculate">Calculate</button><button class="clr" type="button" id="clr" data-i18n="common.clear">Clear</button></div>
         </div>
         <div>
