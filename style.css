@@ -217,3 +217,11 @@ html.i18n-pending body{visibility:hidden}
   .logo{font-size:26px;padding:5px 0}
   .cats a,.navlink,.ddbtn,.langbtn{padding:7px 6px;font-size:13.5px}
 }
+
+/* From 1200px there is room for the header to grow back to nearly its original
+   type sizes; German still fits on one row at 1200. */
+@media(min-width:1200px){
+  .top .w{min-height:70px;gap:14px}
+  .logo{font-size:31px;padding:8px 0}
+  .cats a,.navlink,.ddbtn,.langbtn{padding:9px 10px;font-size:15px}
+}
