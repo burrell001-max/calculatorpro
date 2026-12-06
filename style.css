@@ -15,8 +15,6 @@ img{max-width:100%}
 .cats a{display:inline-block;color:#fff;text-decoration:none;font-size:15px;letter-spacing:.3px;padding:10px 14px;border-radius:3px;white-space:nowrap}
 .cats a:hover,.cats a:focus-visible{background:#0b4a86}
 .cats a.on{background:#336600}
-nav a{display:inline-block;color:#fff;text-decoration:none;font-size:19px;padding:14px 22px}
-nav a.on{background:#336600}
 .navutil{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .navlink{color:#fff;text-decoration:none;font-size:15px;padding:9px 12px;border-radius:3px;white-space:nowrap}
 .navlink:hover,.navlink:focus-visible{background:#0b4a86}
@@ -239,7 +237,6 @@ html.i18n-pending body{visibility:hidden}
 .bmi-pivot-dot{fill:#fff}
 .bmi-gauge.is-empty .bmi-gnum{fill:#8a96a3}
 .bmi-legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 10px;margin-top:8px;font-size:13px;line-height:1.35}
-.bmi-legend .bz{display:flex;align-items:center;gap:6px;color:#333}
+.bmi-legend .bz{display:flex;align-items:center;gap:6px;color:#333;padding:1px 3px;margin:-1px -3px;border-radius:4px}
 .bmi-legend .bz i{flex:0 0 auto;width:11px;height:11px;border-radius:2px}
-.bmi-legend .bz.on{font-weight:700;color:#111}
-.bmi-legend .bz.on i{box-shadow:0 0 0 2px #fff,0 0 0 3px #111}
+.bmi-legend .bz.on{font-weight:700;color:#111;background:#eef3e6}

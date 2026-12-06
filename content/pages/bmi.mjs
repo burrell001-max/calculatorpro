@@ -79,7 +79,7 @@ const script = `document.addEventListener("DOMContentLoaded", function () {
     if (hm <= 0 || kg <= 0) { $("out").textContent = T("Enter height and weight"); $("rng").textContent = ""; $("cat").innerHTML = ""; clearGauge(); return; }
     var b = kg / (hm * hm);
     var cat = C.filter(function (c) { return b >= c[2] && b < c[3]; })[0] || C[0];
-    var f = function (x) { return us ? fmtN(Math.round(x / 0.45359237), { maximumFractionDigits: 0 }) + " lb" : fmtN(x, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " kg"; };
+    var f = function (x) { return us ? fmtN(Math.round(x / 0.45359237), { maximumFractionDigits: 0 }) + "\\u00a0lb" : fmtN(x, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + "\\u00a0kg"; };
     $("out").textContent = T("BMI = {0} kg/m² ({1})", [fmtN(b, { minimumFractionDigits: 1, maximumFractionDigits: 1 }), T(cat[0])]);
     $("rng").innerHTML = T("Healthy weight for your height:") + " <b>" + f(18.5 * hm * hm) + " \\u2013 " + f(24.9 * hm * hm) + "</b>";
     $("cat").innerHTML = C.map(function (c) {
@@ -128,12 +128,12 @@ export default {
                 <line class="bmi-sep" x1="68.57" y1="97.68" x2="50.47" y2="89.16"/>
                 <line class="bmi-sep" x1="122.19" y1="50.4" x2="116.01" y2="31.38"/>
                 <line class="bmi-sep" x1="177.81" y1="50.4" x2="183.99" y2="31.38"/>
-                <text class="bmi-tick" x="34" y="136">15</text>
-                <text class="bmi-tick" x="45.04" y="86.61">18.5</text>
-                <text class="bmi-tick" x="114.15" y="25.68">25</text>
-                <text class="bmi-tick" x="185.85" y="25.68">30</text>
-                <text class="bmi-tick" x="243.85" y="67.82">35</text>
-                <text class="bmi-tick" x="266" y="136">40</text>
+                <text class="bmi-tick" x="30" y="136">15</text>
+                <text class="bmi-tick" x="33" y="88">18.5</text>
+                <text class="bmi-tick" x="114.15" y="21.5">25</text>
+                <text class="bmi-tick" x="185.85" y="21.5">30</text>
+                <text class="bmi-tick" x="248.5" y="65.5">35</text>
+                <text class="bmi-tick" x="268" y="136">40</text>
                 <g id="gn" class="bmi-needle" transform="rotate(-122.7 150 136)"><line x1="150" y1="136" x2="228" y2="136" stroke="#003366" stroke-width="5" stroke-linecap="round"/></g>
                 <circle class="bmi-pivot" cx="150" cy="136" r="8"/>
                 <circle class="bmi-pivot-dot" cx="150" cy="136" r="3.2"/>
