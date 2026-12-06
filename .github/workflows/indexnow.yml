@@ -1,0 +1,49 @@
+name: IndexNow
+
+# Tell IndexNow (Bing, Yandex, Naver, Seznam, Yep) which pages a push to main
+# changed, so they are crawled in hours rather than whenever a crawler comes
+# back. Google and Bing retired their sitemap ping endpoints (2023 and 2022),
+# so the sitemaps are used as the URL source and IndexNow is the channel.
+# tools/indexnow.mjs reads sitemap-en.xml … sitemap-ar.xml, waits for newly
+# added pages to be served, then posts the changed URLs to the shared endpoint.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Resolve the URL list but do not submit to IndexNow"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out the pushed commit
+        uses: actions/checkout@v4
+        with:
+          # The script diffs the push against the commit before it, so both
+          # commits must be in the clone.
+          fetch-depth: 0
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Submit the changed pages to IndexNow
+        run: node tools/indexnow.mjs
+        env:
+          SITE_URL: https://burrell001-max.github.io/calculatorpro/
+          GITHUB_EVENT_BEFORE: ${{ github.event.before }}
+          GITHUB_SHA: ${{ github.sha }}
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
