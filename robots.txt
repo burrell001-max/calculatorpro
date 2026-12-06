@@ -1,0 +1,7 @@
+# CalculatorPro — all crawlers welcome, including CSS and JS assets.
+User-agent: *
+Allow: /
+
+Sitemap: https://burrell001-max.github.io/calculatorpro/sitemap.xml
+
+# IndexNow key file: c4a1f7b93e2d48b6a05c9f31d7e62b84.txt (see SEO-SETUP.md)

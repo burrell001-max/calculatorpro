@@ -1,20 +1,275 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="stylesheet" href="style.css"><title>Tip Calculator | CalculatorPro</title></head><body>
-<div class="top"><div class="w"><a class="logo" href="index.html">Calculator<span>Pro</span></a><nav><a href="index.html">FINANCIAL</a><a href="fitness-and-health.html">FITNESS &amp; HEALTH</a><a href="math-calculator.html">MATH</a><a class="on" href="other-calculator.html">OTHER</a></nav></div></div><div class="w"><div class="crumb"><a href="index.html">home</a> / <a href="other-calculator.html">other</a> / tip calculator</div>
-<h1>Tip Calculator</h1><div class="cols"><div>
-<div class="banner">Modify the values and click Calculate to use</div>
-<div class="calc"><div class="panel">
-<div class="r"><label for="b">Bill amount</label><input class="s2" id="b" value="85.50"></div>
-<div class="r"><label for="t">Tip</label><input id="t" value="18"><span>%</span></div>
-<div class="r"><label for="p">Split between</label><input id="p" value="2"><span>people</span></div>
-<button class="go" id="go">Calculate</button></div>
-<div><div class="pay" id="out"></div>
-<table class="cat"><tbody id="rs"></tbody></table></div></div>
-<p class="note">Check your bill for a service charge before adding a tip.</p>
-</div><aside class="side"><h3>Other Calculators</h3><div><a href="calc.html?c=age">Age</a><a href="calc.html?c=datecalc">Date</a><a href="calc.html?c=timecalc">Time</a><a href="calc.html?c=hours">Hours</a><a href="calc.html?c=gpa">GPA</a><a href="calc.html?c=grade">Grade</a><a href="calc.html?c=height">Height</a><a href="calc.html?c=concrete">Concrete</a><a href="tip.html">Tip</a><a href="calc.html?c=password">Password Generator</a></div></aside></div></div><footer><a href="about.html">about us</a> | <a href="sitemap.html">sitemap</a> | <a href="terms.html">terms of use</a> | <a href="privacy.html">privacy policy</a> &nbsp; &copy; 2026 CalculatorPro</footer>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tip Calculator | CalculatorPro</title>
+<meta name="description" content="Calculate a tip and split the bill per person. Enter the bill, pick a percentage and see the tip, the total and each person's share.">
+    <link rel="canonical" id="canonical" href="https://burrell001-max.github.io/calculatorpro/tip.html">
+    <link rel="alternate" hreflang="en" href="https://burrell001-max.github.io/calculatorpro/tip.html">
+    <link rel="alternate" hreflang="es" href="https://burrell001-max.github.io/calculatorpro/tip.html?lang=es">
+    <link rel="alternate" hreflang="fr" href="https://burrell001-max.github.io/calculatorpro/tip.html?lang=fr">
+    <link rel="alternate" hreflang="de" href="https://burrell001-max.github.io/calculatorpro/tip.html?lang=de">
+    <link rel="alternate" hreflang="pt" href="https://burrell001-max.github.io/calculatorpro/tip.html?lang=pt">
+    <link rel="alternate" hreflang="ar" href="https://burrell001-max.github.io/calculatorpro/tip.html?lang=ar">
+    <link rel="alternate" hreflang="x-default" href="https://burrell001-max.github.io/calculatorpro/tip.html">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="CalculatorPro">
+    <meta property="og:title" content="Tip Calculator | CalculatorPro">
+    <meta property="og:description" content="Calculate a tip and split the bill per person. Enter the bill, pick a percentage and see the tip, the total and each person's share.">
+    <meta property="og:url" id="ogurl" content="https://burrell001-max.github.io/calculatorpro/tip.html">
+    <meta property="og:locale" content="en_US">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Tip Calculator | CalculatorPro">
+    <meta name="twitter:description" content="Calculate a tip and split the bill per person. Enter the bill, pick a percentage and see the tip, the total and each person's share.">
+    <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23003366'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='%2366cc33' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="style.css">
+
+    <script src="i18n-boot.js" data-extra="calc"></script>
+    <script id="ld" type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://burrell001-max.github.io/calculatorpro/tip.html#webpage",
+      "url": "https://burrell001-max.github.io/calculatorpro/tip.html",
+      "name": "Tip Calculator | CalculatorPro",
+      "description": "Calculate a tip and split the bill per person. Enter the bill, pick a percentage and see the tip, the total and each person's share.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@id": "https://burrell001-max.github.io/calculatorpro/#website"
+      }
+    },
+    {
+      "@type": "BreadcrumbList",
+      "@id": "https://burrell001-max.github.io/calculatorpro/tip.html#breadcrumb",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Home",
+          "item": "https://burrell001-max.github.io/calculatorpro/index.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Other",
+          "item": "https://burrell001-max.github.io/calculatorpro/other-calculator.html"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Tip Calculator",
+          "item": "https://burrell001-max.github.io/calculatorpro/tip.html"
+        }
+      ]
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://burrell001-max.github.io/calculatorpro/tip.html#app",
+      "name": "Tip Calculator",
+      "url": "https://burrell001-max.github.io/calculatorpro/tip.html",
+      "applicationCategory": "UtilitiesApplication",
+      "operatingSystem": "Any",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    }
+  ]
+}
+    </script>
+</head>
+<body data-page="tip">
+<header class="top">
+  <div class="w">
+    <a class="logo" href="index.html">Calculator<span>Pro</span></a>
+    <button class="navtog" id="navtog" type="button" aria-expanded="false" aria-controls="primary-nav" data-i18n="nav.menu">Menu</button>
+    <div class="navwrap" id="primary-nav">
+      <nav class="cats" aria-label="Calculator categories">
+          <a href="index.html" data-i18n="nav.financial">FINANCIAL</a>
+          <a href="fitness-and-health.html" data-i18n="nav.fitness">FITNESS &amp; HEALTH</a>
+          <a href="math-calculator.html" data-i18n="nav.math">MATH</a>
+          <a href="other-calculator.html" class="on" aria-current="page" data-i18n="nav.other">OTHER</a>
+      </nav>
+      <div class="navutil">
+        <div class="dd">
+          <button class="ddbtn" id="toolsbtn" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="toolsmenu"><span data-i18n="nav.tools">Tools</span> <span aria-hidden="true">▾</span></button>
+          <div class="ddmenu" id="toolsmenu" role="menu" aria-label="All calculators">
+        <div class="ddgroup" role="none">
+          <div class="grp" data-i18n="grp.financial">Financial</div>
+          <a role="menuitem" href="index.html" data-i18n="tool.mortgage">Mortgage Calculator</a>
+          <a role="menuitem" href="extra-payment-calculator.html" data-i18n="tool.extra">Extra Payment Calculator</a>
+          <a role="menuitem" href="rent-vs-buy-calculator.html" data-i18n="tool.rentbuy">Rent vs. Buy Calculator</a>
+          <a role="menuitem" href="dti-calculator.html" data-i18n="tool.dti">Debt-to-Income Calculator</a>
+          <a role="menuitem" href="home-affordability-calculator.html" data-i18n="tool.afford">Home Affordability Calculator</a>
+          <a role="menuitem" href="calc.html?c=loan" data-i18n="tool.loan">Loan Calculator</a>
+          <a role="menuitem" href="calc.html?c=auto" data-i18n="tool.auto">Auto Loan Calculator</a>
+          <a role="menuitem" href="calc.html?c=interest" data-i18n="tool.interest">Interest Calculator</a>
+          <a role="menuitem" href="calc.html?c=payment" data-i18n="tool.payment">Payment Calculator</a>
+          <a role="menuitem" href="calc.html?c=amortization" data-i18n="tool.amortization">Amortization Calculator</a>
+          <a role="menuitem" href="calc.html?c=investment" data-i18n="tool.investment">Investment Calculator</a>
+          <a role="menuitem" href="calc.html?c=retirement" data-i18n="tool.retirement">Retirement Calculator</a>
+          <a role="menuitem" href="calc.html?c=currency" data-i18n="tool.currency">Currency Calculator</a>
+          <a role="menuitem" href="calc.html?c=inflation" data-i18n="tool.inflation">Inflation Calculator</a>
+          <a role="menuitem" href="calc.html?c=income" data-i18n="tool.income">Income Tax Calculator</a>
+          <a role="menuitem" href="calc.html?c=salary" data-i18n="tool.salary">Salary Calculator</a>
+        </div>
+        <div class="ddgroup" role="none">
+          <div class="grp" data-i18n="grp.fitness">Fitness &amp; Health</div>
+          <a role="menuitem" href="bmi.html" data-i18n="tool.bmi">BMI Calculator</a>
+          <a role="menuitem" href="calc.html?c=calorie" data-i18n="tool.calorie">Calorie Calculator</a>
+          <a role="menuitem" href="calc.html?c=bodyfat" data-i18n="tool.bodyfat">Body Fat Calculator</a>
+          <a role="menuitem" href="calc.html?c=bmr" data-i18n="tool.bmr">BMR Calculator</a>
+          <a role="menuitem" href="calc.html?c=macro" data-i18n="tool.macro">Macro Calculator</a>
+          <a role="menuitem" href="calc.html?c=idealweight" data-i18n="tool.idealweight">Ideal Weight Calculator</a>
+          <a role="menuitem" href="calc.html?c=pregnancy" data-i18n="tool.pregnancy">Pregnancy Calculator</a>
+          <a role="menuitem" href="calc.html?c=duedate" data-i18n="tool.duedate">Due Date Calculator</a>
+        </div>
+        <div class="ddgroup" role="none">
+          <div class="grp" data-i18n="grp.math">Math</div>
+          <a role="menuitem" href="calc.html?c=scientific" data-i18n="tool.scientific">Scientific Calculator</a>
+          <a role="menuitem" href="calc.html?c=fraction" data-i18n="tool.fraction">Fraction Calculator</a>
+          <a role="menuitem" href="calc.html?c=percentage" data-i18n="tool.percentage">Percentage Calculator</a>
+          <a role="menuitem" href="calc.html?c=triangle" data-i18n="tool.triangle">Triangle Calculator</a>
+          <a role="menuitem" href="calc.html?c=volume" data-i18n="tool.volume">Volume Calculator</a>
+          <a role="menuitem" href="calc.html?c=stddev" data-i18n="tool.stddev">Standard Deviation Calculator</a>
+          <a role="menuitem" href="calc.html?c=random" data-i18n="tool.random">Random Number Generator</a>
+        </div>
+        <div class="ddgroup" role="none">
+          <div class="grp" data-i18n="grp.other">Other</div>
+          <a role="menuitem" href="calc.html?c=age" data-i18n="tool.age">Age Calculator</a>
+          <a role="menuitem" href="calc.html?c=datecalc" data-i18n="tool.datecalc">Date Calculator</a>
+          <a role="menuitem" href="calc.html?c=timecalc" data-i18n="tool.timecalc">Time Calculator</a>
+          <a role="menuitem" href="calc.html?c=hours" data-i18n="tool.hours">Hours Calculator</a>
+          <a role="menuitem" href="calc.html?c=gpa" data-i18n="tool.gpa">GPA Calculator</a>
+          <a role="menuitem" href="calc.html?c=grade" data-i18n="tool.grade">Grade Calculator</a>
+          <a role="menuitem" href="calc.html?c=height" data-i18n="tool.height">Height Calculator</a>
+          <a role="menuitem" href="calc.html?c=concrete" data-i18n="tool.concrete">Concrete Calculator</a>
+          <a role="menuitem" href="tip.html" data-i18n="tool.tip">Tip Calculator</a>
+          <a role="menuitem" href="calc.html?c=password" data-i18n="tool.password">Password Generator</a>
+        </div>
+        <div class="ddgroup" role="none">
+          <div class="grp" data-i18n="grp.guides">Guides &amp; Site</div>
+          <a role="menuitem" href="blog.html" data-i18n="tool.blog">Mortgage Guides</a>
+          <a role="menuitem" href="contact.html" data-i18n="tool.contact">Contact</a>
+          <a role="menuitem" href="about.html" data-i18n="tool.about">About Us</a>
+          <a role="menuitem" href="sitemap.html" data-i18n="tool.sitemap">Sitemap</a>
+        </div>
+          </div>
+        </div>
+        <a class="navlink" href="blog.html" data-i18n="nav.guides">Guides</a>
+        <a class="navlink" href="contact.html" data-i18n="nav.contact">Contact</a>
+        <div class="lang">
+          <button class="langbtn" id="langbtn" type="button" aria-expanded="false" aria-haspopup="listbox" aria-controls="langmenu" aria-label="Language"><span aria-hidden="true">&#127760;</span> <span id="langlabel">English</span> <span aria-hidden="true">▾</span></button>
+          <ul class="langmenu" id="langmenu" role="listbox" aria-label="Language">
+            <li role="none"><a role="option" aria-selected="true" hreflang="en" lang="en" href="?lang=en">English</a></li>
+            <li role="none"><a role="option" aria-selected="false" hreflang="es" lang="es" href="?lang=es">Español</a></li>
+            <li role="none"><a role="option" aria-selected="false" hreflang="fr" lang="fr" href="?lang=fr">Français</a></li>
+            <li role="none"><a role="option" aria-selected="false" hreflang="de" lang="de" href="?lang=de">Deutsch</a></li>
+            <li role="none"><a role="option" aria-selected="false" hreflang="pt" lang="pt" href="?lang=pt">Português</a></li>
+            <li role="none"><a role="option" aria-selected="false" hreflang="ar" lang="ar" href="?lang=ar">العربية</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+<div class="w">
+<nav class="crumb" aria-label="Breadcrumb"><a href="index.html">Home</a> / <a href="other-calculator.html">Other</a> / <span aria-current="page">Tip Calculator</span></nav>
+  <div class="hd"><h1 data-i18n="tool.tip">Tip Calculator</h1><a href="#" onclick="print();return false" data-i18n="common.print">Print</a></div>
+<div class="cols">
+    <main id="main">
+<div class="ad" aria-label="Advertisement">
+      <!-- AdSense: paste the responsive/728x90 ad unit inside this fixed-height slot. -->
+      <div class="ad-slot ad-leaderboard"><span data-i18n="ad.label">Advertisement</span></div>
+    </div>
+<p data-i18n="tip.lead">Work out a tip and split the bill between any number of people. Enter the bill, choose a percentage and enter how many people are paying.</p>
+      <div class="banner" data-i18n="common.banner">Modify the values and click Calculate</div>
+      <div class="calc">
+        <div class="panel">
+          <div class="r"><label for="b" data-i18n="tip.bill">Bill amount</label><input class="s2" id="b" value="85.50" inputmode="decimal"></div>
+          <div class="r"><label for="t" data-i18n="tip.tip">Tip</label><input id="t" value="18" inputmode="decimal"><span>%</span></div>
+          <div class="r"><label for="p" data-i18n="tip.split">Split between</label><input id="p" value="2" inputmode="numeric"><span data-i18n="tip.people">people</span></div>
+          <div class="btns"><button class="go" id="go" type="button" data-i18n="common.calculate">Calculate</button></div>
+        </div>
+        <div>
+          <div class="pay" id="out"></div>
+          <table class="cat"><tbody id="rs"></tbody></table>
+        </div>
+      </div>
+      <p class="note" data-i18n="tip.note">Check your bill for a service charge before adding a tip.</p>
+      <div class="txt">
+        <h2 data-i18n="tip.h2How">How to choose a tip</h2>
+        <p data-i18n="tip.pHow">In the United States, 15 to 20 percent is the usual range for table service, with 20 percent common where service was good. Check the bill first: some restaurants add a service charge or a large-party gratuity, and tipping on top of that means paying twice.</p>
+        <h2 data-i18n="tip.h2Split">Splitting the bill</h2>
+        <p data-i18n="tip.pSplit">Splitting evenly is only fair when everyone ordered something similar. If one person had the steak and another had soup, split by item and tip on the total. The calculator shows the tip per person and the total per person so the group can settle up quickly.</p>
+        <h2 data-i18n="tip.h2Elsewhere">Tipping elsewhere</h2>
+        <p data-i18n="tip.pElsewhere">Tipping customs vary widely. In much of Europe and Asia service is included and rounding up is enough; in Canada the range is similar to the US. When you travel, follow local practice rather than the number you use at home.</p>
+      </div>
+    </main>
+<aside class="side">
+      <h3 data-i18n="grp.other">Other</h3>
+      <div>
+        <a href="calc.html?c=age" data-i18n="tool.age">Age Calculator</a>
+        <a href="calc.html?c=datecalc" data-i18n="tool.datecalc">Date Calculator</a>
+        <a href="calc.html?c=timecalc" data-i18n="tool.timecalc">Time Calculator</a>
+        <a href="calc.html?c=hours" data-i18n="tool.hours">Hours Calculator</a>
+        <a href="calc.html?c=gpa" data-i18n="tool.gpa">GPA Calculator</a>
+        <a href="calc.html?c=grade" data-i18n="tool.grade">Grade Calculator</a>
+        <a href="calc.html?c=height" data-i18n="tool.height">Height Calculator</a>
+        <a href="calc.html?c=concrete" data-i18n="tool.concrete">Concrete Calculator</a>
+        <a href="tip.html" data-i18n="tool.tip">Tip Calculator</a>
+        <a href="calc.html?c=password" data-i18n="tool.password">Password Generator</a>
+      </div>
+    <div class="ad" aria-label="Advertisement">
+      <!-- AdSense: paste the ad unit here. The 300x250 box is reserved so layout does not shift. -->
+      <div class="ad-slot ad-rectangle"><span data-i18n="ad.label">Advertisement</span></div>
+    </div>
+    </aside>
+  </div>
+</div>
+<footer>
+  <div class="fnav">
+    <a href="index.html" data-i18n="grp.financial">Financial</a>
+    <a href="fitness-and-health.html" data-i18n="grp.fitness">Fitness &amp; Health</a>
+    <a href="math-calculator.html" data-i18n="grp.math">Math</a>
+    <a href="other-calculator.html" data-i18n="grp.other">Other</a>
+    <a href="blog.html" data-i18n="footer.blog">Guides</a>
+    <a href="contact.html" data-i18n="footer.contact">Contact</a>
+    <a href="about.html" data-i18n="footer.about">About</a>
+    <a href="privacy.html" data-i18n="footer.privacy">Privacy Policy</a>
+    <a href="terms.html" data-i18n="footer.terms">Terms of Use</a>
+    <a href="sitemap.html" data-i18n="footer.sitemap">Sitemap</a>
+  </div>
+  <div class="fmeta" data-i18n="footer.copyright">&copy; 2026 CalculatorPro. Estimates only &mdash; not financial advice.</div>
+</footer>
+<script src="i18n.js" defer></script>
 <script>
-const $=i=>document.getElementById(i),n=i=>Math.max(0,parseFloat($(i).value)||0),m=x=>"$"+x.toFixed(2);
-function calc(){const b=n("b"),t=b*n("t")/100,p=Math.max(1,Math.round(n("p")));
-$("out").textContent="Total: "+m(b+t);
-$("rs").innerHTML=[["Tip amount",t],["Total with tip",b+t],["Tip per person",t/p],["Total per person",(b+t)/p]].map(x=>"<tr><td>"+x[0]+"</td><td>"+m(x[1])+"</td></tr>").join("")}
-$("go").onclick=calc;document.querySelectorAll("input").forEach(e=>e.oninput=calc);calc();
-</script></body></html>
+document.addEventListener("DOMContentLoaded", function () {
+  var $ = function (i) { return document.getElementById(i); };
+  var T = function (s, a) { return window.CP ? window.CP.T(s, a) : s; };
+  var n = function (i) { return Math.max(0, parseFloat($(i).value) || 0); };
+  var m = function (x) { return "$" + Number(x).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+  function calc() {
+    var b = n("b"), t = b * n("t") / 100, p = Math.max(1, Math.round(n("p")));
+    $("out").textContent = T("Total: {0}", [m(b + t)]);
+    var rows = [
+      ["Tip amount", t],
+      ["Total with tip", b + t],
+      ["Tip per person", t / p],
+      ["Total per person", (b + t) / p]
+    ];
+    $("rs").innerHTML = rows.map(function (r) { return "<tr><td>" + T(r[0]) + "</td><td>" + m(r[1]) + "</td></tr>"; }).join("");
+  }
+  $("go").addEventListener("click", calc);
+  Array.prototype.forEach.call(document.querySelectorAll("input"), function (e) { e.addEventListener("input", calc); });
+  calc();
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,403 @@
+/* German translations of the ten guides. Loaded only on article pages. */
+window.CP_BLOG = {
+  "why-your-mortgage-payment-changes": {
+    "title": "Warum sich Ihre Hypothekenrate ändert (trotz Festzins)",
+    "desc": "Ein Festzins fixiert Tilgung und Zinsen, doch Steuern, Versicherung, Hypothekenversicherung und Nebenkosten können Ihre Monatsrate dennoch verändern.",
+    "date": "4. November 2026",
+    "body": `<p>Eine Festzinshypothek hält, was der Name verspricht: Der Zinssatz ändert sich nie, der Anteil aus Tilgung und Zinsen bleibt über die gesamte Laufzeit gleich. Viele Eigentümer wundern sich deshalb, wenn der Betrag, der jährlich vom Konto geht, leicht steigt oder fällt. Kaputt ist nichts. Die meisten Hypothekenraten bestehen aus vier Kostenblöcken, und nur zwei davon sind wirklich fest.</p>
+
+<h2>Was wirklich in einer Hypothekenrate steckt</h2>
+<p>Kreditgeber nutzen die Kurzform <strong>PITI</strong> für die vier Bestandteile einer typischen Monatsrate:</p>
+<ul>
+<li><strong>Tilgung:</strong> der Teil, der Ihre Schuld verringert.</li>
+<li><strong>Zinsen:</strong> die Gebühr des Kreditgebers für das geliehene Geld.</li>
+<li><strong>Steuern:</strong> die monatlich eingezogene Grundsteuer, die auf einem Treuhandkonto liegt.</li>
+<li><strong>Versicherung:</strong> die Wohngebäudeversicherung und, bei weniger als 20 % Anzahlung, die Hypothekenversicherung.</li>
+</ul>
+<p>Tilgung und Zinsen werden einmal bei der Abwicklung aus Darlehensbetrag, Zinssatz und Laufzeit berechnet. Die Steuer- und Versicherungsanteile sind Schätzungen. Erweisen sich diese Schätzungen als zu niedrig, passt der Servicer Ihre Rate an, um die Differenz auszugleichen.</p>
+
+<h3>Ein kurzes Beispiel zur Aufteilung</h3>
+<p>Bei einem Haus für 400.000 Dollar mit 20 % Anzahlung läuft ein 30-jähriges Festzinsdarlehen über 320.000 Dollar zu 6,5 %. Die Rate für Tilgung und Zinsen beträgt etwa 2.023 Dollar im Monat. Liegt die Grundsteuer bei 1,2 % des Immobilienwerts und die Versicherung bei 1.500 Dollar im Jahr, kommen rund 525 Dollar hinzu. Ihre Rechnung liegt dann bei etwa 2.548 Dollar, und nur 2.023 Dollar davon sind durch den Festzins geschützt. Sie können die Zahlen mit unserem <a href="index.html">Hypothekenrechner</a> nachvollziehen und die Aufteilung in der Ergebnistabelle sehen.</p>
+
+<h2>Grund 1: Grundsteuern werden neu bewertet</h2>
+<p>Die Grundsteuer legt Ihr örtliches Bewertungsamt fest, nicht Ihr Kreditgeber. Ein Verkauf löst oft eine Neubewertung aus, weshalb die erste Nebenkostenabrechnung schmerzhaft sein kann: Der Vorbesitzer hat vielleicht auf eine ältere, niedrigere Bewertung gezahlt. Neubauten, eine kommunale Umlage oder das Ende einer befristeten Befreiung wirken ähnlich. Weil der Servicer nur eine Schätzung einzieht, wird ein Fehlbetrag auf die folgenden zwölf Monate verteilt, sodass eine Erhöhung Ihre Rate zweimal steigen lassen kann.</p>
+
+<h2>Grund 2: Versicherungsprämien steigen</h2>
+<p>Die Wohngebäudeversicherung ist die am wenigsten planbare Position im Treuhandkonto. Prämien reagieren auf Wiederaufbaukosten, Schäden in Ihrer Region und die Risikobereitschaft des Versicherers. Springt eine Verlängerung um 20 %, ist das Konto fast sofort unterdeckt. Die Prämie bei Verlängerung zu vergleichen ist der direkteste Hebel, und eine höhere Selbstbeteiligung senkt die Prämie, wenn Sie einen größeren Schaden selbst tragen können.</p>
+
+<h2>Grund 3: Die Hypothekenversicherung endet oder beginnt</h2>
+<p>Wer mit kleiner Anzahlung gekauft hat, zahlt wahrscheinlich eine private Hypothekenversicherung in der Rate. Sie ist nicht dauerhaft: Sobald der Saldo 80 % des ursprünglichen Werts erreicht, können Sie den Servicer in der Regel bitten, sie zu entfernen; bei 78 % endet sie automatisch. Unser <a href="blog-pmi-explained.html">Ratgeber zur Hypothekenversicherung</a> erklärt die Regeln und den Zeitpunkt. Umgekehrt kann eine vom Kreditgeber oder Kreditnehmer gezahlte Police, die bei der Abwicklung als Einmalbetrag ausgewiesen wurde, in der ersten Abrechnung als laufende Position auftauchen.</p>
+
+<h2>Grund 4: Nebenkostenabrechnung und Rücklagenregeln</h2>
+<p>Einmal im Jahr vergleicht der Servicer, was er eingezogen und was er ausgezahlt hat. Ist das Konto unterdeckt, können Sie meist zwischen einer größeren Einmalzahlung und einer kleineren Erhöhung über das Jahr wählen. Die meisten Servicer halten außerdem eine Rücklage von bis zu zwei Monatsbeträgen, was zulässig ist und sich als etwas höhere Monatsrate zeigt.</p>
+
+<h2>Grund 5: Hausgeld und Sonderumlagen</h2>
+<p>Hausgeld wird normalerweise separat gezahlt, doch eine Sonderumlage für ein Dach oder einen Rechtsstreit kann kurzfristig kommen. Lesen Sie die Rücklagenstudie der Eigentümergemeinschaft, bevor Sie eine Wohnung oder ein Reihenhaus kaufen; eine unterfinanzierte Rücklage ist eine künftige Rechnung.</p>
+
+<h2>So prüfen Sie, ob Ihre Rate korrekt ist</h2>
+<ol>
+<li>Vergleichen Sie die jährliche Nebenkostenabrechnung mit Ihren Steuer- und Versicherungsbescheiden.</li>
+<li>Prüfen Sie, ob der Steuerbetrag der Bewertung des Amtes entspricht und nicht dem Vorjahreswert.</li>
+<li>Kontrollieren Sie den Endtermin der Hypothekenversicherung und den Beleihungsauslauf.</li>
+<li>Bitten Sie den Servicer um eine schriftliche Aufschlüsselung, wenn eine Position unklar ist.</li>
+</ol>
+<p>Nichts davon verändert Ihren Darlehenssaldo oder Ihren Zinssatz. Hat sich bei einem Festzinsdarlehen der Anteil aus Tilgung und Zinsen selbst verändert, fragen Sie sofort nach, denn dieser Teil darf sich nicht ändern. Abschlusskosten und andere einmalige Belastungen sind ein eigenes Thema, das unser <a href="blog-closing-costs-explained.html">Ratgeber zu den Abschlusskosten</a> behandelt; ein <a href="calc.html?c=loan">Darlehensrechner</a> zeigt, wie eine andere Laufzeit oder ein anderer Zins abschneidet. Alle Zahlen hier sind illustrative Schätzungen und kein Angebot eines Kreditgebers.</p>`
+  },
+  "how-extra-payments-cut-interest": {
+    "title": "Wie Sondertilgungen die Hypothekenzinsen senken",
+    "desc": "Ein kleiner Zusatzbetrag zur Tilgung verkürzt die Hypothek und senkt die Gesamtzinsen. So funktioniert die Rechnung und wann Sondertilgen keine gute Idee ist.",
+    "date": "9. November 2026",
+    "body": `<p>Jeder zusätzliche Euro, der in die Tilgung geht, bewirkt zwei Dinge gleichzeitig: Er verringert den Saldo, auf den Zinsen berechnet werden, und das für jeden verbleibenden Monat des Darlehens. Deshalb kann eine maßvolle Sondertilgung weit mehr sparen als den gezahlten Betrag. Der Effekt ist leicht zu sehen und leicht zu überschätzen, daher lohnt es sich, die Mechanik zu verstehen, bevor Geld gebunden wird.</p>
+
+<h2>Warum frühe Raten überwiegend Zinsen sind</h2>
+<p>Eine Hypothek ist annuitätisch aufgebaut: Die Rate bleibt gleich, ihre Zusammensetzung ändert sich. Zinsen fallen auf die Restschuld zum Zwölftel des Jahreszinses an. Bei einem Darlehen über 320.000 Dollar zu 6,5 % betragen die Zinsen im ersten Monat etwa 1.733 Dollar. Bei einer Rate von rund 2.023 Dollar gehen nur 290 Dollar in die Tilgung. Zehn Jahre später fließt bei gleicher Rate viel mehr in die Tilgung, weil der Saldo kleiner ist.</p>
+<p>Deshalb wirken Sondertilgungen in den ersten Jahren überproportional. Der Euro, den Sie heute zahlen, entfernt Zinsen für jeden folgenden Monat.</p>
+
+<h2>Drei Wege zur Sondertilgung</h2>
+<ul>
+<li><strong>Monatlich:</strong> einen festen Betrag, etwa 100 oder 200 Dollar, zur regulären Rate addieren und als Tilgung kennzeichnen.</li>
+<li><strong>Jährlich:</strong> einmal im Jahr eine größere Summe aus Bonus oder Steuererstattung zahlen.</li>
+<li><strong>Zweiwöchentlich:</strong> alle zwei Wochen die halbe Monatsrate zahlen, was 26 halbe Raten oder 13 volle Raten im Jahr ergibt.</li>
+</ul>
+
+<h3>Ein durchgerechnetes Beispiel</h3>
+<p>Nehmen Sie 320.000 Dollar zu 6,5 % über 30 Jahre. Die planmäßige Rate liegt bei etwa 2.023 Dollar, die Gesamtzinsen bei rund 408.000 Dollar. Zahlen Sie monatlich 200 Dollar zusätzlich zur Tilgung, ist das Darlehen nach etwa 23 Jahren und 4 Monaten statt nach 30 Jahren getilgt, und die Gesamtzinsen sinken auf rund 303.000 Dollar. Die zusätzlichen 200 Dollar haben etwa 105.000 Dollar und sieben Jahre Raten gespart. Rechnen Sie mit Ihren eigenen Zahlen im <a href="extra-payment-calculator.html">Sondertilgungsrechner</a>; kleine Änderungen bei Zins oder Laufzeit verändern das Ergebnis deutlich.</p>
+
+<h2>Was Sondertilgungen nicht können</h2>
+<p>Eine Sondertilgung senkt Ihre Pflichtrate nicht. Der Servicer zieht weiterhin den planmäßigen Betrag ein; das Darlehen endet nur früher. Manche Kreditgeber rechnen nach einer großen Einmalzahlung neu ab, wodurch die Rate sinkt, aber das erfordert meist einen schriftlichen Antrag und manchmal eine Gebühr.</p>
+<p>Sondertilgungen senken auch keine Nebenkosten wie Steuern, Versicherung oder Hausgeld, weil diese nicht Teil des Darlehenssaldos sind.</p>
+
+<h2>Wann Sondertilgen die falsche Entscheidung ist</h2>
+<p>Eine Hypothek zu tilgen ist eine garantierte Rendite in Höhe Ihres Zinssatzes, was attraktiv ist. In manchen Situationen ist es trotzdem keine gute Idee:</p>
+<ol>
+<li><strong>Keine Notreserve.</strong> An den Kreditgeber gezahltes Geld lässt sich schwer zurückholen. Drei bis sechs Monatsausgaben auf der hohen Kante kommen zuerst.</li>
+<li><strong>Teurere Schulden.</strong> Eine Kreditkarte mit 22 % kostet mehr, als eine Hypothek mit 6,5 % spart.</li>
+<li><strong>Arbeitgeberzuschuss verschenkt.</strong> Ein 401(k)-Zuschuss ist eine sofortige Rendite, die keine Hypothek schlägt.</li>
+<li><strong>Vorfälligkeitsentschädigung.</strong> Selten, aber prüfen Sie die Bedingungen, bevor Sie große Summen überweisen.</li>
+</ol>
+<p>Liquidität zählt so viel wie die Rechnung. Eine Immobilienkreditlinie kann später wieder Zugang schaffen, aber die Bewilligung ist nicht garantiert und es entsteht eine neue Schuld.</p>
+
+<h2>So stellen Sie sicher, dass das Geld richtig ankommt</h2>
+<p>Kennzeichnen Sie den Zusatzbetrag immer als Tilgung, im Zahlungsportal oder auf dem Überweisungsträger. Prüfen Sie in der nächsten Abrechnung, dass die Tilgungsposition gestiegen und der Saldo um den erwarteten Betrag gefallen ist. Manche Servicer halten unklare Überzahlungen in einem Verrechnungskonto, wo das Geld nichts einbringt und das Darlehen nicht verkürzt.</p>
+<p>Prüfen Sie danach einmal im Jahr die Tilgungsprognose. Unser <a href="calc.html?c=amortization">Tilgungsrechner</a> zeigt die Aufteilung Jahr für Jahr, und der Vergleich zwischen 15- und 30-Jahres-Darlehen steht im <a href="blog-15-vs-30-year-mortgage.html">Ratgeber zu 15 oder 30 Jahren</a>. Beginnen Sie mit einem vollständigen Bild der Rate selbst im <a href="index.html">Hypothekenrechner</a>. Alle Zahlen sind Schätzungen zur Veranschaulichung und keine Finanzberatung.</p>`
+  },
+  "pmi-explained": {
+    "title": "Hypothekenversicherung erklärt: Was private Hypothekenversicherung kostet",
+    "desc": "Die private Hypothekenversicherung erhöht viele Monatsraten. So wird sie berechnet, so werden Sie sie los und so vermeiden Sie sie ganz.",
+    "date": "13. November 2026",
+    "body": `<p>Die private Hypothekenversicherung, meist mit PMI abgekürzt, schützt den Kreditgeber, wenn ein Kreditnehmer ausfällt. Den Kreditnehmer schützt sie überhaupt nicht, weshalb sie wie eine zusätzliche Rechnung ohne Gegenwert wirkt. Sie existiert, weil ein Darlehen über 80 % des Immobilienwerts für den Kreditgeber riskanter ist, und die meisten konventionellen Darlehen mit kleiner Anzahlung tragen sie, bis der Saldo weit genug gefallen ist.</p>
+
+<h2>Wie die Prämie berechnet wird</h2>
+<p>Die Prämie ist üblicherweise ein jährlicher Prozentsatz des ursprünglichen Darlehensbetrags, aufgeteilt in zwölf Monatsbeträge. Der Satz hängt von Anzahlung, Bonität, Darlehensart und Kreditgeber ab. Eine kleinere Anzahlung und eine schlechtere Bonität treiben den Satz nach oben. Manche Darlehen werden stattdessen als einmalige Prämie bei der Abwicklung berechnet, und einige Programme verlangen einen höheren Zinssatz statt einer eigenen Versicherungsposition.</p>
+
+<h3>Ein anschauliches Beispiel</h3>
+<p>Angenommen, Sie kaufen ein Haus für 400.000 Dollar mit 10 % Anzahlung, das Darlehen beträgt also 360.000 Dollar, und die Prämie liegt bei 0,5 % im Jahr. Das sind 1.800 Dollar jährlich oder 150 Dollar im Monat. Über fünf Jahre erhöht das die Kosten des Hauses um 9.000 Dollar, und nichts davon bildet Eigenkapital. Selbst bei einem niedrigeren Satz von 0,3 % kostet die Versicherung 90 Dollar im Monat und in fünf Jahren 5.400 Dollar. Mit dem <a href="home-affordability-calculator.html">Rechner für leistbare Immobilien</a> sehen Sie, wie ein kleineres Darlehen die Summe verändert.</p>
+
+<h2>Wann die Versicherung endet</h2>
+<p>Für konventionelle Darlehen in den Vereinigten Staaten setzen bundesrechtliche Regeln zwei Meilensteine auf Basis des ursprünglichen Immobilienwerts:</p>
+<ul>
+<li><strong>80 % Beleihungsauslauf:</strong> Sie können den Servicer schriftlich bitten, die Versicherung zu beenden.</li>
+<li><strong>78 % Beleihungsauslauf:</strong> Der Servicer muss die Versicherung automatisch beenden, sofern das Darlehen laufend bedient wird.</li>
+</ul>
+<p>Bei einem 30-Jahres-Darlehen mit gleichbleibendem Zahlungsplan wird die 78-%-Marke typischerweise um das neunte oder zehnte Jahr erreicht. Zusätzliche Tilgung zieht das vor, weil die Schwelle am Saldo hängt und nicht am Kalender. Unser <a href="extra-payment-calculator.html">Sondertilgungsrechner</a> zeigt, wie viel früher der Saldo diese Grenze erreicht.</p>
+<p>Zwei Einschränkungen. Erstens: Hat die Immobilie an Wert verloren, kann der Kreditgeber vor der Streichung ein Wertgutachten verlangen. Zweitens: FHA-Darlehen funktionieren anders; dort läuft die Versicherung bei weniger als 10 % Anzahlung oft über die gesamte Laufzeit, und eine Umschuldung ist der übliche Ausweg.</p>
+
+<h2>Vier Wege, die Versicherung zu vermeiden</h2>
+<ol>
+<li><strong>20 % Anzahlung.</strong> Der einfachste Weg und der Grund, warum so viele Käufer diese Zahl anstreben.</li>
+<li><strong>Zweites Darlehen nutzen.</strong> Eine Struktur 80/10/10 nimmt ein zweites Darlehen über 10 % auf und vermeidet die Prämie, aber dieses Darlehen hat eigenen Zins und eigene Rate.</li>
+<li><strong>Nach kreditgebergezahlter Versicherung fragen.</strong> Der Kreditgeber übernimmt die Versicherung gegen einen höheren Zins. Vergleichen Sie die Zinserhöhung mit der Prämie, die Sie sonst gezahlt hätten.</li>
+<li><strong>Ein anderes Darlehensprogramm wählen.</strong> Manche Genossenschaftsbanken und Landesprogramme bieten Optionen ohne Hypothekenversicherung für qualifizierte Käufer.</li>
+</ol>
+<p>Jede Option tauscht einen Kostenpunkt gegen einen anderen. Es gibt keine kostenlose Version des Risikos, nur einen anderen Ort, an dem man dafür zahlt.</p>
+
+<h2>Was Sie in Ihrer Abrechnung prüfen sollten</h2>
+<p>Suchen Sie eine Position mit der Bezeichnung PMI, Mortgage Insurance oder MIP. Bestätigen Sie den Jahressatz und das Enddatum in Ihren Abschlussunterlagen und setzen Sie eine Erinnerung für den Monat, in dem Sie die 80-%-Marke erreichen dürften. Servicer bieten die Streichung nicht immer von sich aus an, auch wenn Sie Anspruch haben. Anträge müssen meist schriftlich erfolgen, und ein aktuelles Gutachten kann nötig sein.</p>
+<p>Wenn Sie noch suchen: Im <a href="index.html">Hypothekenrechner</a> können Sie die Prämie als Jahreskosten erfassen und zwei Anzahlungen direkt vergleichen. Der <a href="blog-closing-costs-explained.html">Ratgeber zu den Abschlusskosten</a> behandelt die übrigen Anfangskosten, und unser <a href="blog-how-much-house-can-you-afford.html">Ratgeber zur Leistbarkeit</a> erklärt, wie die Monatssumme den tragbaren Preis bestimmt. Die Zahlen oben sind illustrative Schätzungen, kein Angebot und keine Finanzberatung.</p>`
+  },
+  "15-vs-30-year-mortgage": {
+    "title": "15 oder 30 Jahre Hypothek: Was passt zu Ihrem Budget?",
+    "desc": "Eine kürzere Hypothek spart Zinsen, erhöht aber die Monatsrate. Vergleichen Sie die echten Kompromisse zwischen 15- und 30-Jahres-Darlehen.",
+    "date": "18. November 2026",
+    "body": `<p>Die Wahl zwischen einer 15- und einer 30-jährigen Hypothek ist ein Tausch zwischen höherer monatlicher Bindung und deutlich geringeren Gesamtkosten. Die meisten Kreditnehmer achten auf die Rate, was richtig ist, doch der Vergleich wird erst klar, wenn beide Zahlen bei gleichem Darlehensbetrag nebeneinander stehen.</p>
+
+<h2>Dasselbe Darlehen, zwei Pläne</h2>
+<p>Eine kürzere Laufzeit bedeutet weniger Zeit für Zinseszins, und kurze Laufzeiten haben oft einen etwas niedrigeren Zins, weil der Kreditgeber weniger Risiko trägt. Beide Effekte wirken in dieselbe Richtung, die Ersparnis summiert sich also.</p>
+
+<h3>Ein durchgerechneter Vergleich</h3>
+<p>Leihen Sie 320.000 Dollar. Bei einem 30-Jahres-Darlehen zu 6,5 % beträgt die Rate für Tilgung und Zinsen etwa 2.023 Dollar, die Gesamtzinsen über die Laufzeit rund 408.000 Dollar. Bei einem 15-Jahres-Darlehen zu 6,0 % steigt die Rate auf etwa 2.700 Dollar, die Gesamtzinsen fallen aber auf rund 166.000 Dollar. Das kürzere Darlehen kostet monatlich etwa 677 Dollar mehr und spart rund 242.000 Dollar Zinsen.</p>
+<p>Diese Zahlen dienen nur dem Vergleich. Ihr eigener Zins hängt von Bonität, Kreditgeber und Marktlage ab, und der Zinsabstand zwischen den Laufzeiten ist nicht fest. Modellieren Sie Ihre Zahlen im <a href="index.html">Hypothekenrechner</a> und prüfen Sie den Plan mit dem <a href="calc.html?c=amortization">Tilgungsrechner</a>.</p>
+
+<h2>Was die höhere Rate kauft</h2>
+<p>Der monatliche Unterschied ist kein verlorenes Geld. Er ist erzwungenes Sparen: Jeder Euro Tilgung ist Eigenkapital, und das Darlehen ist fünfzehn Jahre früher beendet. Das zählt für die Ruhestandsplanung, für die Timing von Studienkosten und für alle, die ein schuldenfreies Haus wollen, bevor das Einkommen sinkt.</p>
+<p>Es gibt einen zweiten Vorteil, der im Vergleich selten auftaucht. Ein 15-Jahres-Darlehen wird meist zu einem niedrigeren Zins bewilligt und bleibt leistbar, wenn der übrige Haushalt bescheiden ist. Mit einer kleineren Schuldenlast in eine Rezession zu gehen, ist etwas wert, was keine Tabellenzelle abbildet.</p>
+<p>Beide Darlehen tragen dieselben Nicht-Darlehenskosten: Grundsteuer, Wohngebäudeversicherung, Hausgeld und Instandhaltung. Diese Posten schrumpfen nicht mit der Laufzeit, daher ist der monatliche Abstand zwischen den Optionen kleiner als der Unterschied bei Tilgung und Zinsen allein. Ein Haushalt, der schon durch Nebenkosten belastet ist, erlebt die kurze Laufzeit möglicherweise härter, als die reine Rate vermuten lässt.</p>
+
+<h2>Was das 30-Jahres-Darlehen stattdessen kauft</h2>
+<ul>
+<li><strong>Flexibilität:</strong> Die Pflichtrate ist niedriger, ein schlechtes Jahr ist zu überstehen.</li>
+<li><strong>Optionen:</strong> In guten Monaten können Sie sondertilgen und in engen Monaten damit aufhören. Die Rate des 15-Jahres-Darlehens ist Pflicht.</li>
+<li><strong>Anlagespielraum:</strong> Die Differenz kann in Altersvorsorge oder ein Depot fließen.</li>
+<li><strong>Liquidität:</strong> Das Geld bleibt auf Ihren Konten, statt teuer zugängliches Eigenkapital im Haus zu werden.</li>
+</ul>
+<p>Das 30-Jahres-Darlehen mit freiwilligen Sondertilgungen ist praktisch ein 15-Jahres-Darlehen mit Notausgang. Der Haken ist die Disziplin: Viele nehmen sich Sondertilgungen vor und lassen sie dann bleiben. Wenn Ihnen das bekannt vorkommt, erzwingt die kurze Laufzeit das Verhalten.</p>
+
+<h2>So entscheiden Sie</h2>
+<ol>
+<li>Berechnen Sie beide Raten mit realistischen Zinsen für Ihr Profil.</li>
+<li>Prüfen Sie, ob die höhere Rate noch Raum für Steuern, Versicherung, Instandhaltung und Sparen lässt.</li>
+<li>Halten Sie in beiden Fällen eine Notreserve von mindestens drei Monatsausgaben.</li>
+<li>Vergleichen Sie den Hypothekenzins mit der Rendite des Geldes anderswo, nach Steuern.</li>
+<li>Überlegen Sie, wie lange Sie bleiben. Ein Verkauf binnen weniger Jahre verringert den Nutzen schneller Tilgung.</li>
+</ol>
+<p>Ein häufiger Mittelweg ist ein 30-Jahres-Darlehen mit einer festen monatlichen Sondertilgung. Sie nehmen den Großteil der Zinsersparnis mit und behalten die niedrigere Pflichtrate. Unser <a href="extra-payment-calculator.html">Sondertilgungsrechner</a> zeigt, was das am Rückzahlungsdatum ändert.</p>
+<p>Ein weiterer praktischer Test: Vergleichen Sie beide Optionen nach einem Jobwechsel, einem Kind oder dem Wechsel zu einem Einkommen. Eine Rate, die heute bequem passt, kann die erste Belastung sein, wenn sich die Umstände ändern, und das 30-Jahres-Darlehen ist die Option, die flexibel bleibt. Wenn die kurze Laufzeit nach der Abwicklung noch mindestens drei Monatsausgaben in der Reserve lässt, ist sie eine starke Wahl für Kreditnehmer, denen ein festes Enddatum wichtiger ist als Flexibilität.</p>
+
+<h2>Später umschulden</h2>
+<p>Manche beginnen mit einem 30-Jahres-Darlehen wegen der niedrigeren Rate und schulden später in eine kürzere Laufzeit um, wenn das Einkommen steigt. Das kann funktionieren, hängt aber von den Zinsen zu diesem Zeitpunkt und den Abschlusskosten ab. Unser Ratgeber dazu, <a href="blog-refinancing-when-it-pays-off.html">wann sich eine Umschuldung lohnt</a>, führt durch die Break-even-Rechnung. Was immer Sie wählen: Behandeln Sie alle Zahlen hier als Schätzung und bestätigen Sie die tatsächlichen Konditionen mit Ihrem Kreditgeber.</p>`
+  },
+  "closing-costs-explained": {
+    "title": "Abschlusskosten erklärt: Was Sie beim Notartermin zahlen",
+    "desc": "Abschlusskosten erhöhen den Immobilienkauf um Tausende. Sehen Sie die Positionen, wer sie üblicherweise zahlt und wie Sie die Zahlen vor der Unterschrift prüfen.",
+    "date": "23. November 2026",
+    "body": `<p>Die Anzahlung ist die Zahl, für die Käufer planen. Die Abschlusskosten sind die Zahl, die sie überrascht. Sie sind bei fast jedem Kauf und jeder Umschuldung in irgendeiner Form unvermeidbar und werden üblicherweise am Tag der Darlehensauszahlung in bar gezahlt, getrennt von der Anzahlung.</p>
+
+<h2>Womit Sie rechnen sollten</h2>
+<p>Abschlusskosten werden häufig auf etwa 2 % bis 6 % des Kaufpreises geschätzt, aber diese Spanne ist breit, weil Grunderwerbsteuer und Eigentumspraxis je nach Bundesstaat und Kreis sehr unterschiedlich sind. Bei einem Kauf für 400.000 Dollar heißt das, irgendwo zwischen etwa 8.000 und 24.000 Dollar einzuplanen. Behandeln Sie das als Budgetspanne, nicht als Regel, und fragen Sie früh bei einem lokalen Kreditgeber nach einer Kostenschätzung. Unser <a href="home-affordability-calculator.html">Rechner für leistbare Immobilien</a> hilft, den gesamten Barbedarf beim Suchen im Blick zu behalten.</p>
+
+<h2>Die wichtigsten Positionen</h2>
+<h3>Kreditgebergebühren</h3>
+<ul>
+<li><strong>Bearbeitungsgebühr:</strong> die Gebühr des Kreditgebers für die Darlehensvergabe.</li>
+<li><strong>Antrag und Prüfung:</strong> manchmal gebündelt, manchmal separat.</li>
+<li><strong>Punkte:</strong> optional vorausgezahlte Zinsen, ein Punkt entspricht 1 % des Darlehensbetrags.</li>
+</ul>
+
+<h3>Dienstleistungen Dritter</h3>
+<ul>
+<li><strong>Wertermittlung:</strong> eine unabhängige Bewertung, die der Kreditgeber verlangt.</li>
+<li><strong>Bonitäsauskunft und Hochwasserbescheinigung:</strong> kleine, feste Beträge.</li>
+<li><strong>Grundbucheinsicht und Eigentumsversicherung:</strong> bestätigt das Eigentum und schützt vor Ansprüchen.</li>
+<li><strong>Vermessung:</strong> in manchen Staaten und bei manchen Kreditgebern erforderlich.</li>
+</ul>
+
+<h3>Öffentliche und vorausgezahlte Posten</h3>
+<ul>
+<li><strong>Eintragungsgebühren und Grunderwerbsteuer:</strong> vom Kreis oder Bundesstaat festgelegt.</li>
+<li><strong>Vorausgezahlte Zinsen:</strong> decken die Tage zwischen Abwicklung und erster Rate.</li>
+<li><strong>Treuhandeinzahlungen:</strong> Grundsteuer und Versicherung im Voraus, damit das Konto gedeckt startet.</li>
+<li><strong>Wohngebäudeversicherung:</strong> das erste Jahr wird oft bei der Abwicklung gezahlt.</li>
+</ul>
+<p>Treuhandeinzahlungen und vorausgezahlte Zinsen sind keine Gebühren im üblichen Sinn. Es ist Ihr eigenes Geld, das für künftige Rechnungen gehalten wird, weshalb der Barbedarf höher ist als die Summe der Gebühren.</p>
+
+<h2>Wer was zahlt</h2>
+<p>Kaufverträge sind verhandelbar. Verkäufer übernehmen manchmal einen Teil der Abschlusskosten als Zugeständnis, besonders wenn das Angebot des Käufers sonst stark ist oder der Markt ruhig läuft. Kreditgebergebühren sind selten verhandelbar, lassen sich aber zwischen Kreditgebern vergleichen. Grunderwerbsteuer folgt meist lokaler Praxis, in manchen Staaten zahlt sie gesetzlich der Verkäufer.</p>
+<p>Es gibt auch vom Kreditgeber übernommene Abschlusskosten, im Gegenzug für einen höheren Zins. Das ist derselbe Tausch wie beim Kauf von Punkten, nur umgekehrt. Unser Ratgeber zu <a href="blog-mortgage-rate-buydown-points.html">Hypothekenpunkten und Zinsverbilligungen</a> erklärt, wie dieser Tausch zu bewerten ist.</p>
+
+<h2>So prüfen Sie die Zahlen</h2>
+<ol>
+<li>Holen Sie innerhalb weniger Tage Kostenschätzungen von mindestens zwei Kreditgebern ein.</li>
+<li>Vergleichen Sie dieselben Abschnitte nebeneinander, nicht nur die Summe.</li>
+<li>Prüfen Sie, ob die Abschlussabrechnung, die Sie einige Tage vorher erhalten, zur Schätzung passt.</li>
+<li>Fragen Sie bei jeder Position nach, die sich um mehr als einen kleinen Betrag verschoben hat, und lassen Sie sich die Erklärung schriftlich geben.</li>
+<li>Bestätigen Sie den endgültigen Barbedarf mit Ihrer Bank, damit die Überweisung rechtzeitig ankommt.</li>
+</ol>
+<p>Überweisungsbetrug ist rund um Abwicklungen verbreitet. Prüfen Sie Überweisungsdaten telefonisch über eine Nummer, die Sie selbst recherchiert haben, niemals über eine aus einer E-Mail. Keine seriöse Treuhandfirma hat etwas gegen diesen Anruf.</p>
+
+<h2>Wege zu einer kleineren Rechnung</h2>
+<ul>
+<li>Vergleichen Sie die Eigentumsversicherung, die in vielen Staaten verhandelbar ist.</li>
+<li>Fragen Sie, ob ein Wiederverwendungssatz gilt, wenn die Immobilie kürzlich umgeschuldet oder verkauft wurde.</li>
+<li>Verzichten Sie auf Rabattpunkte, wenn Sie nicht sicher sind, das Darlehen lange genug zu halten.</li>
+<li>Bitten Sie den Verkäufer um einen Kostenbeitrag statt um einen Preisnachlass, wenn das Bargeld bei der Abwicklung knapp ist.</li>
+</ul>
+<p>Abschlusskosten zählen auch beim Vergleich von Mieten und Kaufen, weil sie bei jedem Umzug erneut anfallen. Unser <a href="blog-rent-vs-buy-break-even.html">Ratgeber zum Break-even zwischen Mieten und Kaufen</a> zeigt, wie sie auf die erwartete Wohndauer zu verteilen sind, und der <a href="index.html">Hypothekenrechner</a> deckt die laufende Rate ab. Die Zahlen hier sind illustrativ und kein Angebot, keine Zusage und keine Finanzberatung.</p>`
+  },
+  "rent-vs-buy-break-even": {
+    "title": "Mieten oder Kaufen: Das Break-even-Jahr finden",
+    "desc": "Break-even ist das Jahr, in dem Eigentum günstiger wird als Mieten. Welche Kosten es verschieben und wie Sie Ihren eigenen Wendepunkt schätzen.",
+    "date": "25. November 2026",
+    "body": `<p>Der Kauf einer Immobilie gilt oft als offensichtlicher Langfristgewinn, doch die ehrliche Antwort hängt davon ab, wie lange Sie bleiben. Das Break-even-Jahr ist der Punkt, an dem die Gesamtkosten des Eigentums unter die Gesamtkosten der Miete einer vergleichbaren Immobilie fallen. Vor diesem Jahr kann Mieten günstiger sein. Danach zieht das Eigentum meist davon. Der Haken: Das Break-even-Jahr ist nicht fest, es verschiebt sich mit Anzahlung, Zinssatz, lokalen Steuern, der Mietentwicklung und der geplanten Wohndauer.</p>
+
+<h2>Was Break-even wirklich bedeutet</h2>
+<p>Break-even vergleicht zwei vollständige Zahlungsströme, nicht zwei Monatsraten. Auf der einen Seite summieren Sie alles, was Sie als Eigentümer zahlen: Hypothekenrate, Grundsteuer, Versicherung, Instandhaltung, Hausgeld und die Kosten eines späteren Verkaufs. Auf der anderen Seite summieren Sie Miete, Hausratversicherung und Gebühren. Der Vergleich muss außerdem berücksichtigen, was mit dem Geld geschieht, das Sie nicht in die Immobilie gesteckt haben. Eine große Anzahlung, die investiert bleibt, kann Rendite erzielen, und diese Opportunitätskosten gehören auf die Eigentumsseite der Rechnung.</p>
+<p>Die meisten vergleichen einen Mietcheck mit einer Hypothekenrate und hören dort auf. Dieser Vergleich schönt das Kaufen, weil er das Anfangskapital und die laufenden Kosten ignoriert, die in keiner Darlehensabrechnung stehen.</p>
+
+<h2>Kosten, die es nur beim Eigentum gibt</h2>
+<ul>
+<li><strong>Abschlusskosten:</strong> Kreditgebergebühren, Grundbucheintrag, Wertermittlung und Eintragungsgebühren, meist einige Prozent des Kaufpreises.</li>
+<li><strong>Grundsteuer und Wohngebäudeversicherung:</strong> laufen so lange weiter, wie Sie die Immobilie besitzen, auch nach der Tilgung.</li>
+<li><strong>Instandhaltung und Reparaturen:</strong> eine übliche Planungsgröße sind etwa ein Prozent des Immobilienwerts pro Jahr, ältere Häuser können deutlich mehr kosten.</li>
+<li><strong>Hausgeld:</strong> regelmäßige Zahlungen, die steigen können, plus gelegentliche Sonderumlagen.</li>
+<li><strong>Verkaufskosten:</strong> Maklerprovision und Übertragungsgebühren beim Auszug, weshalb ein kurzer Aufenthalt teuer ist.</li>
+</ul>
+
+<h2>Kosten, die mit dem Mieten kommen</h2>
+<p>Miete ist nicht reine Verschwendung. Sie kauft Flexibilität und enthält meist die Instandhaltung des Gebäudes, die ein Eigentümer separat zahlen würde. Die wichtige Variable ist die Mietentwicklung: Eine feste Hypothekenrate bleibt dreißig Jahre gleich, während die Miete alle ein bis zwei Jahre steigt. Dieser Abstand ist der Hauptgrund, warum Eigentum irgendwann gewinnt, und ebenso der Grund, warum die Wohndauer so wichtig ist.</p>
+<p>Die Kehrseite: Miete ist eine Obergrenze für Ihre Wohnkosten. Wenn der Warmwasserbereiter ausfällt, zahlt der Vermieter.</p>
+
+<h2>Ein durchgerechnetes Beispiel</h2>
+<p>Nehmen Sie ein illustratives Haus für 400.000 Dollar mit 20 % Anzahlung und einem 30-jährigen Festzins von 7 %. Tilgung und Zinsen ergeben etwa 2.130 Dollar im Monat. Dazu kommen Grundsteuer von rund 400 Dollar, Versicherung von rund 125 Dollar und Instandhaltung von rund 330 Dollar, sodass die tatsächlichen Monatskosten vor Hausgeld bei etwa 2.985 Dollar liegen. Wenn eine vergleichbare Immobilie für 2.200 Dollar vermietet ist und die Miete um etwa 3 % pro Jahr steigt, schließt sich der monatliche Abstand langsam. Rechnet man Anzahlung und Verkaufskosten hinzu, liegt der Wendepunkt in diesem Beispiel etwa im sechsten bis achten Jahr.</p>
+<p>Diese Zahlen sind nur Beispiele. Senken Sie die Anzahlung auf 5 %, verschiebt sich das Bild: Das Darlehen ist größer, Hypothekenversicherung kommt hinzu, und das Break-even-Jahr rückt später.</p>
+
+<h3>Was das Break-even-Jahr verschiebt</h3>
+<p>Eine höhere Anzahlung senkt die Monatsrate, bindet aber Geld, das investiert werden könnte. Ein niedrigerer Zinssatz verkürzt den Wendepunkt. Schnellere Wertsteigerung und schnelleres Mietwachstum sprechen beide für das Kaufen. Eine kurze geplante Wohndauer wirkt umgekehrt, weil Abschluss- und Verkaufskosten auf weniger Jahre verteilt werden.</p>
+
+<h2>So nutzen Sie Ihre eigenen Zahlen</h2>
+<p>Beginnen Sie mit einer realistischen Miete für die Art von Immobilie, die Sie tatsächlich kaufen würden, nicht mit der günstigsten Wohnung am Ort. Führen Sie dann beide Szenarien durch den <a href="rent-vs-buy-calculator.html">Mieten-oder-Kaufen-Rechner</a>, in dem Sie Wertsteigerung, Mietwachstum, Instandhaltung und die erwartete Rendite des investierten Geldes einstellen. Kombinieren Sie das Ergebnis mit dem <a href="home-affordability-calculator.html">Rechner für leistbare Immobilien</a>, um zu prüfen, ob der Kaufpreis zu Ihrem Einkommen passt, und lesen Sie den <a href="blog-closing-costs-explained.html">Ratgeber zu den Abschlusskosten</a>, damit die Anfangssumme keine Überraschung wird.</p>
+<p>Liegt Ihr Break-even deutlich nach der erwarteten Wohndauer, ist Mieten und die Differenz zu investieren ein vertretbarer Plan. Liegt er bequem innerhalb, funktioniert das Kaufen. Behandeln Sie das Ergebnis in beiden Fällen als Schätzung und nicht als Versprechen: Lokale Steuern, Versicherungskosten und Reparaturen schwanken viel stärker, als ein Rechner abbilden kann.</p>
+
+<p>Nur Schätzungen, keine Finanzberatung. Bestätigen Sie lokale Kosten mit einem Kreditgeber, einem Makler und Ihrem Steueramt, bevor Sie entscheiden.</p>`
+  },
+  "debt-to-income-ratio-explained": {
+    "title": "Schuldenquote: Die Zahl, die Kreditgeber zuerst prüfen",
+    "desc": "Wohnquote und Gesamtquote erklärt: Was als Einkommen und Schulden zählt, welche Grenzen Kreditgeber nutzen und wie Sie Ihre Quote verbessern.",
+    "date": "27. November 2026",
+    "body": `<p>Bevor ein Kreditgeber über Zinsen spricht, prüft er, wie viel Ihres Einkommens bereits gebunden ist. Das misst die Schuldenquote, und sie ist eine der wenigen Zahlen in einem Hypothekenantrag, die Sie vor der Antragstellung wirklich verbessern können. Die Idee ist einfach, doch die Details, was auf jeder Seite des Bruchs zählt, entscheiden darüber, ob Sie komfortabel oder angespannt wirken.</p>
+
+<h2>Die zwei Quoten der Kreditgeber</h2>
+<p>Die meisten Prüfungen nutzen zwei Varianten derselben Frage. Die <strong>Wohnquote</strong>, manchmal Wohnkostenquote genannt, teilt Ihre erwartete Wohnrate durch Ihr monatliches Bruttoeinkommen. Die <strong>Gesamtquote</strong> teilt alle monatlichen Schuldenzahlungen, einschließlich Wohnen, durch dasselbe Einkommen. Die Wohnquote beantwortet, ob das Haus selbst leistbar ist. Die Gesamtquote beantwortet, ob das Haus zusammen mit allem anderen leistbar ist.</p>
+<p>Beide werden in Prozent ausgedrückt. Eine Wohnquote von 28 % bedeutet, dass die Wohnkosten 28 Dollar von je 100 Dollar Bruttoeinkommen ausmachen.</p>
+
+<h2>Was als Einkommen zählt</h2>
+<p>Kreditgeber beginnen meist mit dem monatlichen Bruttoeinkommen vor Steuern und entscheiden dann, wie viel jeder Quelle sie anrechnen. Gehalt und Stundenlohn sind unkompliziert. Überstunden, Boni und Provisionen brauchen meist eine Historie von etwa zwei Jahren, bevor sie voll zählen. Selbstständigeneinkommen wird aus Steuererklärungen gemittelt. Mieteinnahmen, Unterhalt, Renten, Sozialversicherung und Kapitalerträge können zählen, aber jede Quelle hat eigene Nachweisregeln, und manche werden abgeschlagen statt voll angerechnet.</p>
+<p>Ist ein großer Teil Ihres Einkommens variabel, kann die Sicht des Kreditgebers niedriger ausfallen als der Betrag auf Ihrem Konto. Das ist kein Grund, etwas zu verheimlichen, sondern ein Grund, zwei Jahre von Nachweisen früh zusammenzustellen.</p>
+
+<h2>Was als Schuldenzahlung zählt</h2>
+<ul>
+<li>Die geplante Tilgung, Zinsen, Grundsteuer, Versicherung und das Hausgeld.</li>
+<li>Autokredite und Leasing, mit der vollen Monatsrate.</li>
+<li>Studienkredite, mit der Pflichtrate und nicht mit dem Saldo.</li>
+<li>Mindestraten von Kreditkarten sowie Privat- und Immobilienkredite.</li>
+<li>Unterhaltszahlungen und andere gerichtlich angeordnete Verpflichtungen.</li>
+</ul>
+<p>Alltagsausgaben wie Lebensmittel, Nebenkosten, Fahrtkosten und Abonnements gehören nicht zur Quote. Deshalb kann eine Quote, die auf dem Papier akzeptabel aussieht, sich im Alltag eng anfühlen: Die Zahl misst Verpflichtungen, nicht Ihr ganzes Budget. Ein Haushalt mit 36 % und hohen Kinderbetreuungskosten hat möglicherweise weniger Spielraum als ein Haushalt mit 43 % ohne solche Kosten.</p>
+
+<h2>Übliche Grenzen</h2>
+<p>Die Richtwerte unterscheiden sich nach Programm und Kreditgeber, doch einige Bezugspunkte tauchen immer wieder auf. Eine Wohnquote um 28 % und eine Gesamtquote um 36 % gelten seit Langem als konservative Richtlinie. Viele konventionelle Bewilligungen erlauben eine Gesamtquote bis etwa 43 bis 45 %, und manche staatlich geförderte Fälle oder Fälle mit Ausgleichsfaktoren reichen über 50 %. Höhere Quoten gehen meist mit einem höheren Zins, mehr geforderten Reserven oder beidem einher. Nichts davon ist ein Anspruch: Der Kreditgeber bepreist weiterhin das Risiko.</p>
+<p>Es hilft zu wissen, auf welcher Seite der Linie Sie stehen, bevor Sie über eine Vorabbewilligung sprechen, denn die Antwort bestimmt die Preisspanne, in der Sie suchen sollten.</p>
+
+<h2>Ihre Quote vor dem Antrag senken</h2>
+<ol>
+<li>Tilgen Sie zuerst die kleinsten Salden, damit eine Monatsrate ganz verschwindet statt nur leicht zu schrumpfen.</li>
+<li>Nehmen Sie während der Haussuche keinen neuen Autokredit auf und finanzieren Sie keine Möbel.</li>
+<li>Fragen Sie, ob eine höhere Anzahlung oder ein kleineres Darlehen die Wohnseite spürbar verändert.</li>
+<li>Dokumentieren Sie variables Einkommen sorgfältig, damit der Kreditgeber so viel davon anrechnen kann, wie die Regeln erlauben.</li>
+</ol>
+<p>Eine Karte abzuzahlen hilft oft mehr, als der Saldo vermuten lässt, weil die Mindestrate sowohl aus dem Zähler als auch aus dem Nenner der Gesamtquote verschwindet.</p>
+
+<h2>Prüfen Sie zuerst Ihre eigenen Zahlen</h2>
+<p>Führen Sie Einkommen und Verpflichtungen durch den <a href="dti-calculator.html">Schuldenquoten-Rechner</a>, um beide Quoten nebeneinander zu sehen. Nutzen Sie dann den <a href="home-affordability-calculator.html">Rechner für leistbare Immobilien</a>, um eine Zielquote in eine Preisspanne zu übersetzen, und den <a href="calc.html?c=loan">Darlehensrechner</a>, um zu modellieren, wie ein anderer Zins oder eine andere Laufzeit die Rate verändert. Wer das vor dem Gespräch mit dem Kreditgeber tut, kommt mit einer realistischen Spanne statt mit einer hoffnungsvollen Vermutung.</p>
+<p>Ergebnisse sind Schätzungen zur Planung, keine Kreditentscheidung. Kreditgeber bewerten Bonität, Reserven und die Immobilie selbst, und diese Faktoren können das Ergebnis auf eine Weise verschieben, die eine Quote nicht zeigt.</p>`
+  },
+  "how-much-house-can-you-afford": {
+    "title": "Wie viel Haus können Sie sich leisten?",
+    "desc": "Ermitteln Sie aus Einkommen, Schulden, Anzahlung und Steuern eine realistische Preisspanne, statt das Maximum zu leihen, das Ihnen angeboten wird.",
+    "date": "29. November 2026",
+    "body": `<p>Leistbarkeit ist nicht dasselbe wie das Maximum, das ein Kreditgeber bewilligt. Banken prüfen Risiko, Sie leben mit der Rate. Eine sinnvolle Preisspanne entsteht zuerst aus Ihrem eigenen Budget und wird dann gegen die Kreditgrenzen geprüft, nicht umgekehrt. Die Zahlen, die entscheiden, was ein Haus monatlich wirklich kostet, sind weniger geheimnisvoll als der Prozess um sie herum.</p>
+
+<h2>Beginnen Sie mit der Rate, nicht mit dem Preis</h2>
+<p>Der Angebotspreis ist die am wenigsten aussagekräftige Zahl bei der Haussuche. Entscheidend ist der monatliche Abfluss: Tilgung, Zinsen, Grundsteuer, Versicherung und Hausgeld. Zwei Häuser mit gleichem Preis können sehr unterschiedliche Monatskosten tragen, weil Steuersätze und Versicherungsprämien lokal sind und sich zwischen Nachbarorten stark unterscheiden können. Wenn Sie von einer Rate ausgehen, mit der Sie sich wohlfühlen, erhalten Sie einen Preis, den Sie auch in einem umkämpften Markt vertreten können.</p>
+<p>Ein einfacher Einstieg: Wählen Sie die Miete, die Sie zahlen könnten, ohne sonst etwas in Ihrem Leben zu ändern, addieren Sie die Instandhaltung, die Sie dann nicht mehr auslagern, und behandeln Sie die Summe als Obergrenze für die Wohnrate.</p>
+
+<h2>Die 28/36-Faustregel</h2>
+<p>Eine langjährige Faustregel begrenzt die Wohnkosten auf etwa 28 % des monatlichen Bruttoeinkommens und alle Schuldenzahlungen auf etwa 36 %. Bruttoeinkommen heißt vor Steuern, der Anteil am Nettoeinkommen ist also höher. Viele Darlehen werden mit Quoten über diesen Werten bewilligt, besonders bei guter Bonität oder größeren Reserven, aber die Regel bleibt ein vernünftiger Ausgangspunkt für ein Budget, das eine Reparaturrechnung oder eine Einkommensänderung übersteht.</p>
+<p>Behandeln Sie den Unterschied zwischen Richtwert und Bewilligungsmaximum als Spielraum für das Leben und nicht als Spielraum zum Ausgeben.</p>
+
+<h2>PITI: die vier Teile einer Wohnrate</h2>
+<ul>
+<li><strong>Tilgung:</strong> der Teil, der den Darlehenssaldo verringert.</li>
+<li><strong>Zinsen:</strong> die Kosten des Geldes, in den ersten Jahren besonders hoch.</li>
+<li><strong>Steuern:</strong> meist monatlich über ein Treuhandkonto eingezogen und vom Kreditgeber gezahlt.</li>
+<li><strong>Versicherung:</strong> die Wohngebäudeversicherung, dazu Hochwasser- oder Hypothekenversicherung, wo erforderlich.</li>
+</ul>
+<p>Fügen Sie bei der Planung die Instandhaltung hinzu. Etwa ein Prozent des Immobilienwerts pro Jahr ist eine übliche Annahme, und es ist die Ausgabe, die neue Eigentümer am häufigsten vergessen. Ein Haus für 400.000 Dollar bedeutet bei einem Prozent 4.000 Dollar im Jahr oder etwas über 330 Dollar im Monat, die zurückgelegt werden sollten.</p>
+
+<h2>Die Anzahlung verändert das Ergebnis zweimal</h2>
+<p>Mehr Bargeld senkt das Darlehen und die Monatsrate und kann ab etwa 20 % Eigenkapital die Hypothekenversicherung entfallen lassen. Aber die Anzahlung ist kein kostenloses Geld: Es sind Ersparnisse, die anderswo keine Rendite mehr erzielen, und es muss eine Notreserve übrig bleiben. Wer jeden letzten Dollar in den Kauf steckt, erlebt, wie aus einem neuen Dach eine Kreditkartenschuld wird. Der Ratgeber zur <a href="blog-pmi-explained.html">privaten Hypothekenversicherung</a> erklärt diesen Tausch genauer.</p>
+
+<h2>Belastungstest für die Zahl</h2>
+<h3>Zins</h3>
+<p>Modellieren Sie die Rate mit etwa einem Prozentpunkt über dem heutigen Angebot. Ist diese Rate unangenehm, ist das Budget dünn. Zinsen bewegen sich zwischen Angebot und Abwicklung und erneut bei einer Umschuldung.</p>
+<h3>Einkommen und Lebensänderungen</h3>
+<p>Fragen Sie, was passiert, wenn ein Einkommen pausiert, ein Kind kommt oder eine Autorate hinzukommt. Eine Rate, die ein Drittel des Bruttoeinkommens verbraucht, lässt dafür wenig Raum, und Ersparnisse fangen solche Ereignisse auf.</p>
+<h3>Reparaturen und Erstausstattung</h3>
+<p>Planen Sie das erste Jahr als Eigentümer separat: Umzug, Möbel, Werkzeug und eine ungeplante Reparatur. Neue Eigentümer geben in den ersten zwölf Monaten regelmäßig mehr aus als erwartet.</p>
+
+<h2>Rechnen Sie mit Ihren eigenen Zahlen</h2>
+<p>Der <a href="home-affordability-calculator.html">Rechner für leistbare Immobilien</a> übersetzt Einkommen, Schulden, Anzahlung, Zins und lokale Kosten in einen Höchstpreis und die dahinterliegende Rate. Prüfen Sie das Ergebnis mit dem <a href="dti-calculator.html">Schuldenquoten-Rechner</a>, um zu sehen, wie ein Kreditgeber dieselben Zahlen liest, und bestätigen Sie die Monatssumme mit dem <a href="index.html">Hypothekenrechner</a>, der den vollständigen Tilgungsplan und die Gesamtzinsen über die Laufzeit zeigt.</p>
+<p>Behandeln Sie das Ergebnis als Planungsschätzung. Grundsteuer, Versicherung und Hausgeld werden lokal festgelegt, und eine Vorabbewilligung ist die Einschätzung eines Kreditgebers und keine Finanzberatung.</p>`
+  },
+  "mortgage-rate-buydown-points": {
+    "title": "Hypothekenpunkte und Zinsverbilligung: Wann sie sich lohnen",
+    "desc": "Rabattpunkte und befristete Zinsverbilligungen senken den Zins, lohnen sich aber nur bei ausreichender Wohndauer. Hier die Break-even-Rechnung.",
+    "date": "1. Dezember 2026",
+    "body": `<p>Ein Hypothekenzins ist ein Preis, und wie die meisten Preise lässt er sich durch eine höhere Vorauszahlung bewegen. Rabattpunkte und befristete Zinsverbilligungen senken den Zins, tun das aber auf unterschiedliche Weise und mit unterschiedlichen Risiken. Ob eines davon das Geld wert ist, hängt an einer Frage: Wie lange behalten Sie dieses Darlehen?</p>
+
+<h2>Was ein Punkt tatsächlich kauft</h2>
+<p>Ein Rabattpunkt kostet ein Prozent des Darlehensbetrags und kauft eine dauerhafte Zinssenkung, oft einen Viertelprozentpunkt, wobei der genaue Tausch je nach Kreditgeber und Tag schwankt. Bei einem Darlehen über 320.000 Dollar kostet ein Punkt 3.200 Dollar. Senkt er den Zins von 7,00 auf 6,75 %, fällt die monatliche Rate aus Tilgung und Zinsen bei 30 Jahren Laufzeit um etwa 54 Dollar.</p>
+<p>Punkte werden zusammen mit dem Zins angeboten, daher können zwei Kreditgeber mit gleichem Zins sehr unterschiedliche Konditionen bieten. Vergleichen Sie immer das Paar und nie den Zins allein.</p>
+
+<h2>Die Break-even-Rechnung</h2>
+<p>Teilen Sie die Kosten der Punkte durch die monatliche Ersparnis, um zu ermitteln, wie viele Monate es dauert, das Geld zurückzuholen. Im obigen Beispiel sind 3.200 Dollar geteilt durch 54 Dollar etwa 59 Monate, also knapp fünf Jahre. Bleiben Sie länger, liegen die Punkte vorn. Verkaufen Sie früher oder schulden Sie früher um, ist das vorausgezahlte Geld weg.</p>
+<p>Punkte werden zudem aus Ersparnissen gezahlt, daher sollte der Vergleich berücksichtigen, was dieses Geld anderswo erzielt hätte. Würden dieselben 3.200 Dollar als Notreserve eine bescheidene Rendite erzielen, ist der echte Break-even etwas länger als die einfache Division vermuten lässt.</p>
+<p>Bitten Sie um eine Kostenschätzung, die Punkte getrennt von Bearbeitungsgebühren ausweist, denn steuerliche Behandlung und Buchhaltung unterscheiden sich.</p>
+
+<h2>Befristete Zinsverbilligungen</h2>
+<p>Eine befristete Zinsverbilligung senkt den Zins für einen festen Zeitraum, meist die ersten ein bis drei Jahre, und steigt dann auf den Vertragszins. Eine übliche Struktur ist die 2-1-Verbilligung: Der Zins liegt im ersten Jahr zwei Punkte unter dem Vertragszins, im zweiten Jahr einen Punkt darunter und ab dem dritten Jahr beim Vertragszins. Die Kosten trägt meist der Verkäufer oder Käufer als Einmalbetrag, der treuhänderisch gehalten und während des Zeitraums an den Kreditgeber ausgezahlt wird.</p>
+<h3>Wer von einer Verbilligung profitiert</h3>
+<p>Käufer, die steigendes Einkommen erwarten oder sich im ersten Jahr etwas strecken, können eine Verbilligung sinnvoll finden. Verkäufer in einem ruhigen Markt bieten sie manchmal als Zugeständnis statt eines Preisnachlasses an, was den Vorteil über die ersten Jahre verteilt, ohne den Vergleichspreis zu senken.</p>
+<p>Der Haken: Die Rate steigt nach Plan. Wer nur mit dem Einstiegszins zurechtkommt, leiht gegen künftiges Einkommen, und dieser Plan hat ein Ablaufdatum.</p>
+
+<h2>Wann Punkte sinnvoll sind</h2>
+<ul>
+<li>Sie erwarten, das Darlehen deutlich über den Break-even-Monat hinaus zu behalten.</li>
+<li>Sie haben Bargeld über die Anzahlung hinaus und eine separate Notreserve.</li>
+<li>Die Zinssenkung ist im Verhältnis zu den Kosten groß, was ein Vergleich bei mindestens zwei Kreditgebern wert ist.</li>
+<li>Eine dauerhaft niedrigere Rate ist Ihnen wichtiger als Flexibilität.</li>
+</ul>
+
+<h2>Wann nicht</h2>
+<p>Wenn Sie in wenigen Jahren umziehen könnten, die Anzahlung schon knapp ist oder der Break-even über ein Jahrzehnt reicht, bleibt das Geld meist besser liquide. Dasselbe gilt, wenn Sie bei fallenden Zinsen wahrscheinlich umschulden: Eine Umschuldung ersetzt das Darlehen, und gezahlte Punkte übertragen sich nicht.</p>
+<p>Es gibt auch einen Mittelweg. Ein etwas kleineres Darlehen oder dasselbe Darlehen mit Sondertilgungen senkt die Zinsen ohne Vorausgebühr, auch wenn es die vertragliche Rate nicht verringert.</p>
+
+<h2>Vergleichen, bevor Sie sich binden</h2>
+<p>Bitten Sie jeden Kreditgeber am selben Tag um Angebote mit null Punkten und mit einem oder zwei Punkten und führen Sie die Monatszahlen durch den <a href="index.html">Hypothekenrechner</a>. Mit dem <a href="calc.html?c=amortization">Tilgungsrechner</a> sehen Sie, wie der niedrigere Zins die Gesamtzinsen über die Laufzeit verändert, und lesen Sie <a href="blog-refinancing-when-it-pays-off.html">wann sich eine Umschuldung lohnt</a>, bevor Sie annehmen, eine künftige Umschuldung rette einen kurzen Aufenthalt. Wenn das Ziel einfach weniger Zinsen sind, erreichen <a href="extra-payment-calculator.html">Sondertilgungen</a> Ähnliches ohne Abschlusskosten.</p>
+<p>Die Zahlen hier sind illustrativ. Tatsächliche Punktkosten, Zinssenkungen und Voraussetzungen unterscheiden sich je nach Kreditgeber, Programm und Marktlage, und nichts davon ist Finanzberatung.</p>`
+  },
+  "refinancing-when-it-pays-off": {
+    "title": "Umschuldung: Wann sie sich lohnt und wann nicht",
+    "desc": "Eine Umschuldung tauscht Abschlusskosten gegen eine niedrigere Rate. Die Break-even-Rechnung, wann eine Kapitalauszahlung riskant ist und was zuerst hilft.",
+    "date": "3. Dezember 2026",
+    "body": `<p>Eine Umschuldung ersetzt ein Darlehen durch ein anderes. Manchmal ist das ein klarer Gewinn: ein niedrigerer Zins, eine kürzere Laufzeit oder das Ende der Hypothekenversicherung. Manchmal ist es ein teurer Weg, Geld zu leihen, das Sie nicht leihen mussten. Der Unterschied ist Rechenarbeit, und sie beginnt bei den Abschlusskosten.</p>
+
+<h2>Was eine Umschuldung kann und was nicht</h2>
+<p>Eine Umschuldung kann Zins, Laufzeit, Darlehensart oder Betrag ändern. Sie ändert nicht, dass die Immobilie als Sicherheit dient, und sie löst kein Eigenkapital auf, das Sie bereits aufgebaut haben, es sei denn, Sie leihen bewusst dagegen.</p>
+<p>Eine Umschuldung zu gleichem Saldo behält den Betrag in etwa bei und passt den Plan an. Eine Kapitalauszahlung ersetzt das Darlehen durch ein größeres und zahlt Ihnen die Differenz aus, meist um den Preis eines höheren Saldos und manchmal eines höheren Zinses für das größere Darlehen.</p>
+
+<h2>Die Break-even-Berechnung</h2>
+<p>Addieren Sie die neuen Abschlusskosten: Kreditgebergebühren, Wertermittlung, Grundbucheintrag, Eintragungsgebühren und eventuelle Punkte. Teilen Sie die Summe durch die monatliche Ersparnis. Das Ergebnis sind die Monate, bis sich die Umschuldung bezahlt gemacht hat. Betragen die Abschlusskosten 4.500 Dollar und fällt die Rate um 150 Dollar, liegt der Break-even bei dreißig Monaten.</p>
+<p>Zwei Feinheiten zählen. Erstens: Eine verlängerte Laufzeit senkt die Rate selbst beim gleichen Zins, weil Sie den Saldo über mehr Jahre verteilen, vergleichen Sie also auch die Gesamtzinsen. Zweitens: Wenn das neue Darlehen die Hypothekenversicherung neu auslöst oder spät in der aktuellen Laufzeit eine neue 30-Jahres-Uhr startet, kann der Ratenvergleich eine schlechte Entscheidung schönrechnen.</p>
+
+<h2>Betragserhaltend oder mit Kapitalauszahlung</h2>
+<p>Betragserhaltende Umschuldungen sind meist die günstigere und einfachere Option und die Variante, von der die meisten Break-even-Ratschläge ausgehen. Sie haben auch eine besser planbare Prüfung, weil der Darlehensbetrag nicht steigt.</p>
+<h3>Ein Hinweis zur Schuldenkonsolidierung</h3>
+<p>Kapitalauszahlungen verwandeln Eigenkapital in Bargeld, was für eine Renovierung oder zur Zusammenlegung teurer Schulden nützlich sein kann. Aber sie machen aus ungesicherten Schulden Schulden, die durch Ihr Haus gesichert sind, und wenn der Plan davon abhängt, dass die Immobilienpreise hoch bleiben, ist er riskanter als er aussieht. Kreditkartensalden in eine Hypothek zu verschieben senkt den Zins und kann die Monatsrate verringern, streckt die Rückzahlung aber über Jahrzehnte und nimmt das Etikett ungesichert weg. Viele, die konsolidieren, belasten die Karten erneut und enden mit Hypothek und Kartenschulden.</p>
+
+<h2>Gründe zu warten</h2>
+<ul>
+<li>Der Break-even-Monat liegt nach dem Zeitpunkt, an dem Sie umziehen oder erneut umschulden wollen.</li>
+<li>Die monatliche Ersparnis ist so klein, dass Gebühren und Papierkram sie aufwiegen.</li>
+<li>Ihre Bonität oder Ihr Einkommen hat sich seit dem ursprünglichen Darlehen verschlechtert.</li>
+<li>Sie stehen kurz davor, die Hypothekenversicherung loszuwerden, und eine Umschuldung würde sie neu starten.</li>
+<li>Sie würden Punkte für einen Zins zahlen, den Sie vielleicht nicht lange genug halten.</li>
+</ul>
+
+<h2>Alternativen, die Sie zuerst prüfen sollten</h2>
+<p>Wenn das Ziel eine niedrigere Rate und kein neues Darlehen ist, fragen Sie den Servicer nach einer Neuberechnung oder nach den Regeln zur Streichung der Hypothekenversicherung. Wenn das Ziel weniger Zinsen sind, senken <a href="extra-payment-calculator.html">Sondertilgungen</a> den Saldo ohne Abschlusskosten, und der <a href="calc.html?c=amortization">Tilgungsrechner</a> zeigt, wie viel Zinsen das über die Restlaufzeit vermeidet. Der Ratgeber zur <a href="blog-pmi-explained.html">Hypothekenversicherung</a> behandelt die Streichungsregeln, und <a href="blog-closing-costs-explained.html">Abschlusskosten erklärt</a> listet die Gebühren, die in jeder Umschuldungsschätzung auftauchen.</p>
+
+<h2>Ein echtes Angebot einholen</h2>
+<p>Kreditgeber veröffentlichen Zinsen für Szenarien, die nicht zu Ihren passen müssen, daher schlägt ein Angebot jede Anzeige. Bitten Sie um eine Kostenschätzung mit Zins, Punkten und allen Abschlusskosten auf einer Seite und vergleichen Sie dieses Dokument am selben Tag bei mindestens zwei Kreditgebern. Führen Sie die neue Rate durch den <a href="index.html">Hypothekenrechner</a>, um zu prüfen, ob die Zahlen stimmen, und notieren Sie den Break-even-Monat dort, wo Sie ihn mit Ihren Plänen für die Immobilie abgleichen können.</p>
+<p>Nur Schätzungen und Beispiele. Umschuldungskosten, Voraussetzungen und Konditionen unterscheiden sich je nach Kreditgeber und Ort, und dies ist keine Finanzberatung.</p>`
+  }
+};

@@ -1,0 +1,92 @@
+# Search and advertising setup
+
+Steps that happen outside the code, plus the one value to confirm.
+
+## 1. Confirm the contact address
+
+`content/pages/contact.mjs` and `content/pages/privacy.mjs` both contain
+`burrell001max@gmail.com`, and `CONTACT_EMAIL` at the top of the contact page
+module drives the form. Change it to the address that should receive messages,
+then run `node tools/build.mjs`. The form opens the visitor's mail client with
+the message prepared; nothing is sent from the page itself.
+
+## 2. Google Search Console
+
+1. Add the property `https://burrell001-max.github.io/calculatorpro/`
+   (URL-prefix property; the repository path means the domain property will not
+   cover it).
+2. Verify with the HTML file method: download the verification file from Search
+   Console, drop it in the repository root, commit and push, then confirm.
+   (The existing HTML-tag method also works — paste the meta tag into
+   `tools/build.mjs` in the `<head>` block so it survives rebuilds.)
+3. Submit `sitemap.xml`, then use URL Inspection on `index.html` and request
+   indexing for the four new mortgage tools and the blog index.
+4. Check the "Page indexing" report after a week: translated URLs (`?lang=es`
+   etc.) are alternates, not separate pages, so the English URL should be the
+   indexed canonical for each page.
+
+## 3. Bing Webmaster Tools and IndexNow
+
+1. Import the site from Google Search Console, or verify with the same HTML file.
+2. Submit `sitemap.xml`.
+3. IndexNow: the key file `c4a1f7b93e2d48b6a05c9f31d7e62b84.txt` at the
+   repository root holds the key `c4a1f7b93e2d48b6a05c9f31d7e62b84`. After
+   publishing changes, notify Bing (and any IndexNow partner) with:
+
+   ```
+   curl "https://api.indexnow.org/indexnow?url=https://burrell001-max.github.io/calculatorpro/index.html&key=c4a1f7b93e2d48b6a05c9f31d7e62b84&keyLocation=https://burrell001-max.github.io/calculatorpro/c4a1f7b93e2d48b6a05c9f31d7e62b84.txt"
+   ```
+
+   For several URLs at once, POST JSON:
+
+   ```
+   curl -X POST https://api.indexnow.org/indexnow \
+     -H "Content-Type: application/json; charset=utf-8" \
+     -d '{"host":"burrell001-max.github.io","key":"c4a1f7b93e2d48b6a05c9f31d7e62b84",
+          "keyLocation":"https://burrell001-max.github.io/calculatorpro/c4a1f7b93e2d48b6a05c9f31d7e62b84.txt",
+          "urlList":["https://burrell001-max.github.io/calculatorpro/index.html",
+                     "https://burrell001-max.github.io/calculatorpro/blog.html"]}'
+   ```
+
+   Rotate the key by changing `INDEXNOW_KEY` in `tools/build.mjs`, rebuilding,
+   and re-verifying in Bing.
+
+## 4. AdSense
+
+Before applying:
+
+- The site is served over HTTPS by GitHub Pages and every ad slot has a
+  reserved height, so ads cannot cause layout shift.
+- Policy pages are complete and linked in the header dropdown and footer:
+  About, Contact, Privacy (cookies, analytics and advertising consent), Terms.
+- Nothing on the site is a placeholder: every calculator listed works, and
+  every guide is a full article.
+- The contact form and the email address give reviewers a working way to reach
+  the operator.
+
+To go live:
+
+1. Add the AdSense loader once, in the `<head>` block of `tools/build.mjs`, so
+   all pages inherit it, then rebuild.
+2. Paste each ad unit into the marked slot in the page module (or accept
+   Auto ads and keep the reserved slots as fallbacks).
+3. Publish, then add `ads.txt` at the repository root containing the line
+   AdSense gives you (`google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0`).
+4. In AdSense, request review only after the site is published and the sitemap
+   is submitted. A consent message (Google's own CMP or another certified CMP)
+   is required for EEA/UK traffic; the privacy policy already describes it.
+5. After approval, watch the Policy centre for "ads on screens without
+   publisher content" warnings: the calculator pages have the most original
+   content, the hub and legal pages intentionally carry fewer units.
+
+## 5. Rebuild and publish
+
+```
+node tools/build.mjs
+node tools/make-en-dict.mjs
+node tools/extract-calc.mjs
+node tools/check-i18n.mjs
+git add -A && git commit -m "…" && git push
+```
+
+GitHub Pages serves the repository root from `main`, so a push publishes.
