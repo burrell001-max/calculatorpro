@@ -21,6 +21,7 @@
      article:   "slug" (blog posts),
      print:     true to show the print link
    } */
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -32,6 +33,13 @@ const SITE = "https://burrell001-max.github.io/calculatorpro/";
 const TODAY = "2026-12-05";
 const INDEXNOW_KEY = "c4a1f7b93e2d48b6a05c9f31d7e62b84";
 const AUTHOR = "CalculatorPro Editorial Team";
+
+/* Cache buster for the stylesheet. GitHub Pages caches style.css for about ten
+   minutes, so browsers kept the old header after a deploy. Hashing the file
+   contents into the URL means a CSS change gets a new URL, while unchanged CSS
+   keeps the same one and stays cached. */
+const CSS_VER = "style.css?v=" +
+  crypto.createHash("sha256").update(fs.readFileSync(path.join(ROOT, "style.css"))).digest("hex").slice(0, 10);
 
 const esc = (s) => String(s == null ? "" : s)
   .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
@@ -227,7 +235,7 @@ ${alternates(page.file)}
     <meta name="twitter:description" content="${esc(page.desc)}">
     <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23003366'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='%2366cc33' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="${CSS_VER}">
 ${page.headExtra || ""}
     <script src="i18n-boot.js"${page.dict ? ` data-extra="${page.dict}"` : ""}></script>
     <script id="ld" type="application/ld+json">
