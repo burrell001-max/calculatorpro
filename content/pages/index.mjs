@@ -329,8 +329,8 @@ export default {
         <a class="tool" href="rent-vs-buy-calculator.html"><b data-i18n="index.cardRent">Rent vs. Buy</b><span data-i18n="index.cardRentD">Compare the real cost of both over time</span></a>
         <a class="tool" href="dti-calculator.html"><b data-i18n="index.cardDti">Debt-to-Income</b><span data-i18n="index.cardDtiD">Check the ratio lenders look at</span></a>
         <a class="tool" href="home-affordability-calculator.html"><b data-i18n="index.cardAfford">Home Affordability</b><span data-i18n="index.cardAffordD">Find the price your budget supports</span></a>
-        <a class="tool" href="calc.html?c=loan"><b data-i18n="index.cardLoan">Loan Calculator</b><span data-i18n="index.cardLoanD">Any fixed-rate loan, any term</span></a>
-        <a class="tool" href="calc.html?c=amortization"><b data-i18n="index.cardAmort">Amortization</b><span data-i18n="index.cardAmortD">Interest and principal, year by year</span></a>
+        <a class="tool" href="loan-calculator.html"><b data-i18n="index.cardLoan">Loan Calculator</b><span data-i18n="index.cardLoanD">Any fixed-rate loan, any term</span></a>
+        <a class="tool" href="amortization-calculator.html"><b data-i18n="index.cardAmort">Amortization</b><span data-i18n="index.cardAmortD">Interest and principal, year by year</span></a>
         <a class="tool" href="bmi.html"><b data-i18n="index.cardBmi">BMI Calculator</b><span data-i18n="index.cardBmiD">A quick health screening number</span></a>
       </div>
 

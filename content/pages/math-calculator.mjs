@@ -79,19 +79,19 @@ export default {
         <div>
           <h2 data-i18n="math.h2All">All math calculators</h2>
           <ul>
-            <li><a href="calc.html?c=scientific" data-i18n="tool.scientific">Scientific Calculator</a></li>
-            <li><a href="calc.html?c=fraction" data-i18n="tool.fraction">Fraction Calculator</a></li>
-            <li><a href="calc.html?c=percentage" data-i18n="tool.percentage">Percentage Calculator</a></li>
-            <li><a href="calc.html?c=random" data-i18n="tool.random">Random Number Generator</a></li>
+            <li><a href="scientific-calculator.html" data-i18n="tool.scientific">Scientific Calculator</a></li>
+            <li><a href="fraction-calculator.html" data-i18n="tool.fraction">Fraction Calculator</a></li>
+            <li><a href="percentage-calculator.html" data-i18n="tool.percentage">Percentage Calculator</a></li>
+            <li><a href="random-number-generator.html" data-i18n="tool.random">Random Number Generator</a></li>
           </ul>
           <h2 data-i18n="math.h2Stats">Statistics</h2>
           <ul>
-            <li><a href="calc.html?c=stddev" data-i18n="tool.stddev">Standard Deviation Calculator</a></li>
+            <li><a href="standard-deviation-calculator.html" data-i18n="tool.stddev">Standard Deviation Calculator</a></li>
           </ul>
           <h2 data-i18n="math.h2Geo">Geometry and shapes</h2>
           <ul>
-            <li><a href="calc.html?c=triangle" data-i18n="tool.triangle">Triangle Calculator</a></li>
-            <li><a href="calc.html?c=volume" data-i18n="tool.volume">Volume Calculator</a></li>
+            <li><a href="triangle-calculator.html" data-i18n="tool.triangle">Triangle Calculator</a></li>
+            <li><a href="volume-calculator.html" data-i18n="tool.volume">Volume Calculator</a></li>
           </ul>
           <p data-i18n="math.pExplain">The scientific calculator accepts an expression and the usual functions: sqrt, sin, cos, tan, log, ln, exp, abs, pi and e. Angles can be set to degrees or radians.</p>
         </div>

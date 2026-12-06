@@ -38,5 +38,5 @@ export default {
 
 <h2>How to make sure the money is applied correctly</h2>
 <p>Always label the extra amount as principal, either in the payment portal or on a paper coupon. Confirm on the next statement that the principal line increased and the balance fell by the expected amount. Some servicers hold unexplained overpayments in a suspense account, where the money earns you nothing and does not shorten the loan.</p>
-<p>Then check the payoff projection once a year. Our <a href="calc.html?c=amortization">amortization calculator</a> shows the year-by-year split, and comparing a 15-year with a 30-year loan is covered in the <a href="blog-15-vs-30-year-mortgage.html">15 vs. 30 year guide</a>. Start with a full picture of the payment itself using the <a href="index.html">mortgage calculator</a>. All figures are estimates for illustration and are not financial advice.</p>`
+<p>Then check the payoff projection once a year. Our <a href="amortization-calculator.html">amortization calculator</a> shows the year-by-year split, and comparing a 15-year with a 30-year loan is covered in the <a href="blog-15-vs-30-year-mortgage.html">15 vs. 30 year guide</a>. Start with a full picture of the payment itself using the <a href="index.html">mortgage calculator</a>. All figures are estimates for illustration and are not financial advice.</p>`
 };

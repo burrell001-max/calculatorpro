@@ -13,7 +13,7 @@ export default {
 
 <h3>A worked comparison</h3>
 <p>Borrow $320,000. On a 30-year loan at 6.5%, the principal-and-interest payment is about $2,023 and total interest over the term is roughly $408,000. On a 15-year loan at 6.0%, the payment rises to about $2,700, but total interest falls to roughly $166,000. The shorter loan costs about $677 more each month and saves around $242,000 in interest.</p>
-<p>Those are illustrative figures for comparison only. Your own rate depends on credit, lender and market conditions, and the rate gap between terms is not fixed. Model your numbers with the <a href="index.html">mortgage calculator</a> and check the schedule with the <a href="calc.html?c=amortization">amortization calculator</a>.</p>
+<p>Those are illustrative figures for comparison only. Your own rate depends on credit, lender and market conditions, and the rate gap between terms is not fixed. Model your numbers with the <a href="index.html">mortgage calculator</a> and check the schedule with the <a href="amortization-calculator.html">amortization calculator</a>.</p>
 
 <h2>What the extra payment buys</h2>
 <p>The monthly gap is not wasted money. It is forced savings: every dollar of principal is equity you own, and the loan is finished fifteen years earlier. That matters for retirement planning, for college timing, and for anyone who wants a paid-off house before income drops.</p>

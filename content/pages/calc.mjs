@@ -1,7 +1,13 @@
-/* All-in-one calculator page (calc.html?c=<key>).
-   Ported from the original inline calculator page. Every user-visible string
-   goes through T() so the language dictionaries in i18n/calc-<lang>.js can
-   translate it; all formulas and calculator definitions are unchanged. */
+/* Calculator engine, shared by the dedicated pages the build generates
+   (loan-calculator.html, gpa-calculator.html, ...) and by calc.html?c=<key>,
+   which stays as the fallback for links already in the wild.
+
+   Each dedicated page carries data-calc-key="<key>" on #app and its own title,
+   description, H1 and canonical URL; the query string is only read when there
+   is no data-calc, so old ?c= links keep working and point at the canonical
+   page. Every user-visible string goes through T() so the language
+   dictionaries in i18n/calc-<lang>.js can translate it; all formulas and
+   calculator definitions are unchanged. */
 
 export const ui = {
   "calc.title": "Calculator",
@@ -32,6 +38,8 @@ const body = `<div class="cols">
 const script = String.raw`document.addEventListener("DOMContentLoaded", function () {
   var $ = function (i) { return document.getElementById(i); };
   var T = function (s, a) { return window.CP ? window.CP.T(s, a) : s; };
+  /* key -> dedicated page, filled in by tools/build.mjs. */
+  var SLUGS = /*SLUGS*/{};
   var LOCS = { en: "en-US", es: "es-ES", fr: "fr-FR", de: "de-DE", pt: "pt-BR", ar: "ar-EG" };
   var LOC = LOCS[(document.documentElement.getAttribute("lang") || "en").slice(0, 2)] || "en-US";
   var fmtN = function (x, opts) { return window.CP && window.CP.formatNumber ? window.CP.formatNumber(x, opts) : Number(x).toLocaleString("en-US", opts || {}); };
@@ -328,12 +336,12 @@ const script = String.raw`document.addEventListener("DOMContentLoaded", function
       }
     })
   });
-  var NAVL = [[T("Mortgage"), "index.html"], [T("Loan"), "loan"], [T("Auto Loan"), "auto"], [T("Interest"), "interest"], [T("Payment"), "payment"], [T("Retirement"), "retirement"], [T("Amortization"), "amortization"], [T("Investment"), "investment"], [T("Currency"), "currency"], [T("Inflation"), "inflation"], [T("Income Tax"), "income"], [T("Salary"), "salary"]];
+  var NAVL = [[T("Mortgage"), "index.html"], [T("Loan"), "loan-calculator.html"], [T("Auto Loan"), "auto-loan-calculator.html"], [T("Interest"), "interest-calculator.html"], [T("Payment"), "payment-calculator.html"], [T("Retirement"), "retirement-calculator.html"], [T("Amortization"), "amortization-calculator.html"], [T("Investment"), "investment-calculator.html"], [T("Currency"), "currency-calculator.html"], [T("Inflation"), "inflation-calculator.html"], [T("Income Tax"), "income-tax-calculator.html"], [T("Salary"), "salary-calculator.html"]];
   var SIDES = {
     fin: NAVL,
-    fit: [[T("BMI"), "bmi.html"], [T("Calorie"), "calorie"], [T("Body Fat"), "bodyfat"], [T("BMR"), "bmr"], [T("Macro"), "macro"], [T("Ideal Weight"), "idealweight"], [T("Pregnancy"), "pregnancy"], [T("Due Date"), "duedate"]],
-    math: [[T("Scientific"), "scientific"], [T("Fraction"), "fraction"], [T("Percentage"), "percentage"], [T("Triangle"), "triangle"], [T("Volume"), "volume"], [T("Standard Deviation"), "stddev"], [T("Random Number Generator"), "random"]],
-    oth: [[T("Age"), "age"], [T("Date"), "datecalc"], [T("Time"), "timecalc"], [T("Hours"), "hours"], [T("GPA"), "gpa"], [T("Grade"), "grade"], [T("Height"), "height"], [T("Concrete"), "concrete"], [T("Tip"), "tip.html"], [T("Password Generator"), "password"]]
+    fit: [[T("BMI"), "bmi.html"], [T("Calorie"), "calorie-calculator.html"], [T("Body Fat"), "body-fat-calculator.html"], [T("BMR"), "bmr-calculator.html"], [T("Macro"), "macro-calculator.html"], [T("Ideal Weight"), "ideal-weight-calculator.html"], [T("Pregnancy"), "pregnancy-calculator.html"], [T("Due Date"), "due-date-calculator.html"]],
+    math: [[T("Scientific"), "scientific-calculator.html"], [T("Fraction"), "fraction-calculator.html"], [T("Percentage"), "percentage-calculator.html"], [T("Triangle"), "triangle-calculator.html"], [T("Volume"), "volume-calculator.html"], [T("Standard Deviation"), "standard-deviation-calculator.html"], [T("Random Number Generator"), "random-number-generator.html"]],
+    oth: [[T("Age"), "age-calculator.html"], [T("Date"), "date-calculator.html"], [T("Time"), "time-calculator.html"], [T("Hours"), "hours-calculator.html"], [T("GPA"), "gpa-calculator.html"], [T("Grade"), "grade-calculator.html"], [T("Height"), "height-calculator.html"], [T("Concrete"), "concrete-calculator.html"], [T("Tip"), "tip.html"], [T("Password Generator"), "password-generator.html"]]
   };
   var META = {
     fin: [T("Financial Calculators"), T("Financial"), "index.html"],
@@ -341,7 +349,20 @@ const script = String.raw`document.addEventListener("DOMContentLoaded", function
     math: [T("Math Calculators"), T("Math"), "math-calculator.html"],
     oth: [T("Other Calculators"), T("Other"), "other-calculator.html"]
   };
-  var key = new URLSearchParams(location.search).get("c"), C = D[key], cat = C && C.c || "fin", M = META[cat];
+  /* A dedicated page names its calculator in data-calc; calc.html falls back
+     to ?c=<key>. */
+  var appEl = $("app"), dataKey = appEl && appEl.getAttribute ? appEl.getAttribute("data-calc-key") : null;
+  var key = dataKey || new URLSearchParams(location.search).get("c"), C = D[key], cat = C && C.c || "fin", M = META[cat];
+  /* Old calc.html?c=<key> links still work, but the dedicated page is the one
+     that should be indexed, so point their canonical and og:url at it. */
+  if (key && SLUGS[key] && /[?&]c=/.test(location.search)) {
+    var can = $("canonical");
+    if (can && typeof can.href === "string") {
+      can.setAttribute("href", can.href.replace(/[^/]*$/, "") + SLUGS[key]);
+      var ogu = $("ogurl");
+      if (ogu && ogu.setAttribute) ogu.setAttribute("content", can.href);
+    }
+  }
   var ST = ["txt", "date", "time"];
   var E = function (s) { return String(s).replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); };
 
@@ -357,7 +378,7 @@ const script = String.raw`document.addEventListener("DOMContentLoaded", function
   if (crumbEl) crumbEl.innerHTML = '<a href="index.html">' + T("Home") + '</a> / <a href="' + M[2] + '">' + M[1] + "</a> / " + E(C ? T(C.t) : T("Calculators"));
   $("sh").textContent = M[0];
   $("side").innerHTML = SIDES[cat].map(function (x) {
-    return '<a href="' + (x[1].indexOf(".html") > -1 ? x[1] : "calc.html?c=" + x[1]) + '">' + x[0] + "</a>";
+    return '<a href="' + x[1] + '">' + x[0] + "</a>";
   }).join("");
 
   if (!C) {

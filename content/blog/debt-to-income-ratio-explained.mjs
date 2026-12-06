@@ -40,6 +40,6 @@ export default {
 <p>Paying off a card can help more than the balance suggests, because the minimum payment vanishes from the denominator as well as the numerator of the back-end ratio.</p>
 
 <h2>Check your own numbers first</h2>
-<p>Run your income and obligations through the <a href="dti-calculator.html">debt-to-income calculator</a> to see both ratios side by side. Then use the <a href="home-affordability-calculator.html">home affordability calculator</a> to turn a target ratio into a price range, and the <a href="calc.html?c=loan">loan calculator</a> to model how a different rate or term changes the payment. Doing this before you speak to a lender means you approach the conversation with a realistic range instead of a hopeful guess.</p>
+<p>Run your income and obligations through the <a href="dti-calculator.html">debt-to-income calculator</a> to see both ratios side by side. Then use the <a href="home-affordability-calculator.html">home affordability calculator</a> to turn a target ratio into a price range, and the <a href="loan-calculator.html">loan calculator</a> to model how a different rate or term changes the payment. Doing this before you speak to a lender means you approach the conversation with a realistic range instead of a hopeful guess.</p>
 <p>Results are estimates for planning, not a credit decision. Lenders weigh credit history, reserves and the property itself, and those factors can move the answer in ways a ratio cannot show.</p>`
 };

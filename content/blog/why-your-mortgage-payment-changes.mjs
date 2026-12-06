@@ -43,5 +43,5 @@ export default {
 <li>Check the mortgage insurance removal date and loan-to-value percentage.</li>
 <li>Ask the servicer for a written breakdown if a line item is unclear.</li>
 </ol>
-<p>None of this changes your loan balance or your rate. If the principal-and-interest figure itself moved on a fixed-rate loan, ask questions immediately, because that part should not change. Closing costs and other one-time charges are a separate subject, covered in our <a href="blog-closing-costs-explained.html">closing costs guide</a>, and a <a href="calc.html?c=loan">loan calculator</a> can show how a different term or rate would compare. All figures here are illustrative estimates, not a quote from a lender.</p>`
+<p>None of this changes your loan balance or your rate. If the principal-and-interest figure itself moved on a fixed-rate loan, ask questions immediately, because that part should not change. Closing costs and other one-time charges are a separate subject, covered in our <a href="blog-closing-costs-explained.html">closing costs guide</a>, and a <a href="loan-calculator.html">loan calculator</a> can show how a different term or rate would compare. All figures here are illustrative estimates, not a quote from a lender.</p>`
 };

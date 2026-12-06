@@ -35,6 +35,7 @@ import path from "node:path";
 import vm from "node:vm";
 import { pathToFileURL } from "node:url";
 import { groups, LANGS, LANG_LABEL, OG_LOCALE } from "../content/calculators.mjs";
+import { CALCULATORS, CALC_BY_KEY, CALC_SLUGS } from "../content/calc-pages.mjs";
 import { blogIndexMeta, sitemapMeta } from "../content/meta.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
@@ -85,6 +86,11 @@ for (const l of LANGS) {
    page scripts pass to T() and for markup marked with data-calc. */
 const CALC = {};
 for (const l of LANGS) CALC[l] = loadGlobal("i18n/calc-" + l + ".js", "CP_CALC");
+
+/* A calculator's name and description are the English source strings from
+   calc.mjs, translated by the same calc dictionary the page script uses. */
+const calcName = (c, lang) => (lang === "en" ? c.name : (CALC[lang] && CALC[lang][c.name]) || c.name);
+const calcDesc = (c, lang) => (lang === "en" ? c.desc : (CALC[lang] && CALC[lang][c.desc]) || c.desc);
 
 /* Only the packs this page can request: <lang>.js for each non-English language,
    plus <extra>-<lang>.js when the page passes a data-extra dictionary. */
@@ -168,6 +174,10 @@ function alternates(file) {
 }
 
 function pageMeta(page, lang) {
+  if (page.calcKey) {
+    const c = CALC_BY_KEY[page.calcKey];
+    return { title: calcName(c, lang) + " | CalculatorPro", desc: calcDesc(c, lang) };
+  }
   const d = DICT[lang] && DICT[lang].meta;
   const id = page.article ? page.page + ":" + page.article : page.page;
   const m = d && d[id];
@@ -459,7 +469,7 @@ ${alternates(page.file)}
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="${esc(meta.title)}">
     <meta name="twitter:description" content="${esc(meta.desc)}">
-    <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+    <meta name="robots" content="${page.noindex ? "noindex,follow" : "index,follow,max-snippet:-1,max-image-preview:large"}">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23003366'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='%2366cc33' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="${up(lang)}${CSS_VER}">
 ${page.headExtra || ""}
@@ -491,6 +501,7 @@ ${inner}
   <div class="fmeta" data-i18n="footer.copyright">&copy; 2026 CalculatorPro. Estimates only &mdash; not financial advice.</div>
 </footer>
 <script src="${up(lang)}${I18N_VER}" defer></script>
+${page.scriptSrc ? `<script src="${up(lang)}${page.scriptSrc}" defer></script>` : ""}
 ${page.script ? `<script>\n${page.script}\n</script>` : ""}
 <!-- GoatCounter: cookieless pageview counts, no personal data stored.
      count.js sends location.pathname + location.search by default. Each
@@ -524,6 +535,85 @@ const pages = await loadDir(path.join(ROOT, "content", "pages"));
 const posts = await loadDir(path.join(ROOT, "content", "blog"));
 
 posts.sort((a, b) => (a.date < b.date ? 1 : -1));
+
+/* ---------------- dedicated calculator pages ----------------
+   Every tool that used to be reachable only as calc.html?c=<key> gets its own
+   page (loan-calculator.html, ...) so it can have a unique title, description,
+   H1 and canonical URL instead of sharing the hub's generic metadata. The page
+   modules are built here from the calc.mjs module: same markup, same engine,
+   with the calculator's identity in data-calc-key on #app. */
+const calcModule = pages.filter((p) => p.file === "calc.html")[0];
+if (!calcModule) {
+  console.error("content/pages/calc.mjs (calc.html) is missing");
+  process.exit(1);
+}
+
+/* content/calc-pages.mjs is the list of pages; calc.mjs is the source of each
+   name and description. A drift between them would ship a page whose title
+   disagrees with the calculator, so it fails the build instead. */
+const defs = [...calcModule.script.matchAll(/\n    ([a-z]+): CAL\(T\("([^"]+)"\), T\("([^"]+)"\)/g)]
+  .map((m) => ({ key: m[1], name: m[2], desc: m[3] }));
+const defByKey = new Map(defs.map((d) => [d.key, d]));
+const calcProblems = [];
+for (const c of CALCULATORS) {
+  const d = defByKey.get(c.key);
+  if (!d) calcProblems.push(`${c.key}: no calculator with that key in calc.mjs`);
+  else if (d.name !== c.name || d.desc !== c.desc) calcProblems.push(`${c.key}: name/description differ from calc.mjs`);
+  defByKey.delete(c.key);
+}
+for (const key of defByKey.keys()) calcProblems.push(`${key}: calculator has no entry in content/calc-pages.mjs`);
+if (calcProblems.length) {
+  console.error(`Calculator page registry problems, nothing was written:\n  ${calcProblems.join("\n  ")}`);
+  process.exit(1);
+}
+
+/* One cached engine file for all 40 calculator pages instead of the same
+   script inline 40 times per language. The key -> page map lets old ?c= links
+   point their canonical at the dedicated page. */
+const engineSrc = calcModule.script.replace("/*SLUGS*/{}", "/*SLUGS*/" + JSON.stringify(CALC_SLUGS));
+fs.writeFileSync(path.join(ROOT, "calc-engine.js"), engineSrc + "\n", "utf8");
+const ENGINE_VER = "calc-engine.js?v=" + crypto.createHash("sha256").update(engineSrc).digest("hex").slice(0, 10);
+calcModule.script = "";
+calcModule.scriptSrc = ENGINE_VER;
+/* The hub shell has no calculator of its own, so it should not compete with
+   the dedicated pages in the index; its ?c= variants keep working for people
+   following an old link. */
+calcModule.noindex = true;
+
+const APP_CATEGORY = { fin: "FinanceApplication", fit: "HealthApplication", math: "EducationalApplication", oth: "UtilitiesApplication" };
+const calcPages = CALCULATORS.map((c) => {
+  const file = c.slug + ".html";
+  const g = groups.filter((x) => x.id === c.cat)[0];
+  return {
+    file,
+    page: "calc",
+    calcKey: c.key,
+    dict: "calc",
+    title: c.name + " | CalculatorPro",
+    desc: c.desc,
+    noLayout: true,
+    nav: c.cat,
+    group: c.cat,
+    print: false,
+    ads: {},
+    crumbs: [["Home", "index.html"], [g ? g.label : "Calculators", g ? g.landing : null], [c.name, null]],
+    body: calcModule.body
+      .replace('<main id="app">', `<main id="app" data-calc-key="${c.key}">`)
+      .replace('<h1 id="ttl" data-i18n="calc.title">Calculator</h1>', `<h1 id="ttl" data-calc="${esc(c.name)}">${esc(c.name)}</h1>`)
+      .replace('<p id="desc"></p>', `<p id="desc" data-calc="${esc(c.desc)}">${esc(c.desc)}</p>`),
+    scriptSrc: ENGINE_VER,
+    jsonld: (lang) => [{
+      "@type": "WebApplication",
+      "@id": abs(langFile(file, lang)) + "#app",
+      name: calcName(c, lang),
+      url: abs(langFile(file, lang)),
+      applicationCategory: APP_CATEGORY[c.cat] || "UtilitiesApplication",
+      operatingSystem: "Any",
+      isAccessibleForFree: true,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "USD" }
+    }]
+  };
+});
 
 /* ---------------- blog index + posts ---------------- */
 const blogPages = posts.map((p) => ({
@@ -591,7 +681,7 @@ const sitemapPage = {
 };
 
 /* ---------------- write ---------------- */
-const all = [...pages, ...blogPages, sitemapPage, blogIndex];
+const all = [...pages, ...calcPages, ...blogPages, sitemapPage, blogIndex];
 all.sort((a, b) => a.file.localeCompare(b.file));
 
 let totalBaked = 0;
@@ -615,8 +705,9 @@ if (missing.length) {
 /* One sitemap per language, each listing that language's pages with every
    language version as an alternate, plus a sitemap index that points at them all. */
 const smUrl = (file, lang) => abs(langFile(file, lang));
+const indexable = all.filter((p) => !p.noindex);
 for (const lang of LANGS) {
-  const urls = all.map((p) => {
+  const urls = indexable.map((p) => {
     const alt = LANGS.map((l) =>
       `    <xhtml:link rel="alternate" hreflang="${l}" href="${smUrl(p.file, l)}"/>`).join("\n");
     return `  <url>

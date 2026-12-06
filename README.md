@@ -10,7 +10,8 @@ dependencies. Everything runs in the visitor's browser.
 
 | Area | Pages |
 | --- | --- |
-| Financial | `index.html` (mortgage), `extra-payment-calculator.html`, `rent-vs-buy-calculator.html`, `dti-calculator.html`, `home-affordability-calculator.html`, `calc.html?c=…` (34 calculators), `bmi.html`, `tip.html` |
+| Financial | `index.html` (mortgage), `extra-payment-calculator.html`, `rent-vs-buy-calculator.html`, `dti-calculator.html`, `home-affordability-calculator.html`, `bmi.html`, `tip.html` |
+| Calculators | 34 standalone pages (`loan-calculator.html`, `gpa-calculator.html`, …), one per tool, each with its own title, description, H1 and canonical URL. `calc.html?c=<key>` still serves old links and points their canonical at the dedicated page. |
 | Hubs | `fitness-and-health.html`, `math-calculator.html`, `other-calculator.html` |
 | Guides | `blog.html` plus ten `blog-*.html` articles |
 | Trust | `about.html`, `contact.html`, `privacy.html`, `terms.html`, `sitemap.html` |
@@ -47,7 +48,7 @@ edit a generated `.html` directly, the next build overwrites it.
 
 ## Calculator regression tests
 
-Every calculator in `calc.html?c=…` and the five mortgage tool pages are covered
+Every calculator page (`loan-calculator.html`, … through `calc.html?c=…`) and the five mortgage tool pages are covered
 by fixtures that run each page's real inline script in a stub DOM with the clock
 frozen, then compare the rendered result:
 
