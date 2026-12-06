@@ -89,13 +89,9 @@
         "y": "0"
       },
       "expect": {
-        "out": {
-          "nonEmpty": true
-        },
-        "rs": {
-          "nonEmpty": true
-        },
-        "tb": "<h2>Schedule by year</h2><div class=\"sc\"><table class=\"cat\"><thead><tr><th>Year</th><th>Interest</th><th>Principal</th><th>Ending Balance</th></tr></thead><tbody></tbody></table></div>"
+        "out": "Enter a loan term greater than zero.",
+        "rs": "",
+        "tb": ""
       }
     },
     {
@@ -155,12 +151,8 @@
         "n": "0"
       },
       "expect": {
-        "out": {
-          "nonEmpty": true
-        },
-        "rs": {
-          "nonEmpty": true
-        },
+        "out": "Enter a loan term greater than zero.",
+        "rs": "",
         "tb": ""
       }
     },
@@ -2076,12 +2068,8 @@
         "y": "0"
       },
       "expect": {
-        "out": {
-          "nonEmpty": true
-        },
-        "rs": {
-          "nonEmpty": true
-        },
+        "out": "Enter a loan term greater than zero.",
+        "rs": "",
         "tb": ""
       }
     },
@@ -2906,10 +2894,8 @@
         "w": "0"
       },
       "expect": {
-        "out": "Annual salary: $0.00",
-        "rs": {
-          "nonEmpty": true
-        },
+        "out": "Enter hours per week and weeks per year greater than zero.",
+        "rs": "",
         "tb": ""
       }
     },

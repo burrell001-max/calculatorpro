@@ -43,7 +43,10 @@ const script = String.raw`document.addEventListener("DOMContentLoaded", function
   var show = function (v) { return typeof v === "number" ? fmtN(v, { maximumFractionDigits: 6 }) : v; };
   var m = function (x) { return window.CP && window.CP.formatMoney ? window.CP.formatMoney(x, 2) : (x < 0 ? "-" : "") + "$" + Math.abs(x).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
   var m0 = function (x) { return window.CP && window.CP.formatMoney ? window.CP.formatMoney(x, 0) : "$" + Math.round(x).toLocaleString("en-US"); };
-  var pmt = function (L, r, n) { return r ? L * r / (1 - Math.pow(1 + r, -n)) : L / n; };
+  /* A zero term divides by zero (1 - (1+r)^-0 = 0), so it returns 0 instead of
+     Infinity/NaN; the calculators that take a term report the missing term
+     before they get here. */
+  var pmt = function (L, r, n) { if (!(n > 0)) return 0; return r ? L * r / (1 - Math.pow(1 + r, -n)) : L / n; };
   var fv = function (P, d, i, n) { return P * Math.pow(1 + i, n) + (i ? d * (Math.pow(1 + i, n) - 1) / i : d * n); };
   var yrs = function (n) { var y = Math.floor(n / 12), mo = Math.round(n - y * 12); return T("{0} yr {1} mo", [y, mo]); };
   function amort(L, i, n, p) { var b = L, rows = [], yi = 0, yp = 0; for (var k = 1; k <= n && b > .005; k++) { var it = b * i, pr = Math.min(b, p - it); b -= pr; yi += it; yp += pr; if (k % 12 === 0 || k === n || b <= .005) { rows.push([Math.ceil(k / 12), m0(yi), m0(yp), m0(Math.max(0, b))]); yi = yp = 0; } } return rows; }
@@ -52,15 +55,15 @@ const script = String.raw`document.addEventListener("DOMContentLoaded", function
   var D = {
     loan: CAL(T("Loan Calculator"), T("Estimate the monthly payment, total cost and interest for a fixed-rate loan."), {
       f: [["a", T("Loan amount"), 20000, "$"], ["r", T("Interest rate"), 6.5, "%"], ["y", T("Loan term"), 5, T("years")]],
-      run: function (v) { var n = v.y * 12, p = pmt(v.a, v.r / 1200, n); return { main: [T("Monthly Payment"), m(p)], rows: [[T("Total of {0} payments", [n]), m(p * n)], [T("Total interest"), m(p * n - v.a)]] }; }
+      run: function (v) { var n = v.y * 12; if (!(n > 0)) return { err: T("Enter a loan term greater than zero.") }; var p = pmt(v.a, v.r / 1200, n); return { main: [T("Monthly Payment"), m(p)], rows: [[T("Total of {0} payments", [n]), m(p * n)], [T("Total interest"), m(p * n - v.a)]] }; }
     }),
     amortization: CAL(T("Amortization Calculator"), T("See how each loan payment splits between interest and principal, year by year."), {
       f: [["a", T("Loan amount"), 250000, "$"], ["r", T("Interest rate"), 6.5, "%"], ["y", T("Loan term"), 30, T("years")]],
-      run: function (v) { var n = Math.round(v.y * 12), p = pmt(v.a, v.r / 1200, n); return { main: [T("Monthly Payment"), m(p)], rows: [[T("Total of payments"), m(p * n)], [T("Total interest"), m(p * n - v.a)]], table: { h: AH, r: amort(v.a, v.r / 1200, n, p) } }; }
+      run: function (v) { var n = Math.round(v.y * 12); if (!(n > 0)) return { err: T("Enter a loan term greater than zero.") }; var p = pmt(v.a, v.r / 1200, n); return { main: [T("Monthly Payment"), m(p)], rows: [[T("Total of payments"), m(p * n)], [T("Total interest"), m(p * n - v.a)]], table: { h: AH, r: amort(v.a, v.r / 1200, n, p) } }; }
     }),
     auto: CAL(T("Auto Loan Calculator"), T("Estimate a monthly car payment after sales tax, down payment and trade-in."), {
       f: [["p", T("Vehicle price"), 35000, "$"], ["d", T("Down payment"), 5000, "$"], ["tr", T("Trade-in value"), 0, "$"], ["s", T("Sales tax"), 7, "%"], ["r", T("Interest rate"), 6.9, "%"], ["n", T("Loan term"), 60, T("months")]],
-      run: function (v) { var L = Math.max(0, v.p * (1 + v.s / 100) - v.d - v.tr), p = pmt(L, v.r / 1200, v.n); return { main: [T("Monthly Payment"), m(p)], rows: [[T("Loan amount (with tax)"), m(L)], [T("Total of payments"), m(p * v.n)], [T("Total interest"), m(p * v.n - L)], [T("Total cost incl. down payment & trade-in"), m(p * v.n + v.d + v.tr)]], note: T("Sales tax is applied to the full price. Some states reduce tax for a trade-in.") }; }
+      run: function (v) { var L = Math.max(0, v.p * (1 + v.s / 100) - v.d - v.tr); if (!(v.n > 0)) return { err: T("Enter a loan term greater than zero.") }; var p = pmt(L, v.r / 1200, v.n); return { main: [T("Monthly Payment"), m(p)], rows: [[T("Loan amount (with tax)"), m(L)], [T("Total of payments"), m(p * v.n)], [T("Total interest"), m(p * v.n - L)], [T("Total cost incl. down payment & trade-in"), m(p * v.n + v.d + v.tr)]], note: T("Sales tax is applied to the full price. Some states reduce tax for a trade-in.") }; }
     }),
     interest: CAL(T("Interest Calculator"), T("Find out how a balance grows with compound interest and regular deposits."), {
       f: [["P", T("Starting balance"), 10000, "$"], ["r", T("Interest rate"), 5, "%"], ["y", T("Time"), 10, T("years")], ["c", T("Compounding"), 12, "sel", [[365, T("Daily")], [12, T("Monthly")], [4, T("Quarterly")], [1, T("Annually")]]], ["d", T("Monthly deposit"), 0, "$"]],
@@ -92,7 +95,7 @@ const script = String.raw`document.addEventListener("DOMContentLoaded", function
     }),
     salary: CAL(T("Salary Calculator"), T("Convert pay between hourly, weekly, monthly and yearly amounts."), {
       f: [["a", T("Pay amount"), 25, "$"], ["p", T("Pay period"), 1, "sel", [[1, T("Hourly")], [2, T("Weekly")], [3, T("Bi-weekly")], [4, T("Monthly")], [5, T("Annual")]]], ["h", T("Hours per week"), 40, ""], ["w", T("Weeks per year"), 52, ""]],
-      run: function (v) { var hw = v.h, w = v.w, A = [0, v.a * hw * w, v.a * w, v.a * w / 2, v.a * 12, v.a][v.p], o = [[T("Hourly"), A / (hw * w)], [T("Daily"), A / (w * 5)], [T("Weekly"), A / w], [T("Bi-weekly"), A / (w / 2)], [T("Semi-monthly"), A / 24], [T("Monthly"), A / 12], [T("Quarterly"), A / 4], [T("Annual"), A]]; return { main: [T("Annual salary"), m(A)], rows: o.map(function (x) { return [x[0], m(x[1])]; }) }; }
+      run: function (v) { var hw = v.h, w = v.w; if (!(hw > 0 && w > 0)) return { err: T("Enter hours per week and weeks per year greater than zero.") }; var A = [0, v.a * hw * w, v.a * w, v.a * w / 2, v.a * 12, v.a][v.p], o = [[T("Hourly"), A / (hw * w)], [T("Daily"), A / (w * 5)], [T("Weekly"), A / w], [T("Bi-weekly"), A / (w / 2)], [T("Semi-monthly"), A / 24], [T("Monthly"), A / 12], [T("Quarterly"), A / 4], [T("Annual"), A]]; return { main: [T("Annual salary"), m(A)], rows: o.map(function (x) { return [x[0], m(x[1])]; }) }; }
     })
   };
   var GR = [["4", "A (4.0)"], ["3.7", "A- (3.7)"], ["3.3", "B+ (3.3)"], ["3", "B (3.0)"], ["2.7", "B- (2.7)"], ["2.3", "C+ (2.3)"], ["2", "C (2.0)"], ["1.7", "C- (1.7)"], ["1", "D (1.0)"], ["0", "F (0)"]];
