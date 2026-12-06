@@ -71,8 +71,8 @@ export const ui = {
   "index.note": "Estimates only. Not a loan offer or financial advice."
 };
 
-const fmt = `var money=function(n){return "$"+Number(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});};
-  var money0=function(n){return "$"+Math.round(n).toLocaleString("en-US");};`;
+const fmt = `var money=function(n){return window.CP&&window.CP.formatMoney?window.CP.formatMoney(n,2):"$"+Number(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});};
+  var money0=function(n){return window.CP&&window.CP.formatMoney?window.CP.formatMoney(n,0):"$"+Math.round(n).toLocaleString("en-US");};`;
 
 const script = `document.addEventListener("DOMContentLoaded", function () {
   var $ = function (i) { return document.getElementById(i); };
@@ -90,7 +90,11 @@ const script = `document.addEventListener("DOMContentLoaded", function () {
   $("mo").value = NOW.getMonth();
   $("yr").value = NOW.getFullYear();
 
-  var v = function (id) { return Math.max(0, parseFloat(String($(id).value).replace(/[$,]/g, "")) || 0); };
+  var v = function (id) {
+    var raw = String($(id).value);
+    var n = window.CP && window.CP.parseNumber ? window.CP.parseNumber(raw) : parseFloat(raw.replace(/[$,]/g, ""));
+    return Math.max(0, n || 0);
+  };
   var mode = "a", S = [];
 
   function ds(d) { return new Intl.DateTimeFormat(LOC, { month: "numeric" }).format(d) + "/" + String(d.getFullYear()).slice(2); }

@@ -322,10 +322,12 @@ document.addEventListener("DOMContentLoaded", function () {
   };
   var $ = function (id) { return document.getElementById(id); };
   var usd = function (n, exact) {
+    if (window.CP && window.CP.formatMoney) return window.CP.formatMoney(n, exact ? 2 : 0);
     return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", minimumFractionDigits: exact ? 2 : 0, maximumFractionDigits: exact ? 2 : 0 }).format(isFinite(n) ? n : 0);
   };
   var num = function (id) {
-    var v = parseFloat(String($(id).value).replace(/[$,]/g, ""));
+    var raw = String($(id).value);
+    var v = window.CP && window.CP.parseNumber ? window.CP.parseNumber(raw) : parseFloat(raw.replace(/[$,]/g, ""));
     return isFinite(v) && v > 0 ? v : 0;
   };
   var monthYear = function (d) {

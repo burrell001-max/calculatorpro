@@ -360,8 +360,8 @@ document.addEventListener("DOMContentLoaded", function () {
   var T = function (s, a) { return window.CP ? window.CP.T(s, a) : s; };
   var LOCS = { en: "en-US", es: "es-ES", fr: "fr-FR", de: "de-DE", pt: "pt-BR", ar: "ar-EG" };
   var LOC = LOCS[(document.documentElement.getAttribute("lang") || "en").slice(0, 2)] || "en-US";
-  var money=function(n){return "$"+Number(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});};
-  var money0=function(n){return "$"+Math.round(n).toLocaleString("en-US");};
+  var money=function(n){return window.CP&&window.CP.formatMoney?window.CP.formatMoney(n,2):"$"+Number(n).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});};
+  var money0=function(n){return window.CP&&window.CP.formatMoney?window.CP.formatMoney(n,0):"$"+Math.round(n).toLocaleString("en-US");};
   var monthShort = [], monthLong = [];
   for (var mi = 0; mi < 12; mi++) {
     monthShort.push(new Intl.DateTimeFormat(LOC, { month: "short" }).format(new Date(2020, mi, 1)));
@@ -372,7 +372,11 @@ document.addEventListener("DOMContentLoaded", function () {
   $("mo").value = NOW.getMonth();
   $("yr").value = NOW.getFullYear();
 
-  var v = function (id) { return Math.max(0, parseFloat(String($(id).value).replace(/[$,]/g, "")) || 0); };
+  var v = function (id) {
+    var raw = String($(id).value);
+    var n = window.CP && window.CP.parseNumber ? window.CP.parseNumber(raw) : parseFloat(raw.replace(/[$,]/g, ""));
+    return Math.max(0, n || 0);
+  };
   var mode = "a", S = [];
 
   function ds(d) { return new Intl.DateTimeFormat(LOC, { month: "numeric" }).format(d) + "/" + String(d.getFullYear()).slice(2); }

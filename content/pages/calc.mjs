@@ -34,12 +34,15 @@ const script = String.raw`document.addEventListener("DOMContentLoaded", function
   var T = function (s, a) { return window.CP ? window.CP.T(s, a) : s; };
   var LOCS = { en: "en-US", es: "es-ES", fr: "fr-FR", de: "de-DE", pt: "pt-BR", ar: "ar-EG" };
   var LOC = LOCS[(document.documentElement.getAttribute("lang") || "en").slice(0, 2)] || "en-US";
-  var m = function (x) {
-    var neg = x < 0, v = Math.abs(x), out;
-    out = v.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    return (neg ? "-" : "") + "$" + out;
-  };
-  var m0 = function (x) { return "$" + Math.round(x).toLocaleString("en-US"); };
+  var fmtN = function (x, opts) { return window.CP && window.CP.formatNumber ? window.CP.formatNumber(x, opts) : Number(x).toLocaleString("en-US", opts || {}); };
+  var num0 = function (x) { return fmtN(x, { maximumFractionDigits: 0 }); };
+  var num2 = function (x) { return fmtN(x, { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+  var num4 = function (x) { return fmtN(x, { maximumFractionDigits: 4 }); };
+  var pct = function (x, d) { var p = d === undefined ? 1 : d; return fmtN(x, { maximumFractionDigits: p }) + "%"; };
+  var pctNum = function (x) { return fmtN(x, { maximumFractionDigits: 10 }) + "%"; };
+  var show = function (v) { return typeof v === "number" ? fmtN(v, { maximumFractionDigits: 6 }) : v; };
+  var m = function (x) { return window.CP && window.CP.formatMoney ? window.CP.formatMoney(x, 2) : (x < 0 ? "-" : "") + "$" + Math.abs(x).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+  var m0 = function (x) { return window.CP && window.CP.formatMoney ? window.CP.formatMoney(x, 0) : "$" + Math.round(x).toLocaleString("en-US"); };
   var pmt = function (L, r, n) { return r ? L * r / (1 - Math.pow(1 + r, -n)) : L / n; };
   var fv = function (P, d, i, n) { return P * Math.pow(1 + i, n) + (i ? d * (Math.pow(1 + i, n) - 1) / i : d * n); };
   var yrs = function (n) { var y = Math.floor(n / 12), mo = Math.round(n - y * 12); return T("{0} yr {1} mo", [y, mo]); };
@@ -77,15 +80,15 @@ const script = String.raw`document.addEventListener("DOMContentLoaded", function
     }),
     currency: CAL(T("Currency Calculator"), T("Convert an amount using an exchange rate you enter."), {
       f: [["a", T("Amount"), 100, ""], ["f", T("From (code)"), "USD", "txt"], ["t", T("To (code)"), "EUR", "txt"], ["x", T("Exchange rate (1 from = ? to)"), 0.92, ""]],
-      run: function (v) { var conv = v.a * v.x === 0 ? "0" : (v.a * v.x).toLocaleString("en-US", { maximumFractionDigits: 4 }) + " " + v.t.toUpperCase(); return { main: [T("Converted amount"), conv], rows: [[T("Rate"), "1 " + v.f.toUpperCase() + " = " + v.x + " " + v.t.toUpperCase()], [T("Reverse rate"), "1 " + v.t.toUpperCase() + " = " + (v.x ? (1 / v.x).toFixed(6) : 0) + " " + v.f.toUpperCase()]], note: T("This site does not fetch live rates. Look up today's rate with your bank or a currency service and type it in.") }; }
+      run: function (v) { var conv = v.a * v.x === 0 ? "0" : num4(v.a * v.x) + " " + v.t.toUpperCase(); return { main: [T("Converted amount"), conv], rows: [[T("Rate"), "1 " + v.f.toUpperCase() + " = " + v.x + " " + v.t.toUpperCase()], [T("Reverse rate"), "1 " + v.t.toUpperCase() + " = " + (v.x ? fmtN(1 / v.x, { maximumFractionDigits: 6 }) : 0) + " " + v.f.toUpperCase()]], note: T("This site does not fetch live rates. Look up today's rate with your bank or a currency service and type it in.") }; }
     }),
     inflation: CAL(T("Inflation Calculator"), T("See how rising prices change what money can buy over time."), {
       f: [["a", T("Amount"), 1000, "$"], ["r", T("Average yearly inflation"), 3, "%"], ["y", T("Years"), 10, T("years")]],
-      run: function (v) { var k = Math.pow(1 + v.r / 100, v.y); return { main: [T("Cost in {0} years", [v.y]), m(v.a * k)], rows: [[T("Today's {0} will buy only about", [m0(v.a)]), T("{0} worth of goods", [m(v.a / k)])], [T("Total price increase"), ((k - 1) * 100).toFixed(1) + "%"]] }; }
+      run: function (v) { var k = Math.pow(1 + v.r / 100, v.y); return { main: [T("Cost in {0} years", [v.y]), m(v.a * k)], rows: [[T("Today's {0} will buy only about", [m0(v.a)]), T("{0} worth of goods", [m(v.a / k)])], [T("Total price increase"), pct((k - 1) * 100)]] }; }
     }),
     income: CAL(T("Income Tax Calculator"), T("Estimate U.S. federal income tax for 2026 using the standard deduction."), {
       f: [["s", T("Filing status"), "s", "sel", [["s", T("Single")], ["j", T("Married filing jointly")]]], ["g", T("Yearly income"), 85000, "$"], ["p", T("Pre-tax deductions (401k etc.)"), 0, "$"]],
-      run: function (v) { var J = v.s == "j", sd = J ? 32200 : 16100, br = J ? [24800, 100800, 211400, 403550, 512450, 768700] : [12400, 50400, 105700, 201775, 256225, 640600], rt = [.1, .12, .22, .24, .32, .35, .37], ti = Math.max(0, v.g - v.p - sd); var tax = 0, lo = 0, mg = .1; br.concat([1e12]).forEach(function (hi, k) { if (ti > lo) { tax += (Math.min(ti, hi) - lo) * rt[k]; mg = rt[k]; } lo = hi; }); return { main: [T("Estimated federal tax"), m(tax)], rows: [[T("Standard deduction"), m(sd)], [T("Taxable income"), m(ti)], [T("Marginal rate"), (mg * 100) + "%"], [T("Effective rate (of income)"), (v.g ? tax / v.g * 100 : 0).toFixed(1) + "%"], [T("Income after federal tax"), m(v.g - tax)]], note: T("2026 federal brackets, single and married filing jointly only. Does not include Social Security, Medicare, state tax or credits. Not tax advice.") }; }
+      run: function (v) { var J = v.s == "j", sd = J ? 32200 : 16100, br = J ? [24800, 100800, 211400, 403550, 512450, 768700] : [12400, 50400, 105700, 201775, 256225, 640600], rt = [.1, .12, .22, .24, .32, .35, .37], ti = Math.max(0, v.g - v.p - sd); var tax = 0, lo = 0, mg = .1; br.concat([1e12]).forEach(function (hi, k) { if (ti > lo) { tax += (Math.min(ti, hi) - lo) * rt[k]; mg = rt[k]; } lo = hi; }); return { main: [T("Estimated federal tax"), m(tax)], rows: [[T("Standard deduction"), m(sd)], [T("Taxable income"), m(ti)], [T("Marginal rate"), pct(mg * 100)], [T("Effective rate (of income)"), pct(v.g ? tax / v.g * 100 : 0)], [T("Income after federal tax"), m(v.g - tax)]], note: T("2026 federal brackets, single and married filing jointly only. Does not include Social Security, Medicare, state tax or credits. Not tax advice.") }; }
     }),
     salary: CAL(T("Salary Calculator"), T("Convert pay between hourly, weekly, monthly and yearly amounts."), {
       f: [["a", T("Pay amount"), 25, "$"], ["p", T("Pay period"), 1, "sel", [[1, T("Hourly")], [2, T("Weekly")], [3, T("Bi-weekly")], [4, T("Monthly")], [5, T("Annual")]]], ["h", T("Hours per week"), 40, ""], ["w", T("Weeks per year"), 52, ""]],
@@ -140,7 +143,7 @@ const script = String.raw`document.addEventListener("DOMContentLoaded", function
         var L = Math.log10, bf = M ? 86.01 * L(v.wa - v.n) - 70.041 * L(v.h) + 36.76 : 163.205 * L(x) - 97.684 * L(v.h) - 78.387;
         var Tb = M ? [[6, T("Essential fat")], [14, T("Athlete")], [18, T("Fitness")], [25, T("Average")], [999, T("Obese")]] : [[14, T("Essential fat")], [21, T("Athlete")], [25, T("Fitness")], [32, T("Average")], [999, T("Obese")]];
         var cat = Tb.filter(function (t) { return bf < t[0]; })[0][1], fm = v.w * bf / 100;
-        return { main: [T("Body fat"), bf.toFixed(1) + "%"], rows: [[T("Category"), cat], [T("Fat mass"), T("{0} lb", [fm.toFixed(1)])], [T("Lean mass"), T("{0} lb", [(v.w - fm).toFixed(1)])]], note: T("Tape-measure estimates can be off by several points.") };
+        return { main: [T("Body fat"), pct(bf)], rows: [[T("Category"), cat], [T("Fat mass"), T("{0} lb", [fm.toFixed(1)])], [T("Lean mass"), T("{0} lb", [(v.w - fm).toFixed(1)])]], note: T("Tape-measure estimates can be off by several points.") };
       }
     }),
     macro: CAL(T("Macro Calculator"), T("Split your daily calories into protein, carbs and fat."), {
@@ -190,8 +193,8 @@ const script = String.raw`document.addEventListener("DOMContentLoaded", function
       f: [["m", T("Question"), 1, "sel", [[1, T("What is X% of Y?")], [2, T("X is what % of Y?")], [3, T("% change from X to Y")]]], ["x", T("X"), 20, "", 1], ["y", T("Y"), 150, "", 1]],
       run: function (v) {
         if (v.m == 1) return { main: [T("Answer"), parseFloat((v.x / 100 * v.y).toPrecision(10))], rows: [] };
-        if (v.m == 2) return v.y ? { main: [T("Answer"), parseFloat((v.x / v.y * 100).toPrecision(10)) + "%"], rows: [] } : { err: T("Y cannot be zero.") };
-        return v.x ? { main: [T("Change"), parseFloat(((v.y - v.x) / Math.abs(v.x) * 100).toPrecision(10)) + "%"], rows: [[T("Difference"), parseFloat((v.y - v.x).toPrecision(10))]] } : { err: T("X cannot be zero.") };
+        if (v.m == 2) return v.y ? { main: [T("Answer"), pctNum(parseFloat((v.x / v.y * 100).toPrecision(10)))], rows: [] } : { err: T("Y cannot be zero.") };
+        return v.x ? { main: [T("Change"), pctNum(parseFloat(((v.y - v.x) / Math.abs(v.x) * 100).toPrecision(10)))], rows: [[T("Difference"), parseFloat((v.y - v.x).toPrecision(10))]] } : { err: T("X cannot be zero.") };
       }
     }),
     triangle: CAL(T("Triangle Calculator"), T("Enter three side lengths to find the area, perimeter, angles and type."), {
@@ -205,7 +208,7 @@ const script = String.raw`document.addEventListener("DOMContentLoaded", function
         var X = ang(a, b, c), Y = ang(b, a, c), Q = ang(c, a, b), S = [a, b, c].sort(function (p, q) { return p - q; });
         var kind = Math.abs(S[0] * S[0] + S[1] * S[1] - S[2] * S[2]) < 1e-9 ? T("right") : S[0] * S[0] + S[1] * S[1] > S[2] * S[2] ? T("acute") : T("obtuse");
         var shape = a == b && b == c ? T("equilateral") : a == b || b == c || a == c ? T("isosceles") : T("scalene");
-        return { main: [T("Area"), parseFloat(A.toPrecision(10))], rows: [[T("Perimeter"), parseFloat((2 * s).toPrecision(10))], [T("Angle A"), X.toFixed(2) + "°"], [T("Angle B"), Y.toFixed(2) + "°"], [T("Angle C"), Q.toFixed(2) + "°"], [T("Type"), T("{0}, {1}", [shape, kind])]] };
+        return { main: [T("Area"), parseFloat(A.toPrecision(10))], rows: [[T("Perimeter"), parseFloat((2 * s).toPrecision(10))], [T("Angle A"), num2(X) + "°"], [T("Angle B"), num2(Y) + "°"], [T("Angle C"), num2(Q) + "°"], [T("Type"), T("{0}, {1}", [shape, kind])]] };
       }
     }),
     volume: CAL(T("Volume Calculator"), T("Volume and surface area of common shapes. Cube uses Dimension 1; sphere uses radius (1); cylinder and cone use radius (1) and height (2); box uses all three."), {
@@ -250,7 +253,7 @@ const script = String.raw`document.addEventListener("DOMContentLoaded", function
         if (mo < 0) { y--; mo += 12; }
         var nb = new Date(Tt.getFullYear(), B.getMonth(), B.getDate());
         if (nb <= Tt) nb = new Date(Tt.getFullYear() + 1, B.getMonth(), B.getDate());
-        return { main: [T("Age"), T("{0} years, {1} months, {2} days", [y, mo, d])], rows: [[T("Total days"), Math.round((Tt - B) / 864e5).toLocaleString("en-US")], [T("Total months"), y * 12 + mo], [T("Next birthday"), T("{0} days away ({1})", [Math.round((nb - Tt) / 864e5), fd(nb)])]] };
+        return { main: [T("Age"), T("{0} years, {1} months, {2} days", [y, mo, d])], rows: [[T("Total days"), num0((Tt - B) / 864e5)], [T("Total months"), y * 12 + mo], [T("Next birthday"), T("{0} days away ({1})", [Math.round((nb - Tt) / 864e5), fd(nb)])]] };
       }
     }),
     datecalc: CAL(T("Date Calculator"), T("Add or subtract years, months and days from a date."), {
@@ -385,12 +388,12 @@ const script = String.raw`document.addEventListener("DOMContentLoaded", function
     C.f.forEach(function (f) {
       var e = $(f[0]).value;
       if (ST.indexOf(f[3]) > -1 || (f[3] == "sel" && isNaN(f[2]))) v[f[0]] = e;
-      else { var n = parseFloat(String(e).replace(/[$,]/g, "")) || 0; v[f[0]] = f[5] ? n : Math.max(0, n); }
+      else { var n = window.CP && window.CP.parseNumber ? window.CP.parseNumber(e) : parseFloat(String(e).replace(/[$,]/g, "")); n = n || 0; v[f[0]] = f[5] ? n : Math.max(0, n); }
     });
     var o = C.run(v);
     if (o.err) { $("out").textContent = o.err; $("rs").innerHTML = ""; $("tb").innerHTML = ""; return; }
-    $("out").textContent = T(o.main[0]) + ": " + o.main[1];
-    $("rs").innerHTML = o.rows.map(function (x) { return "<tr><td>" + E(T(x[0])) + "</td><td>" + E(x[1]) + "</td></tr>"; }).join("") +
+    $("out").textContent = T(o.main[0]) + ": " + show(o.main[1]);
+    $("rs").innerHTML = o.rows.map(function (x) { return "<tr><td>" + E(T(x[0])) + "</td><td>" + E(show(x[1])) + "</td></tr>"; }).join("") +
       (o.note ? '<tr><td colspan="2" style="font-size:13px;color:#666">' + T(o.note) + "</td></tr>" : "");
     $("tb").innerHTML = o.table ? "<h2>" + T("Schedule by year") + '</h2><div class="sc"><table class="cat"><thead><tr>' +
       o.table.h.map(function (h) { return "<th>" + E(T(h)) + "</th>"; }).join("") + "</tr></thead><tbody>" +

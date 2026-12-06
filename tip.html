@@ -253,8 +253,12 @@
 document.addEventListener("DOMContentLoaded", function () {
   var $ = function (i) { return document.getElementById(i); };
   var T = function (s, a) { return window.CP ? window.CP.T(s, a) : s; };
-  var n = function (i) { return Math.max(0, parseFloat($(i).value) || 0); };
-  var m = function (x) { return "$" + Number(x).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+  var n = function (i) {
+    var raw = String($(i).value);
+    var v = window.CP && window.CP.parseNumber ? window.CP.parseNumber(raw) : parseFloat(raw);
+    return Math.max(0, v || 0);
+  };
+  var m = function (x) { return window.CP && window.CP.formatMoney ? window.CP.formatMoney(x, 2) : "$" + Number(x).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
   function calc() {
     var b = n("b"), t = b * n("t") / 100, p = Math.max(1, Math.round(n("p")));
     $("out").textContent = T("Total: {0}", [m(b + t)]);

@@ -261,7 +261,12 @@ document.addEventListener("DOMContentLoaded", function () {
     ["Overweight", "25 \u2013 29.9", 25, 30],
     ["Obese", "30 and over", 30, 1e9]
   ];
-  var n = function (i) { return parseFloat($(i).value) || 0; };
+  var fmtN = function (x, opts) { return window.CP && window.CP.formatNumber ? window.CP.formatNumber(x, opts) : Number(x).toLocaleString("en-US", opts || {}); };
+  var n = function (i) {
+    var raw = String($(i).value);
+    var v = window.CP && window.CP.parseNumber ? window.CP.parseNumber(raw) : parseFloat(raw);
+    return v || 0;
+  };
   function calc() {
     var us = $("u").value === "us";
     $("h2").style.display = us ? "" : "none";
@@ -271,8 +276,8 @@ document.addEventListener("DOMContentLoaded", function () {
     if (hm <= 0 || kg <= 0) { $("out").textContent = T("Enter height and weight"); $("rng").textContent = ""; $("cat").innerHTML = ""; return; }
     var b = kg / (hm * hm);
     var cat = C.filter(function (c) { return b >= c[2] && b < c[3]; })[0] || C[0];
-    var f = function (x) { return us ? Math.round(x / 0.45359237) + " lb" : x.toFixed(1) + " kg"; };
-    $("out").textContent = T("BMI = {0} kg/m² ({1})", [b.toFixed(1), T(cat[0])]);
+    var f = function (x) { return us ? fmtN(Math.round(x / 0.45359237), { maximumFractionDigits: 0 }) + " lb" : fmtN(x, { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " kg"; };
+    $("out").textContent = T("BMI = {0} kg/m² ({1})", [fmtN(b, { minimumFractionDigits: 1, maximumFractionDigits: 1 }), T(cat[0])]);
     $("rng").innerHTML = T("Healthy weight for your height:") + " <b>" + f(18.5 * hm * hm) + " \u2013 " + f(24.9 * hm * hm) + "</b>";
     $("cat").innerHTML = C.map(function (c) {
       return "<tr" + (c === cat ? ' class="hi"' : "") + "><td>" + T(c[0]) + "</td><td>" + T(c[1]) + "</td></tr>";

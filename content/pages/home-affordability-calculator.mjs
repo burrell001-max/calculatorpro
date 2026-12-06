@@ -102,10 +102,12 @@ export default {
   };
   var $ = function (id) { return document.getElementById(id); };
   var usd = function (n) {
+    if (window.CP && window.CP.formatMoney) return window.CP.formatMoney(n, 0);
     return new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(isFinite(n) ? n : 0);
   };
   var num = function (id) {
-    var v = parseFloat(String($(id).value).replace(/[$,]/g, ""));
+    var raw = String($(id).value);
+    var v = window.CP && window.CP.parseNumber ? window.CP.parseNumber(raw) : parseFloat(raw.replace(/[$,]/g, ""));
     return isFinite(v) && v > 0 ? v : 0;
   };
   function afford(income, debts, down, rate, termYears, taxPct, ins, hoa, dti) {

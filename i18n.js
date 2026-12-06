@@ -223,6 +223,74 @@
     });
   }
 
+  /* ---------- locale-aware numbers ----------
+     Numbers are read and written in the page language's convention:
+     "400.000" is 400000 in Spanish, "1.200,50" is 1200.5 in German, and
+     "1,200.50" stays 1200.5 in English. Arabic uses Latin digits so typed and
+     shown values match the input fields. */
+  var NUM_LOCALE = { en: "en-US", es: "es-ES", fr: "fr-FR", de: "de-DE", pt: "pt-BR", ar: "ar-EG-u-nu-latn" };
+  /* Separators are listed rather than read back from Intl: es-ES leaves
+     four-digit numbers ungrouped (1234,5), so probing with 1234.5 returns no
+     thousands separator at all. 1234567,5 would work, but a fixed table is
+     simpler to reason about and to test. */
+  var NUM_SEPARATORS = {
+    en: { group: ",", dec: "." },
+    es: { group: ".", dec: "," },
+    fr: { group: "\u202f", dec: "," },
+    de: { group: ".", dec: "," },
+    pt: { group: ".", dec: "," },
+    ar: { group: ",", dec: "." }
+  };
+  function numberLocale() { return NUM_LOCALE[LANG] || NUM_LOCALE.en; }
+  function separators() { return NUM_SEPARATORS[LANG] || NUM_SEPARATORS.en; }
+  function asciiDigits(s) {
+    return String(s)
+      .replace(/[\u0660-\u0669]/g, function (d) { return String(d.charCodeAt(0) - 0x0660); })
+      .replace(/[\u06f0-\u06f9]/g, function (d) { return String(d.charCodeAt(0) - 0x06f0); })
+      .replace(/\u066b/g, ".")
+      .replace(/\u066c/g, ",");
+  }
+  function parseNumber(raw) {
+    if (typeof raw === "number") return raw;
+    var s = asciiDigits(raw == null ? "" : raw).replace(/[^0-9.,\-]/g, "");
+    if (!s) return NaN;
+    var sign = s.charAt(0) === "-" ? -1 : 1;
+    s = s.split("-").join("");
+    if (!s) return NaN;
+    var sep = separators(), group = sep.group, dec = sep.dec;
+    var dots = (s.match(/\./g) || []).length, commas = (s.match(/,/g) || []).length;
+    if (dots && commas) {
+      var decimalChar = s.lastIndexOf(".") > s.lastIndexOf(",") ? "." : ",";
+      var groupChar = decimalChar === "." ? "," : ".";
+      s = s.split(groupChar).join("");
+      if (decimalChar === ",") s = s.split(",").join(".");
+    } else if (dots || commas) {
+      var c = dots ? "." : ",", count = dots || commas, parts = s.split(c), tail = parts[parts.length - 1];
+      var isGroup = count > 1 || (c === group && c !== dec && tail.length === 3);
+      if (isGroup) s = parts.join("");
+      else if (c === ",") s = parts.join(".");
+    }
+    var n = parseFloat(s);
+    return isFinite(n) ? sign * n : NaN;
+  }
+  function formatNumber(n, opts) {
+    var v = isFinite(n) ? n : 0;
+    try { return new Intl.NumberFormat(numberLocale(), opts || {}).format(v); }
+    catch (e) { return String(v); }
+  }
+  function formatMoney(n, digits) {
+    var d = digits === 0 ? 0 : 2, v = isFinite(n) ? n : 0;
+    try {
+      return new Intl.NumberFormat(numberLocale(), { style: "currency", currency: "USD", minimumFractionDigits: d, maximumFractionDigits: d }).format(v);
+    } catch (e) {
+      return (v < 0 ? "-" : "") + "$" + Math.abs(v).toFixed(d);
+    }
+  }
+  function formatPercent(n, digits) {
+    var d = typeof digits === "number" ? digits : 1;
+    return formatNumber(n, { minimumFractionDigits: d, maximumFractionDigits: d }) + "%";
+  }
+
   /* ---------- public API ---------- */
   window.CP = {
     lang: LANG,
@@ -230,6 +298,11 @@
     T: T,
     has: has,
     langUrl: langUrl,
+    locale: numberLocale,
+    parseNumber: parseNumber,
+    formatNumber: formatNumber,
+    formatMoney: formatMoney,
+    formatPercent: formatPercent,
     apply: function () { applyText(); applyArticle(); applyMeta(); }
   };
 
