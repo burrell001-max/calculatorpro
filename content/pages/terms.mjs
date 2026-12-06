@@ -13,7 +13,7 @@ export const ui = {
   "terms.h2Ip": "Content and intellectual property",
   "terms.pIp": "The page text, design and calculator code on this site belong to CalculatorPro unless stated otherwise. You may link to any page and quote short excerpts with attribution. Republishing whole pages or the calculator code requires written permission.",
   "terms.h2Ads": "Advertising",
-  "terms.pAds": "Some pages include advertising. Advertisers do not influence calculator results, formulas or editorial content, and an advertisement is not an endorsement of the advertised product.",
+  "terms.pAds": "No advertising is shown on the site today. If advertising is added to some pages later, advertisers will not influence calculator results, formulas or editorial content, and an advertisement is not an endorsement of the advertised product.",
   "terms.h2Third": "Third-party links",
   "terms.pThird": "Links to other websites are provided for reference. We do not control those sites and are not responsible for their content or practices.",
   "terms.h2Law": "Governing law",
@@ -50,7 +50,7 @@ export default {
         <h2 data-i18n="terms.h2Ip">Content and intellectual property</h2>
         <p data-i18n="terms.pIp">The page text, design and calculator code on this site belong to CalculatorPro unless stated otherwise. You may link to any page and quote short excerpts with attribution. Republishing whole pages or the calculator code requires written permission.</p>
         <h2 data-i18n="terms.h2Ads">Advertising</h2>
-        <p data-i18n="terms.pAds">Some pages include advertising. Advertisers do not influence calculator results, formulas or editorial content, and an advertisement is not an endorsement of the advertised product.</p>
+        <p data-i18n="terms.pAds">No advertising is shown on the site today. If advertising is added to some pages later, advertisers will not influence calculator results, formulas or editorial content, and an advertisement is not an endorsement of the advertised product.</p>
         <h2 data-i18n="terms.h2Third">Third-party links</h2>
         <p data-i18n="terms.pThird">Links to other websites are provided for reference. We do not control those sites and are not responsible for their content or practices.</p>
         <h2 data-i18n="terms.h2Law">Governing law</h2>

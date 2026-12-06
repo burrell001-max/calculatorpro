@@ -1,7 +1,7 @@
 /* Privacy policy: explicit about cookies, analytics, advertising consent,
    language storage and data rights. */
 export const ui = {
-  "privacy.updated": "Last updated: December 5, 2026",
+  "privacy.updated": "Last updated: December 6, 2026",
   "privacy.h2Calc": "Your calculations stay in your browser",
   "privacy.pCalc": "Everything you type into a calculator is processed on your device by JavaScript. We do not collect, transmit or store your numbers, and there is no account or login.",
   "privacy.h2Collect": "Information we do collect",
@@ -9,13 +9,13 @@ export const ui = {
   "privacy.h2Local": "Language preference",
   "privacy.pLocal": "The language you choose is saved in your browser's local storage under a single key so the site opens in that language next time. It never leaves your device, contains no personal data, and you can clear it at any time through your browser settings. Choosing a language also adds a ?lang= parameter to the page address.",
   "privacy.h2Cookies": "Cookies",
-  "privacy.pCookies": "CalculatorPro itself does not set tracking cookies. Third-party services described below may set their own cookies when they load, and those are controlled by their own policies and by the consent choice you make.",
-  "privacy.h2Ads": "Advertising and consent",
-  "privacy.pAds": "This site may show advertising to keep the calculators free. Advertising may be served by Google and its partners. Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this and other websites. Google's use of advertising cookies enables it and its partners to serve ads based on visits to this site and other sites on the internet. You can opt out of personalised advertising in Google's Ads Settings, or opt out of third-party vendor cookies at aboutads.info and youronlinechoices.eu. Where the law requires it, including in the EEA, the UK and Switzerland, a consent message is shown before any non-essential cookie is used, and you can change or withdraw that choice on any later visit.",
+  "privacy.pCookies": "CalculatorPro sets no cookies. The pages load no advertising, analytics or other third-party services, so nothing else sets or reads cookies while you use the site.",
+  "privacy.h2Ads": "Advertising",
+  "privacy.pAds": "No advertising is shown on CalculatorPro today, and no advertising or measurement script is loaded. That is also why you see no cookie banner: there is nothing non-essential to agree to. If advertising such as Google AdSense is added later, Google and its partners may use cookies to show ads based on earlier visits to this and other websites, you will be able to opt out of personalised advertising in Google's Ads Settings or at aboutads.info and youronlinechoices.eu, this page will be updated before the change goes live, and where the law requires it, including in the EEA, the UK and Switzerland, a consent message will ask for your choice before any non-essential cookie is used.",
   "privacy.h2Analytics": "Analytics",
   "privacy.pAnalytics": "We currently do not run an analytics or session-recording product. If aggregate analytics are added later, they will be configured to avoid advertising profiles, IP addresses will be truncated, and this page will be updated with the provider, the purpose and how to opt out before the change takes effect.",
   "privacy.h2Third": "Third parties",
-  "privacy.pThird": "The site is hosted on GitHub Pages. Advertising, if enabled, is delivered by Google AdSense and its approved partners. Links to other sites are provided for reference; their privacy practices are their own.",
+  "privacy.pThird": "The site is hosted on GitHub Pages, and links to other sites are provided for reference; their privacy practices are their own. No advertising network or other third-party service is embedded in the pages today.",
   "privacy.h2Children": "Children",
   "privacy.pChildren": "The site is not directed at children under 13, and we do not knowingly collect their personal information. If you believe a child has sent us personal data, contact us and we will delete it.",
   "privacy.h2Rights": "Your rights",
@@ -33,14 +33,14 @@ export default {
   file: "privacy.html",
   page: "privacy",
   title: "Privacy Policy | CalculatorPro",
-  desc: "How CalculatorPro handles your data: calculations stay in the browser, language preferences are local, and cookies, analytics and advertising consent are explained.",
+  desc: "How CalculatorPro handles your data: calculations stay in the browser, your language choice stays on your device, and the site sets no cookies and loads no advertising or analytics.",
   h1: "Privacy Policy",
   crumbs: [["Home", "index.html"], ["Privacy Policy", null]],
   nav: "none",
   group: "guides",
   ads: { sidebar: false },
   body: `<div class="txt">
-        <p data-i18n="privacy.updated">Last updated: December 5, 2026</p>
+        <p data-i18n="privacy.updated">Last updated: December 6, 2026</p>
         <h2 data-i18n="privacy.h2Calc">Your calculations stay in your browser</h2>
         <p data-i18n="privacy.pCalc">Everything you type into a calculator is processed on your device by JavaScript. We do not collect, transmit or store your numbers, and there is no account or login.</p>
         <h2 data-i18n="privacy.h2Collect">Information we do collect</h2>
@@ -48,13 +48,13 @@ export default {
         <h2 data-i18n="privacy.h2Local">Language preference</h2>
         <p data-i18n="privacy.pLocal">The language you choose is saved in your browser's local storage under a single key so the site opens in that language next time. It never leaves your device, contains no personal data, and you can clear it at any time through your browser settings. Choosing a language also adds a ?lang= parameter to the page address.</p>
         <h2 data-i18n="privacy.h2Cookies">Cookies</h2>
-        <p data-i18n="privacy.pCookies">CalculatorPro itself does not set tracking cookies. Third-party services described below may set their own cookies when they load, and those are controlled by their own policies and by the consent choice you make.</p>
-        <h2 data-i18n="privacy.h2Ads">Advertising and consent</h2>
-        <p data-i18n="privacy.pAds">This site may show advertising to keep the calculators free. Advertising may be served by Google and its partners. Third-party vendors, including Google, use cookies to serve ads based on a user's prior visits to this and other websites. Google's use of advertising cookies enables it and its partners to serve ads based on visits to this site and other sites on the internet. You can opt out of personalised advertising in Google's Ads Settings, or opt out of third-party vendor cookies at aboutads.info and youronlinechoices.eu. Where the law requires it, including in the EEA, the UK and Switzerland, a consent message is shown before any non-essential cookie is used, and you can change or withdraw that choice on any later visit.</p>
+        <p data-i18n="privacy.pCookies">CalculatorPro sets no cookies. The pages load no advertising, analytics or other third-party services, so nothing else sets or reads cookies while you use the site.</p>
+        <h2 data-i18n="privacy.h2Ads">Advertising</h2>
+        <p data-i18n="privacy.pAds">No advertising is shown on CalculatorPro today, and no advertising or measurement script is loaded. That is also why you see no cookie banner: there is nothing non-essential to agree to. If advertising such as Google AdSense is added later, Google and its partners may use cookies to show ads based on earlier visits to this and other websites, you will be able to opt out of personalised advertising in Google's Ads Settings or at aboutads.info and youronlinechoices.eu, this page will be updated before the change goes live, and where the law requires it, including in the EEA, the UK and Switzerland, a consent message will ask for your choice before any non-essential cookie is used.</p>
         <h2 data-i18n="privacy.h2Analytics">Analytics</h2>
         <p data-i18n="privacy.pAnalytics">We currently do not run an analytics or session-recording product. If aggregate analytics are added later, they will be configured to avoid advertising profiles, IP addresses will be truncated, and this page will be updated with the provider, the purpose and how to opt out before the change takes effect.</p>
         <h2 data-i18n="privacy.h2Third">Third parties</h2>
-        <p data-i18n="privacy.pThird">The site is hosted on GitHub Pages. Advertising, if enabled, is delivered by Google AdSense and its approved partners. Links to other sites are provided for reference; their privacy practices are their own.</p>
+        <p data-i18n="privacy.pThird">The site is hosted on GitHub Pages, and links to other sites are provided for reference; their privacy practices are their own. No advertising network or other third-party service is embedded in the pages today.</p>
         <h2 data-i18n="privacy.h2Children">Children</h2>
         <p data-i18n="privacy.pChildren">The site is not directed at children under 13, and we do not knowingly collect their personal information. If you believe a child has sent us personal data, contact us and we will delete it.</p>
         <h2 data-i18n="privacy.h2Rights">Your rights</h2>
