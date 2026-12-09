@@ -511,6 +511,8 @@ ${page.headExtra || ""}
     <script id="ld" type="application/ld+json">
 ${ldGraph(page, lang, meta, crumbList)}
     </script>
+<script data-goatcounter="https://calculatorpro.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
 </head>
 <body data-page="${page.page}"${page.article ? ` data-article="${page.article}"` : ""}>
 ${header(active, lang, page.file)}
@@ -841,6 +843,8 @@ ul.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:re
 ul.grid a{display:block;padding:11px 13px;border:1px solid #cfd8e3;border-radius:4px;text-decoration:none;color:#123}
 ul.grid a:hover,ul.grid a:focus-visible{background:#eef3fa;border-color:#0b6aa8}
 </style>
+<script data-goatcounter="https://calculatorpro.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
 </head>
 <body>
 <header class="top"><div class="w"><a class="logo" data-p="index.html" href="${SITE}index.html">Calculator<span>Pro</span></a></div></header>
