@@ -511,6 +511,7 @@ ${page.headExtra || ""}
     <script id="ld" type="application/ld+json">
 ${ldGraph(page, lang, meta, crumbList)}
     </script>
+<script>window.goatcounter = { path: function (p) { return p.split("?")[0].split("#")[0] } };</script>
 <script data-goatcounter="https://calculatorpro.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 </head>
@@ -539,13 +540,6 @@ ${inner}
 <script src="${up(lang)}${I18N_VER}" defer></script>
 ${page.scriptSrc ? `<script src="${up(lang)}${page.scriptSrc}" defer></script>` : ""}
 ${page.script ? `<script>\n${page.script}\n</script>` : ""}
-<!-- GoatCounter: cookieless pageview counts, no personal data stored.
-     count.js sends location.pathname + location.search by default. Each
-     language is its own page (/de/privacy.html), and the query string is
-     dropped so tracking parameters such as ?utm_source or ?fbclid do not
-     invent extra pages. -->
-<script>window.goatcounter = { path: function (p) { return p.split("?")[0].split("#")[0] } };</script>
-<script data-goatcounter="https://yesno.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
 `;
@@ -843,6 +837,7 @@ ul.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:re
 ul.grid a{display:block;padding:11px 13px;border:1px solid #cfd8e3;border-radius:4px;text-decoration:none;color:#123}
 ul.grid a:hover,ul.grid a:focus-visible{background:#eef3fa;border-color:#0b6aa8}
 </style>
+<script>window.goatcounter = { path: function (p) { return p.split("?")[0].split("#")[0] } };</script>
 <script data-goatcounter="https://calculatorpro.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
 </head>
