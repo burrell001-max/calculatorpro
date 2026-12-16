@@ -488,6 +488,12 @@ ${bodyTop}
   const html = `<!DOCTYPE html>
 <html lang="${lang}" dir="${RTL.indexOf(lang) > -1 ? "rtl" : "ltr"}">
 <head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5ZXCK26G"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(meta.title)}</title>
@@ -513,7 +519,9 @@ ${ldGraph(page, lang, meta, crumbList)}
     </script>
 <script>window.goatcounter = { path: function (p) { return p.split("?")[0].split("#")[0] } };</script>
 <script data-goatcounter="https://calculatorpro.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
+        async src="https://gc.zgo.at/count.js"></script>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5783852883880667"
+     crossorigin="anonymous"></script>
 </head>
 <body data-page="${page.page}"${page.article ? ` data-article="${page.article}"` : ""}>
 ${header(active, lang, page.file)}
@@ -814,6 +822,12 @@ function notFoundHtml() {
   return `<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5ZXCK26G"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(uiText("en", "notfound.h1"))} | CalculatorPro</title>
@@ -839,7 +853,7 @@ ul.grid a:hover,ul.grid a:focus-visible{background:#eef3fa;border-color:#0b6aa8}
 </style>
 <script>window.goatcounter = { path: function (p) { return p.split("?")[0].split("#")[0] } };</script>
 <script data-goatcounter="https://calculatorpro.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
+        async src="https://gc.zgo.at/count.js"></script>
 </head>
 <body>
 <header class="top"><div class="w"><a class="logo" data-p="index.html" href="${SITE}index.html">Calculator<span>Pro</span></a></div></header>

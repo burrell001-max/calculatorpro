@@ -31,8 +31,9 @@ console.log(`en: ${enKeys.length} UI strings, ${Object.keys(en.meta || {}).lengt
 /* 1. markup coverage */
 /* 404.html is one generated file that answers a missing address in every
    language, chosen in the browser from the requested path, so it has no
-   per-language twin to compare with. */
-const htmlFiles = fs.readdirSync(ROOT).filter((f) => f.endsWith(".html") && f !== "404.html");
+   per-language twin to compare with. Google Search Console verification files
+   also end in .html but hold only a plain-text token, not a public page. */
+const htmlFiles = fs.readdirSync(ROOT).filter((f) => f.endsWith(".html") && f !== "404.html" && !/^google[0-9a-f]+\.html$/i.test(f));
 const used = new Set();
 for (const f of htmlFiles) {
   const html = fs.readFileSync(path.join(ROOT, f), "utf8");

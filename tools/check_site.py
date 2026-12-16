@@ -4,9 +4,10 @@
     python tools/check_site.py
 
 A page fails if it has no GoatCounter tag, more than one tag, a tag for an
-account other than calculatorpro, a tag outside <head>, or no query-string
-filter line (the line that keeps ?utm_source out of the counts). The script
-prints every problem and exits non-zero when it finds one.
+account other than calculatorpro, a tag outside <head>, a loader that is not
+https://gc.zgo.at/count.js, or no query-string filter line (the line that keeps
+?utm_source out of the counts). The script prints every problem and exits
+non-zero when it finds one.
 """
 
 import os
@@ -17,6 +18,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ACCOUNT = 'https://calculatorpro.goatcounter.com/count'
 # tools/fixtures and node_modules hold HTML that is not published.
 SKIP_DIRS = {'.git', 'node_modules', 'tools'}
+# Google Search Console verification files end in .html but hold only a
+# plain-text token, not a public page.
+VERIFY_FILE = re.compile(r'^google[0-9a-f]+\.html$', re.I)
+LOADER = 'https://gc.zgo.at/count.js'
 # A tag counts if it carries data-goatcounter or loads the GoatCounter script,
 # so a second copy of count.js cannot slip through.
 TAG = re.compile(r'<script\b[^>]*data-goatcounter=[^>]*>|<script\b[^>]*gc\.zgo\.at/count\.js[^>]*>', re.I)
@@ -31,7 +36,7 @@ def pages():
     for folder, dirs, files in os.walk(ROOT):
         dirs[:] = [d for d in dirs if d not in SKIP_DIRS]
         for name in sorted(files):
-            if name.endswith('.html'):
+            if name.endswith('.html') and not VERIFY_FILE.match(name):
                 yield os.path.join(folder, name)
 
 
@@ -68,6 +73,8 @@ def check_analytics():
         elif found.group(1) != ACCOUNT:
             problems.append('%s: GoatCounter account is %s (expected %s)'
                             % (name, found.group(1), ACCOUNT))
+        if not re.search(r'src\s*=\s*"' + re.escape(LOADER) + r'"', tag.group(0), re.I):
+            problems.append('%s: GoatCounter loader is not %s' % (name, LOADER))
         if not start.end() <= tag.start() < end.start():
             line = source.count('\n', 0, tag.start()) + 1
             problems.append('%s: GoatCounter tag is outside <head> (line %d)'

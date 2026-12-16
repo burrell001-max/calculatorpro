@@ -108,7 +108,34 @@ To go live:
    publisher content" warnings: the calculator pages have the most original
    content, the hub and legal pages intentionally carry fewer units.
 
-## 5. Rebuild and publish
+## 5. GoatCounter
+
+Pageviews are counted by GoatCounter for the `calculatorpro` account. The tag
+is written once per page by `tools/build.mjs` in the shared `<head>` block, so
+every generated page (English, the five translated folders and `404.html`) gets
+one copy:
+
+```html
+<script data-goatcounter="https://calculatorpro.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
+```
+
+The query-string filter line above it keeps `?utm_source` and similar
+parameters out of the counts. The script is async and adds no markup or styles,
+so it does not move the layout. It sits alongside the GTM and AdSense tags and
+leaves them unchanged; the site has no service worker.
+
+To verify the tags after a build:
+
+```
+python tools/check_site.py
+```
+
+The check fails if any page has zero or more than one tag, uses another
+account, moves the tag out of `<head>`, drops the filter line, or loads
+`count.js` over anything other than `https://gc.zgo.at/count.js`.
+
+## 6. Rebuild and publish
 
 ```
 node tools/build.mjs
