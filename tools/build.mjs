@@ -233,14 +233,29 @@ ${LANGS.map((l) => `            <li role="none"><a role="option" aria-selected="
 </header>`;
 }
 
+/* Adsterra 300x250 banner. One instance per page, inside the reserved
+   .ad-rectangle box so the slot keeps its space before the unit loads. */
+const ADSTERRA_300X250 = `<script>
+  atOptions = {
+    'key' : '12b86b83d67cc2ff38832c9a521314b0',
+    'format' : 'iframe',
+    'height' : 250,
+    'width' : 300,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bicea.org/22/12b86b83d67cc2ff38832c9a521314b0"></script>`;
+
 function sidebar(groupId, withAd, lang) {
   const g = groups.filter((x) => x.id === groupId)[0] || groups[0];
   const links = g.items.slice(0, 12).map((it) =>
     `        <a href="${it.href}" data-i18n="${it.key}">${esc(it.label)}</a>`).join("\n");
   const ad = withAd
     ? `    <div class="ad" aria-label="${esc(uiText(lang, "ad.label"))}">
-      <!-- AdSense: paste the ad unit here. The 300x250 box is reserved so layout does not shift. -->
-      <div class="ad-slot ad-rectangle"><span data-i18n="ad.label">Advertisement</span></div>
+      <span class="ad-label" data-i18n="ad.label">Advertisement</span>
+      <div class="ad-slot ad-rectangle">
+${ADSTERRA_300X250}
+      </div>
     </div>`
     : "";
   return `<aside class="side">
@@ -276,8 +291,8 @@ function localizeCrumbs(list, lang, post) {
 
 function leaderboard(lang) {
   return `<div class="ad" aria-label="${esc(uiText(lang, "ad.label"))}">
-      <!-- AdSense: paste the responsive/728x90 ad unit inside this fixed-height slot. -->
-      <div class="ad-slot ad-leaderboard"><span data-i18n="ad.label">Advertisement</span></div>
+      <span class="ad-label" data-i18n="ad.label">Advertisement</span>
+      <div class="ad-slot ad-leaderboard"></div>
     </div>`;
 }
 

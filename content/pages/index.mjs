@@ -364,8 +364,8 @@ export default {
       </div>
 
       <div class="ad" aria-label="Advertisement">
-        <!-- AdSense: paste the ad unit here; the slot height is reserved to avoid layout shift. -->
-        <div class="ad-slot ad-leaderboard"><span data-i18n="ad.label">Advertisement</span></div>
+        <span class="ad-label" data-i18n="ad.label">Advertisement</span>
+        <div class="ad-slot ad-leaderboard"></div>
       </div>
 
       <div class="txt">
