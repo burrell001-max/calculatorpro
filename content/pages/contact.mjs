@@ -134,7 +134,7 @@ export default {
   script,
   jsonld: [{
     "@type": "ContactPage",
-    "@id": "https://burrell001-max.github.io/calculatorpro/contact.html#contact",
+    "@id": "https://calculatorpro.blog/contact.html#contact",
     name: "Contact CalculatorPro",
     description: "Contact form and email address for questions, corrections and privacy requests.",
     inLanguage: "en"

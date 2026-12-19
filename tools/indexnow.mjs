@@ -16,7 +16,7 @@
    INDEXNOW_KEY in tools/build.mjs and rebuilding is all a rotation needs.
 
    Environment (set by the workflow):
-     SITE_URL              site root, default https://burrell001-max.github.io/calculatorpro/
+     SITE_URL              site root, default https://calculatorpro.blog/
      GITHUB_EVENT_BEFORE   commit before the push; empty or all zeros means
                            "submit every sitemap URL" (first push, manual run)
      GITHUB_SHA            commit to publish, default HEAD
@@ -28,7 +28,7 @@ import { execFileSync } from "node:child_process";
 import { LANGS } from "../content/calculators.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
-const SITE = (process.env.SITE_URL || "https://burrell001-max.github.io/calculatorpro/").replace(/\/+$/, "/");
+const SITE = (process.env.SITE_URL || "https://calculatorpro.blog/").replace(/\/+$/, "/");
 const ORIGIN = new URL(SITE).origin;
 const HOST = new URL(SITE).host;
 const ENDPOINT = "https://api.indexnow.org/indexnow";

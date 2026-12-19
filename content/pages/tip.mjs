@@ -88,9 +88,9 @@ export default {
   script,
   jsonld: [{
     "@type": "WebApplication",
-    "@id": "https://burrell001-max.github.io/calculatorpro/tip.html#app",
+    "@id": "https://calculatorpro.blog/tip.html#app",
     name: "Tip Calculator",
-    url: "https://burrell001-max.github.io/calculatorpro/tip.html",
+    url: "https://calculatorpro.blog/tip.html",
     applicationCategory: "UtilitiesApplication",
     operatingSystem: "Any",
     isAccessibleForFree: true,

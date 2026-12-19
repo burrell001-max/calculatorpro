@@ -40,7 +40,7 @@ import { PAGE_SOURCES, REVIEWED } from "../content/sources.mjs";
 import { blogIndexMeta, sitemapMeta } from "../content/meta.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
-const SITE = "https://burrell001-max.github.io/calculatorpro/";
+const SITE = "https://calculatorpro.blog/";
 const TODAY = "2026-12-06";
 const INDEXNOW_KEY = "c4a1f7b93e2d48b6a05c9f31d7e62b84";
 const AUTHOR = "CalculatorPro Editorial Team";

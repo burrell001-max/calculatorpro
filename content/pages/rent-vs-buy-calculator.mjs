@@ -38,7 +38,7 @@ export const ui = {
   "rentbuy.a3": "No. Buying builds equity slowly at first because most early payments are interest. A renter who invests the difference can end up ahead, which is why the invested-savings comparison matters."
 };
 
-const PAGE_URL = "https://burrell001-max.github.io/calculatorpro/rent-vs-buy-calculator.html";
+const PAGE_URL = "https://calculatorpro.blog/rent-vs-buy-calculator.html";
 
 export default {
   file: "rent-vs-buy-calculator.html",

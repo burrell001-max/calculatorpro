@@ -65,7 +65,7 @@ export default {
       </div>`,
   jsonld: [{
     "@type": "AboutPage",
-    "@id": "https://burrell001-max.github.io/calculatorpro/about.html#about",
+    "@id": "https://calculatorpro.blog/about.html#about",
     name: "About CalculatorPro",
     description: "Who runs CalculatorPro, how the calculators are built and how the numbers are checked.",
     inLanguage: "en"

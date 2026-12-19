@@ -106,9 +106,9 @@ export default {
   script,
   jsonld: [{
     "@type": "WebApplication",
-    "@id": "https://burrell001-max.github.io/calculatorpro/math-calculator.html#app",
+    "@id": "https://calculatorpro.blog/math-calculator.html#app",
     name: "Basic Calculator",
-    url: "https://burrell001-max.github.io/calculatorpro/math-calculator.html",
+    url: "https://calculatorpro.blog/math-calculator.html",
     applicationCategory: "UtilitiesApplication",
     operatingSystem: "Any",
     isAccessibleForFree: true,

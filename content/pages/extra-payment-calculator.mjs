@@ -30,7 +30,7 @@ export const ui = {
   "extra.a3": "Not necessarily. Compare the interest you save with the return you could earn elsewhere, and check whether your loan has a prepayment penalty. Keep an emergency fund first."
 };
 
-const PAGE_URL = "https://burrell001-max.github.io/calculatorpro/extra-payment-calculator.html";
+const PAGE_URL = "https://calculatorpro.blog/extra-payment-calculator.html";
 
 export default {
   file: "extra-payment-calculator.html",

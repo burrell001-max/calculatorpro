@@ -27,7 +27,7 @@ sent from the page itself.
 
 ## 2. Google Search Console
 
-1. Add the property `https://burrell001-max.github.io/calculatorpro/`
+1. Add the property `https://calculatorpro.blog/`
    (URL-prefix property; the repository path means the domain property will not
    cover it).
 2. Verify with the HTML file method: download the verification file from Search
@@ -51,7 +51,7 @@ sent from the page itself.
    publishing changes, notify Bing (and any IndexNow partner) with:
 
    ```
-   curl "https://api.indexnow.org/indexnow?url=https://burrell001-max.github.io/calculatorpro/index.html&key=c4a1f7b93e2d48b6a05c9f31d7e62b84&keyLocation=https://burrell001-max.github.io/calculatorpro/c4a1f7b93e2d48b6a05c9f31d7e62b84.txt"
+   curl "https://api.indexnow.org/indexnow?url=https://calculatorpro.blog/index.html&key=c4a1f7b93e2d48b6a05c9f31d7e62b84&keyLocation=https://calculatorpro.blog/c4a1f7b93e2d48b6a05c9f31d7e62b84.txt"
    ```
 
    For several URLs at once, POST JSON:
@@ -59,10 +59,10 @@ sent from the page itself.
    ```
    curl -X POST https://api.indexnow.org/indexnow \
      -H "Content-Type: application/json; charset=utf-8" \
-     -d '{"host":"burrell001-max.github.io","key":"c4a1f7b93e2d48b6a05c9f31d7e62b84",
-          "keyLocation":"https://burrell001-max.github.io/calculatorpro/c4a1f7b93e2d48b6a05c9f31d7e62b84.txt",
-          "urlList":["https://burrell001-max.github.io/calculatorpro/index.html",
-                     "https://burrell001-max.github.io/calculatorpro/blog.html"]}'
+     -d '{"host":"calculatorpro.blog","key":"c4a1f7b93e2d48b6a05c9f31d7e62b84",
+          "keyLocation":"https://calculatorpro.blog/c4a1f7b93e2d48b6a05c9f31d7e62b84.txt",
+          "urlList":["https://calculatorpro.blog/index.html",
+                     "https://calculatorpro.blog/blog.html"]}'
    ```
 
    You do not normally need to run those by hand. `.github/workflows/indexnow.yml`

@@ -31,7 +31,7 @@ export const ui = {
   "dti.a3": "Yes. Closing an account or paying a balance to zero can lower the minimum payment counted in the ratio. Ask the lender to exclude debts that will be paid off at closing."
 };
 
-const PAGE_URL = "https://burrell001-max.github.io/calculatorpro/dti-calculator.html";
+const PAGE_URL = "https://calculatorpro.blog/dti-calculator.html";
 
 export default {
   file: "dti-calculator.html",

@@ -1,7 +1,7 @@
 # CalculatorPro
 
 Static calculator site published with GitHub Pages at
-<https://burrell001-max.github.io/calculatorpro/>.
+<https://calculatorpro.blog/>.
 
 Plain HTML, CSS and JavaScript. No framework, no bundle step, no runtime
 dependencies. Everything runs in the visitor's browser.

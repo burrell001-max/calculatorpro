@@ -529,9 +529,9 @@ export default {
   script,
   jsonld: [{
     "@type": "WebApplication",
-    "@id": "https://burrell001-max.github.io/calculatorpro/calc.html#app",
+    "@id": "https://calculatorpro.blog/calc.html#app",
     name: "CalculatorPro online calculators",
-    url: "https://burrell001-max.github.io/calculatorpro/calc.html",
+    url: "https://calculatorpro.blog/calc.html",
     applicationCategory: "FinanceApplication",
     operatingSystem: "Any",
     isAccessibleForFree: true,

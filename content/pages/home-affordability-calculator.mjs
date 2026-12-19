@@ -30,7 +30,7 @@ export const ui = {
   "afford.a3": "Closing costs, moving costs, mortgage insurance if your down payment is small, and ongoing maintenance. Budget for those separately."
 };
 
-const PAGE_URL = "https://burrell001-max.github.io/calculatorpro/home-affordability-calculator.html";
+const PAGE_URL = "https://calculatorpro.blog/home-affordability-calculator.html";
 
 export default {
   file: "home-affordability-calculator.html",

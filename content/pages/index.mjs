@@ -396,9 +396,9 @@ export default {
   jsonld: [
     {
       "@type": "WebApplication",
-      "@id": "https://burrell001-max.github.io/calculatorpro/index.html#app",
+      "@id": "https://calculatorpro.blog/index.html#app",
       name: "Mortgage Calculator",
-      url: "https://burrell001-max.github.io/calculatorpro/index.html",
+      url: "https://calculatorpro.blog/index.html",
       applicationCategory: "FinanceApplication",
       operatingSystem: "Any",
       browserRequirements: "Requires JavaScript",
@@ -408,7 +408,7 @@ export default {
     },
     {
       "@type": "FAQPage",
-      "@id": "https://burrell001-max.github.io/calculatorpro/index.html#faq",
+      "@id": "https://calculatorpro.blog/index.html#faq",
       mainEntity: [
         {
           "@type": "Question",

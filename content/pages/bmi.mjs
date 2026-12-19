@@ -205,9 +205,9 @@ export default {
   script,
   jsonld: [{
     "@type": "WebApplication",
-    "@id": "https://burrell001-max.github.io/calculatorpro/bmi.html#app",
+    "@id": "https://calculatorpro.blog/bmi.html#app",
     name: "BMI Calculator",
-    url: "https://burrell001-max.github.io/calculatorpro/bmi.html",
+    url: "https://calculatorpro.blog/bmi.html",
     applicationCategory: "HealthApplication",
     operatingSystem: "Any",
     isAccessibleForFree: true,
