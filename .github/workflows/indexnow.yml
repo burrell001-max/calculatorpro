@@ -43,7 +43,7 @@ jobs:
       - name: Submit the changed pages to IndexNow
         run: node tools/indexnow.mjs
         env:
-          SITE_URL: https://burrell001-max.github.io/calculatorpro/
+          SITE_URL: https://calculatorpro.blog/
           GITHUB_EVENT_BEFORE: ${{ github.event.before }}
           GITHUB_SHA: ${{ github.sha }}
           DRY_RUN: ${{ github.event.inputs.dry_run }}
