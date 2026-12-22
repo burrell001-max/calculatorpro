@@ -48,7 +48,6 @@ window.I18N = {
     "about.pMethod": "Cada calculadora é JavaScript simples que roda no seu navegador. A página explica a fórmula e as premissas adotadas, e os valores padrão são realistas para que o resultado faça sentido antes de qualquer alteração. Quando um cálculo depende de uma regra prática, a página avisa.",
     "about.pPrivacy": "Não pedimos conta, nome ou e-mail para usar uma calculadora. Os números que você digita ficam no seu navegador e nunca são enviados para nós. Veja a política de privacidade para os detalhes, inclusive sobre publicidade e preferência de idioma.",
     "about.pStandards": "Os guias são escritos para o site, têm data e não trazem estatísticas inventadas. Os exemplos são identificados como ilustrativos. Se um leitor relata um número errado, reproduzimos o caso com os mesmos dados, comparamos com a fórmula publicada e corrigimos a página ou explicamos a premissa.",
-    "ad.label": "Publicidade",
     "afford.a1": "Não necessariamente. O valor máximo deixa pouca folga para reparos, aumento do seguro ou mudança de renda. Muitos compradores escolhem uma parcela que continue confortável com um índice menor.",
     "afford.a2": "Não diretamente, porque o índice compara a renda com as parcelas mensais. Uma entrada maior reduz o empréstimo e a parcela, o que por sua vez permite um preço maior com o mesmo índice.",
     "afford.a3": "Custos de fechamento, mudança, seguro hipotecário quando a entrada é pequena e manutenção contínua. Reserve esses valores separadamente.",

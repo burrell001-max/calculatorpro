@@ -29,8 +29,6 @@ export const ui = {
   "common.home": "Home",
   "common.aboutCalc": "About this calculator",
 
-  "ad.label": "Advertisement",
-
   "blog.lead": "Short, practical guides to the numbers behind your money and your health. Each one links to the calculator that does the arithmetic for you.",
   "blog.readMore": "Read the guide",
   "blog.related": "Related guides",

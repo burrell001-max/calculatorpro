@@ -121,11 +121,8 @@ directory and its sitemap), and run `node tools/check-i18n.mjs`.
 
 ## Advertising
 
-Ad spaces are reserved, fixed-size slots (`.ad-slot` with `.ad-leaderboard`
-728×90, `.ad-rectangle` 300×250, `.ad-halfpage` 300×600) so ads cannot shift the
-layout. Paste the AdSense unit inside the slot markup — the comment in each
-slot marks the place. Slots never sit inside the header, next to the primary
-navigation or directly under a Calculate button.
+The site loads no third-party advertising. Google AdSense and Google Tag Manager
+stay in the page head, and no in-page ad slot markup is generated.
 
 ## Indexing
 

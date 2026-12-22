@@ -28,7 +28,6 @@ window.I18N = {
     "about.pMethod": "Each calculator is plain JavaScript that runs in your browser. A page explains the formula and the assumptions behind it, and the defaults are ordinary, realistic values so the result makes sense before you change anything. Where a calculation relies on a rule of thumb, the page says so.",
     "about.pPrivacy": "We do not ask for an account, a name or an email address to use a calculator. The numbers you type stay in your browser and are never sent to us. Read the privacy policy for the details, including how advertising and language preferences are handled.",
     "about.pStandards": "Guides are written for the site, dated, and kept free of invented statistics. Examples are labelled as illustrations. If a reader reports a wrong number, we reproduce it with the same inputs, compare it with the published formula, and correct the page or explain the assumption.",
-    "ad.label": "Advertisement",
     "afford.a1": "Not necessarily. The maximum leaves little slack for repairs, insurance increases or a change in income. Many buyers choose a payment that stays comfortable at a lower ratio.",
     "afford.a2": "Not directly, because the ratio compares income with monthly payments. A larger down payment lowers the loan and the monthly payment, which in turn allows a higher price at the same ratio.",
     "afford.a3": "Closing costs, moving costs, mortgage insurance if your down payment is small, and ongoing maintenance. Budget for those separately.",

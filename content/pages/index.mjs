@@ -363,11 +363,6 @@ export default {
         <a class="tool" href="bmi.html"><b data-i18n="index.cardBmi">BMI Calculator</b><span data-i18n="index.cardBmiD">A quick health screening number</span></a>
       </div>
 
-      <div class="ad" aria-label="Advertisement">
-        <span class="ad-label" data-i18n="ad.label">Advertisement</span>
-        <div class="ad-slot ad-leaderboard"></div>
-      </div>
-
       <div class="txt">
         <h2 data-i18n="index.h2About">About this calculator</h2>
         <p data-i18n="index.pAbout">This calculator estimates your monthly mortgage payment and the other costs of owning a home, such as property tax, insurance, PMI, HOA dues and upkeep. You can also add an extra monthly payment to see how much sooner the loan is paid off. It is designed for fixed-rate loans in the United States.</p>

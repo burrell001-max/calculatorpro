@@ -233,37 +233,15 @@ ${LANGS.map((l) => `            <li role="none"><a role="option" aria-selected="
 </header>`;
 }
 
-/* Adsterra 300x250 banner. One instance per page, inside the reserved
-   .ad-rectangle box so the slot keeps its space before the unit loads. */
-const ADSTERRA_300X250 = `<script>
-  atOptions = {
-    'key' : '12b86b83d67cc2ff38832c9a521314b0',
-    'format' : 'iframe',
-    'height' : 250,
-    'width' : 300,
-    'params' : {}
-  };
-</script>
-<script data-cfasync="false" src="https://bicea.org/22/12b86b83d67cc2ff38832c9a521314b0"></script>`;
-
-function sidebar(groupId, withAd, lang) {
+function sidebar(groupId, lang) {
   const g = groups.filter((x) => x.id === groupId)[0] || groups[0];
   const links = g.items.slice(0, 12).map((it) =>
     `        <a href="${it.href}" data-i18n="${it.key}">${esc(it.label)}</a>`).join("\n");
-  const ad = withAd
-    ? `    <div class="ad" aria-label="${esc(uiText(lang, "ad.label"))}">
-      <span class="ad-label" data-i18n="ad.label">Advertisement</span>
-      <div class="ad-slot ad-rectangle">
-${ADSTERRA_300X250}
-      </div>
-    </div>`
-    : "";
   return `<aside class="side">
       <h3 data-i18n="${g.labelKey}">${esc(g.label)}</h3>
       <div class="sidelist">
 ${links}
       </div>
-${ad}
     </aside>`;
 }
 
@@ -287,13 +265,6 @@ function localizeCrumbs(list, lang, post) {
     const key = EN_TO_KEY[c[0]];
     return [key ? uiText(lang, key) : c[0], c[1]];
   });
-}
-
-function leaderboard(lang) {
-  return `<div class="ad" aria-label="${esc(uiText(lang, "ad.label"))}">
-      <span class="ad-label" data-i18n="ad.label">Advertisement</span>
-      <div class="ad-slot ad-leaderboard"></div>
-    </div>`;
 }
 
 function ldGraph(page, lang, meta, crumbList) {
@@ -477,22 +448,19 @@ function bodyFor(page, lang) {
 /* ---------------- render ---------------- */
 function render(page, lang) {
   const active = page.nav || "none";
-  const ads = page.ads || {};
   const meta = pageMeta(page, lang);
   const crumbList = localizeCrumbs(page.crumbs, lang, page._post);
   const bodyTop = bodyFor(page, lang);
   const side = page.noSidebar ? "" : `<div class="cols">
     <main id="main">
-${ads.leaderboard ? leaderboard(lang) : ""}
 ${bodyTop}
     </main>
-${sidebar(page.group || "fin", ads.sidebar !== false, lang)}
+${sidebar(page.group || "fin", lang)}
   </div>`;
   const inner = page.noLayout
     ? bodyTop
     : page.noSidebar
     ? `<div class="cols"><main id="main">
-${ads.leaderboard ? leaderboard(lang) : ""}
 ${bodyTop}
     </main></div>`
     : side;
