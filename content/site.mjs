@@ -15,7 +15,7 @@
        node tools/make-en-dict.mjs && node tools/build.mjs
    ===================================================================== */
 
-export const CONTACT_EMAIL = "";
+export const CONTACT_EMAIL = "info@calculatorpro.blog";
 
 /* Shown on the pages while CONTACT_EMAIL is empty. Not translated on
    purpose: it is a build-time placeholder, not published copy. */

@@ -30,9 +30,9 @@
     <meta name="twitter:description" content="Contacta con el equipo de CalculatorPro por una calculadora, una corrección, un error o una solicitud de privacidad. Respondemos en dos días hábiles.">
     <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23003366'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='%2366cc33' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
-    <link rel="stylesheet" href="../style.css?v=8711238ae9">
+    <link rel="stylesheet" href="../style.css?v=bd830724fb">
 
-    <script src="../i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:f485ba6083,calc-es:50e4531479,fr:19ff6bb28b,calc-fr:225d9d17bf,de:4c9de6785e,calc-de:f1d6da8326,pt:ca95d0d979,calc-pt:9400c2c8b2,ar:04062d6e9e,calc-ar:1cde6eace0"></script>
+    <script src="../i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:03718955de,calc-es:50e4531479,fr:2256f7f567,calc-fr:225d9d17bf,de:8f92e7ea1d,calc-de:f1d6da8326,pt:29b50b5d24,calc-pt:9400c2c8b2,ar:3e2c172c85,calc-ar:1cde6eace0"></script>
     <script id="ld" type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -182,9 +182,8 @@
   <div class="hd"><h1 data-i18n="h1.contact">Contacto</h1></div>
 <div class="cols">
     <main id="main">
-
 <p data-i18n="contact.lead">¿Dudas sobre una calculadora, una corrección o una propuesta de colaboración? Envía un mensaje y responderemos en un plazo de dos días hábiles.</p>
-      <p class="note" role="note"><strong>Placeholder:</strong> the site's contact email has not been set, so this form cannot send yet. Set <code>CONTACT_EMAIL</code> in <code>content/site.mjs</code> and rebuild to enable it.</p>
+      
       <h2 data-i18n="contact.formTitle">Envíanos un mensaje</h2>
       <form class="form" id="contactform" novalidate>
         <div class="row">
@@ -215,12 +214,12 @@
         </div>
         <div class="status" id="cstatus" role="status" aria-live="polite"></div>
         <div class="btns">
-          <button class="go" type="submit" disabled data-i18n="contact.send">Abrir el correo y enviar</button>
+          <button class="go" type="submit" data-i18n="contact.send">Abrir el correo y enviar</button>
           <button class="clr" type="reset" data-i18n="contact.reset">Borrar</button>
         </div>
       </form>
       <p data-i18n="contact.direct">¿Prefieres el correo? Escribe a</p>
-      <p><span class="email-placeholder">[contact email not set]</span></p>
+      <p><a href="mailto:info@calculatorpro.blog">info@calculatorpro.blog</a></p>
       <div class="txt">
         <h2 data-i18n="contact.h2Privacy">Qué pasa con tu mensaje</h2>
         <p data-i18n="contact.pPrivacy">Esta página no guarda ni transmite nada. Al enviar, tu navegador redacta un correo en tu propia aplicación de correo; el texto solo sale de tu dispositivo si pulsas enviar allí. Usamos tu dirección únicamente para responderte.</p>
@@ -239,7 +238,6 @@
         <a href="about.html" data-i18n="tool.about">Sobre nosotros</a>
         <a href="sitemap.html" data-i18n="tool.sitemap">Mapa del sitio</a>
       </div>
-
     </aside>
   </div>
 </div>
@@ -266,7 +264,7 @@ document.addEventListener("DOMContentLoaded", function () {
   var form = document.getElementById("contactform");
   if (!form) return;
   var status = document.getElementById("cstatus");
-  var MAIL = "";
+  var MAIL = "info@calculatorpro.blog";
   form.addEventListener("submit", function (e) {
     e.preventDefault();
     var name = document.getElementById("cname").value.trim();
