@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de" dir="ltr">
 <head>
+<script src="/gfc-consent.js"></script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5ZXCK26G"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -30,9 +31,9 @@
     <meta name="twitter:description" content="Berechnen Sie die Arbeitsstunden zwischen Start- und Endzeit.">
     <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23003366'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='%2366cc33' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
-    <link rel="stylesheet" href="../style.css?v=8711238ae9">
+    <link rel="stylesheet" href="../style.css?v=bd830724fb">
 
-    <script src="../i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:f485ba6083,calc-es:50e4531479,fr:19ff6bb28b,calc-fr:225d9d17bf,de:4c9de6785e,calc-de:f1d6da8326,pt:ca95d0d979,calc-pt:9400c2c8b2,ar:04062d6e9e,calc-ar:1cde6eace0"></script>
+    <script src="../i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:29a6b334a3,calc-es:50e4531479,fr:b695d9e4ff,calc-fr:225d9d17bf,de:3ee821630b,calc-de:f1d6da8326,pt:41a1958525,calc-pt:3f56bd8005,ar:0c49a953a8,calc-ar:1cde6eace0"></script>
     <script id="ld" type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -207,6 +208,14 @@
     </div>
     <div id="tb"></div>
     <p class="note" data-i18n="calc.note">Nur Schätzungen. Keine Finanzberatung.</p>
+  <section class="de-extra">
+  <h2>Arbeitsstunden zwischen zwei Uhrzeiten berechnen</h2>
+  <p>Tragen Sie Start- und Endzeit im 24-Stunden-Format ein. Der Rechner zieht die unbezahlte Pause in Minuten ab und zeigt die Arbeitszeit in Stunden und Minuten sowie als Dezimalzahl. Wenn Sie einen Stundenlohn eintragen, berechnet er zusätzlich den Lohn für diese Schicht.</p>
+  <p>Liegt die Endzeit zeitlich vor der Startzeit, nimmt der Rechner eine Schicht über Mitternacht an und addiert 24 Stunden. Die Pause muss kürzer als die Schicht sein, sonst erscheint ein Hinweis. Überstunden oder Zuschläge berücksichtigt der Rechner nicht.</p>
+  <h3>Beispiele</h3>
+  <ul><li>Arbeit von 9:00 bis 17:30 Uhr mit 30 Minuten Pause: 8 Stunden 0 Minuten, also 8,00 Stunden.</li><li>Bei 15 $ Stundenlohn ergibt diese Schicht 8 × 15 = 120 $.</li><li>Von 22:00 bis 6:00 Uhr ohne Pause: 8 Stunden 0 Minuten.</li></ul>
+  <p>Den Lohn zeigt der Rechner ohne Steuern und Abgaben. Es ist eine einfache Rechnung für die Bruttovergütung.</p>
+</section>
   </main>
   <aside class="side"><h3 id="sh"></h3><div id="side" class="sidelist"></div></aside>
 </div>

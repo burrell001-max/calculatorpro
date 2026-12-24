@@ -36,6 +36,7 @@ import vm from "node:vm";
 import { pathToFileURL } from "node:url";
 import { groups, LANGS, LANG_LABEL, OG_LOCALE } from "../content/calculators.mjs";
 import { CALCULATORS, CALC_BY_KEY, CALC_SLUGS } from "../content/calc-pages.mjs";
+import { DE_EXTRA } from "../content/calc-de-extras.mjs";
 import { PAGE_SOURCES, REVIEWED } from "../content/sources.mjs";
 import { blogIndexMeta, sitemapMeta } from "../content/meta.mjs";
 
@@ -168,9 +169,10 @@ const H1_KEYS = {
 };
 
 function alternates(file) {
+  const home = file === "index.html";
   const rows = LANGS.map((l) =>
-    `    <link rel="alternate" hreflang="${l}" href="${abs(langFile(file, l))}">`);
-  rows.push(`    <link rel="alternate" hreflang="x-default" href="${abs(file)}">`);
+    `    <link rel="alternate" hreflang="${l}" href="${home && l === "en" ? SITE : abs(langFile(file, l))}">`);
+  rows.push(`    <link rel="alternate" hreflang="x-default" href="${home ? SITE : abs(file)}">`);
   return rows.join("\n");
 }
 
@@ -268,7 +270,7 @@ function localizeCrumbs(list, lang, post) {
 }
 
 function ldGraph(page, lang, meta, crumbList) {
-  const url = abs(langFile(page.file, lang));
+  const url = page.file === "index.html" && lang === "en" ? SITE : abs(langFile(page.file, lang));
   const graph = [];
   const webPage = {
     "@type": "WebPage",
@@ -442,7 +444,12 @@ function bodyFor(page, lang) {
   if (page._post) return articleBody(page._post, lang);
   if (page.page === "blog") return blogIndexBody(lang);
   if (page.page === "sitemap") return sitemapBody(lang);
-  return page.body + sourcesBlock(page.file, lang);
+  let body = page.body;
+  if (lang === "de") {
+    const extra = page.calcKey ? DE_EXTRA[page.calcKey] : (page.page === "calc" ? DE_EXTRA._hub : null);
+    if (extra) body = body.replace("</main>", extra + "\n  </main>");
+  }
+  return body + sourcesBlock(page.file, lang);
 }
 
 /* ---------------- render ---------------- */
@@ -466,11 +473,12 @@ ${bodyTop}
     : side;
 
   const h1 = page.article ? esc(postText(page._post, lang, "title")) : page.h1;
-  const url = abs(langFile(page.file, lang));
+  const url = page.file === "index.html" && lang === "en" ? SITE : abs(langFile(page.file, lang));
 
   const html = `<!DOCTYPE html>
 <html lang="${lang}" dir="${RTL.indexOf(lang) > -1 ? "rtl" : "ltr"}">
 <head>
+<script src="/gfc-consent.js"></script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5ZXCK26G"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -805,6 +813,7 @@ function notFoundHtml() {
   return `<!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+<script src="/gfc-consent.js"></script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5ZXCK26G"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
