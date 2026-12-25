@@ -462,9 +462,17 @@ window.I18N = {
     "tool.volume": "Volumenrechner"
   },
   "meta": {
+    "blog-post:amortization-explained": {
+      "title": "Tilgung erklärt: So teilt sich jede Rate auf | CalculatorPro",
+      "desc": "Wegen der Tilgung bestehen frühe Raten fast nur aus Zinsen. Lesen Sie die Formel in Worten, ein Rechenbeispiel und wie Sondertilgungen den Plan verändern."
+    },
     "blog-post:bmi-explained": {
       "title": "BMI erklärt: Was die Zahl bedeutet und was sie nicht sieht | CalculatorPro",
       "desc": "Der Body-Mass-Index ist ein schnelles Screening-Instrument, keine Diagnose. Erfahren Sie, wie er berechnet wird, was die Kategorien bedeuten und wann Bauchumfang oder Körperfett mehr sagen."
+    },
+    "blog-post:compound-interest-explained": {
+      "title": "Wie der Zinseszins funktioniert (mit Beispielen) | CalculatorPro",
+      "desc": "Zinseszins zahlt Zinsen auf Ihre Zinsen. Lesen Sie die Formel, den Effekt der Zinskapitalisierung, die 72er-Regel und wie dasselbe Prinzip gegen Kreditnehmer wirkt."
     },
     "blog-post:how-many-calories-a-day": {
       "title": "Wie viele Kalorien am Tag? Ein praktischer Leitfaden zum Energiebedarf | CalculatorPro",
@@ -497,6 +505,10 @@ window.I18N = {
     "blog-post:how-extra-payments-cut-interest": {
       "title": "Wie Sondertilgungen die Hypothekenzinsen senken | CalculatorPro",
       "desc": "Ein kleiner Zusatzbetrag zur Tilgung verkürzt die Hypothek und senkt die Gesamtzinsen. So funktioniert die Rechnung und wann Sondertilgen keine gute Idee ist."
+    },
+    "blog-post:how-mortgages-work": {
+      "title": "Wie eine Hypothek funktioniert: einfach erklärt | CalculatorPro",
+      "desc": "Eine Hypothek macht aus dem Hauskauf eine Monatsrate. Lesen Sie, wie Tilgung, Zinsen, Treuhandkonto, Versicherung und Laufzeit zusammenspielen und wie Sie Angebote vergleichen."
     },
     "blog-post:how-much-house-can-you-afford": {
       "title": "Wie viel Haus können Sie sich leisten? | CalculatorPro",

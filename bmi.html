@@ -33,7 +33,7 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23003366'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='%2366cc33' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="style.css?v=bd830724fb">
 
-    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:29a6b334a3,calc-es:50e4531479,fr:b695d9e4ff,calc-fr:225d9d17bf,de:3ee821630b,calc-de:f1d6da8326,pt:41a1958525,calc-pt:3f56bd8005,ar:0c49a953a8,calc-ar:1cde6eace0"></script>
+    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:8bfac42dbb,calc-es:50e4531479,fr:1f23b718cf,calc-fr:225d9d17bf,de:df358fdb2c,calc-de:f1d6da8326,pt:a4da937b55,calc-pt:3f56bd8005,ar:f35bc19c79,calc-ar:1cde6eace0"></script>
     <script id="ld" type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -87,6 +87,44 @@
         "price": "0",
         "priceCurrency": "USD"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://calculatorpro.blog/bmi.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is BMI accurate for athletes and muscular people?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Often not. BMI only compares weight with height, so dense muscle can push a fit athlete into the overweight or obese band. The number is a screening tool, not a diagnosis. Body fat measurement or a waist measurement gives a fuller picture for muscular people."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do children and teenagers use the same BMI bands?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Children and teenagers are assessed with age- and sex-specific growth charts, where BMI is read as a percentile. The adult bands of 18.5, 25 and 30 shown here apply to people aged 20 and over only."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is a healthy weight range for my height?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The calculator shows it directly: the weights that put you between BMI 18.5 and 24.9 at your height. Treat it as a broad zone, not a target for one day. Health also depends on body fat, fitness, diet and family history."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does BMI miss where fat is stored?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "BMI has no way to tell whether fat sits around the waist or the hips, and abdominal fat is linked to higher health risk. A waist circumference or waist-to-height ratio can flag that risk even when BMI looks normal."
+          }
+        }
+      ]
     }
   ]
 }
@@ -253,7 +291,20 @@
         <p data-i18n="bmi.pLimits">BMI cannot tell how much of your weight is muscle, and it ignores where fat sits. Athletes often read as overweight, and older adults can read as normal while carrying low muscle mass. Children and pregnant people need different measures entirely.</p>
         <h2 data-i18n="bmi.h2Healthy">Healthy weight range</h2>
         <p data-i18n="bmi.pHealthy">The healthy weight range shown with your result is the weight that would put you between BMI 18.5 and 24.9 at your height. It is a broad range, not a target for a single day.</p>
-      </div><div class="srcbox">
+      </div>
+      <div class="txt">
+<h2>Frequently asked questions</h2>
+<dl class="faq">
+  <dt>Is BMI accurate for athletes and muscular people?</dt>
+  <dd>Often not. BMI only compares weight with height, so dense muscle can push a fit athlete into the overweight or obese band. The number is a screening tool, not a diagnosis. Body fat measurement or a waist measurement gives a fuller picture for muscular people.</dd>
+  <dt>Do children and teenagers use the same BMI bands?</dt>
+  <dd>No. Children and teenagers are assessed with age- and sex-specific growth charts, where BMI is read as a percentile. The adult bands of 18.5, 25 and 30 shown here apply to people aged 20 and over only.</dd>
+  <dt>What is a healthy weight range for my height?</dt>
+  <dd>The calculator shows it directly: the weights that put you between BMI 18.5 and 24.9 at your height. Treat it as a broad zone, not a target for one day. Health also depends on body fat, fitness, diet and family history.</dd>
+  <dt>Why does BMI miss where fat is stored?</dt>
+  <dd>BMI has no way to tell whether fat sits around the waist or the hips, and abdominal fat is linked to higher health risk. A waist circumference or waist-to-height ratio can flag that risk even when BMI looks normal.</dd>
+</dl>
+</div><div class="srcbox">
       <h2 data-i18n="src.h2">Method</h2>
       <p data-i18n="src.method.bmi">Divides weight in kilograms by height in metres squared. The bands are the WHO adult cut-offs; the guide notes the lower action points WHO suggested for Asian populations.</p>
       <h3 data-i18n="src.sources">Sources</h3>

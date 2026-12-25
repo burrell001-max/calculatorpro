@@ -33,7 +33,7 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23003366'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='%2366cc33' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="style.css?v=bd830724fb">
 
-    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:29a6b334a3,calc-es:50e4531479,fr:b695d9e4ff,calc-fr:225d9d17bf,de:3ee821630b,calc-de:f1d6da8326,pt:41a1958525,calc-pt:3f56bd8005,ar:0c49a953a8,calc-ar:1cde6eace0"></script>
+    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:8bfac42dbb,calc-es:50e4531479,fr:1f23b718cf,calc-fr:225d9d17bf,de:df358fdb2c,calc-de:f1d6da8326,pt:a4da937b55,calc-pt:3f56bd8005,ar:f35bc19c79,calc-ar:1cde6eace0"></script>
     <script id="ld" type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -86,6 +86,44 @@
         "price": "0",
         "priceCurrency": "USD"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://calculatorpro.blog/age-calculator.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does the age calculator account for leap years?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. It compares calendar dates rather than dividing total days by 365, so February 29 and leap years are handled correctly and the years, months and days add up."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does my age differ from another device?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The calculator reads the current date from your device in your local time zone. A device set to a different day may show a difference of one day."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I calculate age on a past or future date?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Change the 'Age on' field to any date after the birth date to see how old someone was or will be on that day."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How is total months different from years and months?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Total months counts every completed month as one unit, so 36 years and 2 months shows as 434 total months. It is useful for forms that ask for age in months."
+          }
+        }
+      ]
     }
   ]
 }
@@ -208,6 +246,27 @@
     </div>
     <div id="tb"></div>
     <p class="note" data-i18n="calc.note">Estimates only. Not financial advice.</p>
+  <div class="txt">
+<h2>How age is counted</h2>
+<p>The age calculator finds the exact time between a date of birth and a second date, which defaults to today. It subtracts calendar years, then months, then days, borrowing from the next larger unit whenever a part would go negative. That is why the result is more precise than dividing total days by 365: leap years and months of different lengths are handled the way a calendar handles them.</p>
+<h2>What the results show</h2>
+<p>The main answer is given as years, months and days. Below it you also get the total number of days lived, the total number of completed months, and the countdown to the next birthday with the weekday it falls on. The calculation uses your device's local date, so someone in a different time zone may see a one-day difference.</p>
+<h3>A worked example</h3>
+<p>For a birth date of June 15, 1990, checked on June 15, 2026, the calculator reports 36 years, 0 months and 0 days. Checked on July 1, 2026, it reports 36 years and 16 days, because the month has rolled over and sixteen days have passed since the birthday.</p>
+<h2>Practical uses</h2>
+<p>People use an age calculator to confirm eligibility for school, benefits, insurance or a passport application, and to fill in forms that ask for age on a specific date rather than today. If you need a future date, such as a retirement age or a visa deadline, change the "Age on" field. To count down to an event in days instead, try the <a href="date-calculator.html">date calculator</a>.</p>
+<h2>Frequently asked questions</h2>
+<dl class="faq">
+  <dt>Does the age calculator account for leap years?</dt>
+  <dd>Yes. It compares calendar dates rather than dividing total days by 365, so February 29 and leap years are handled correctly and the years, months and days add up.</dd>
+  <dt>Why does my age differ from another device?</dt>
+  <dd>The calculator reads the current date from your device in your local time zone. A device set to a different day may show a difference of one day.</dd>
+  <dt>Can I calculate age on a past or future date?</dt>
+  <dd>Yes. Change the 'Age on' field to any date after the birth date to see how old someone was or will be on that day.</dd>
+  <dt>How is total months different from years and months?</dt>
+  <dd>Total months counts every completed month as one unit, so 36 years and 2 months shows as 434 total months. It is useful for forms that ask for age in months.</dd>
+</dl>
+</div>
   </main>
   <aside class="side"><h3 id="sh"></h3><div id="side" class="sidelist"></div></aside>
 </div>

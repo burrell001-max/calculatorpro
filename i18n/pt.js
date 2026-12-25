@@ -462,9 +462,17 @@ window.I18N = {
     "tool.volume": "Calculadora de volume"
   },
   "meta": {
+    "blog-post:amortization-explained": {
+      "title": "Amortização explicada: como cada parcela é dividida | CalculatorPro",
+      "desc": "A amortização explica por que as primeiras parcelas são quase só juros. Veja a fórmula em palavras, um exemplo calculado e como o pagamento extra muda o cronograma."
+    },
     "blog-post:bmi-explained": {
       "title": "IMC explicado: o que o número significa e o que ele não vê | CalculatorPro",
       "desc": "O índice de massa corporal é uma triagem rápida, não um diagnóstico. Entenda como o IMC é calculado, o que as categorias significam e quando a cintura ou a gordura corporal dizem mais."
+    },
+    "blog-post:compound-interest-explained": {
+      "title": "Como funcionam os juros compostos (com exemplos) | CalculatorPro",
+      "desc": "Os juros compostos pagam juros sobre seus juros. Veja a fórmula, a frequência de capitalização, a regra dos 72 e como a mesma conta trabalha contra quem deve."
     },
     "blog-post:how-many-calories-a-day": {
       "title": "Quantas calorias por dia? Guia prático das suas necessidades | CalculatorPro",
@@ -497,6 +505,10 @@ window.I18N = {
     "blog-post:how-extra-payments-cut-interest": {
       "title": "Como pagamentos extras reduzem os juros do financiamento | CalculatorPro",
       "desc": "Pagar um pouco a mais no principal encurta o financiamento e reduz os juros totais. Veja como a conta funciona e quando o extra não vale a pena."
+    },
+    "blog-post:how-mortgages-work": {
+      "title": "Como funciona um financiamento imobiliário: guia simples | CalculatorPro",
+      "desc": "Um financiamento transforma a compra de um imóvel em uma parcela mensal. Veja como principal, juros, caução, seguro e prazo se encaixam, e como comparar ofertas."
     },
     "blog-post:how-much-house-can-you-afford": {
       "title": "Quanto de imóvel você pode comprar? | CalculatorPro",

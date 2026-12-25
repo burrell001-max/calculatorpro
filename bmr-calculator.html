@@ -33,7 +33,7 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23003366'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='%2366cc33' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="style.css?v=bd830724fb">
 
-    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:29a6b334a3,calc-es:50e4531479,fr:b695d9e4ff,calc-fr:225d9d17bf,de:3ee821630b,calc-de:f1d6da8326,pt:41a1958525,calc-pt:3f56bd8005,ar:0c49a953a8,calc-ar:1cde6eace0"></script>
+    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:8bfac42dbb,calc-es:50e4531479,fr:1f23b718cf,calc-fr:225d9d17bf,de:df358fdb2c,calc-de:f1d6da8326,pt:a4da937b55,calc-pt:3f56bd8005,ar:f35bc19c79,calc-ar:1cde6eace0"></script>
     <script id="ld" type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -87,6 +87,44 @@
         "price": "0",
         "priceCurrency": "USD"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://calculatorpro.blog/bmr-calculator.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Which formula is more accurate, Mifflin-St Jeor or Harris-Benedict?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "In studies of adults, Mifflin-St Jeor tends to land closer to measured resting energy for most people. Harris-Benedict is still useful as a second opinion, but it was derived from a different population and often reads slightly higher. The page shows both so you can see the range."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I eat less than my BMR to lose weight?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A doctor or dietitian should supervise any plan that drops below your resting rate, because very low intake can be risky. Most people lose weight safely by eating between their BMR and their total daily needs. Use the calorie calculator to see that total."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does BMR drop with age?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, on average the formulas give a lower resting rate for older adults, because lean muscle mass tends to fall with age. The age term in each equation accounts for this. Strength training can help slow the loss of lean tissue."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does BMR change if I gain muscle?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Building muscle raises resting energy use, but slowly. The published formulas rely on height, weight, age and sex, so they do not adjust for a single workout program. Track your own trend over months rather than expecting a quick jump."
+          }
+        }
+      ]
     }
   ]
 }
@@ -209,6 +247,26 @@
     </div>
     <div id="tb"></div>
     <p class="note" data-i18n="calc.note">Estimates only. Not financial advice.</p>
+  <div class="txt">
+<h2>What basal metabolic rate measures</h2>
+<p>Basal metabolic rate is the energy your body uses at complete rest to keep organs working, maintain temperature and support cell repair. This calculator shows two common estimates side by side: the Mifflin-St Jeor equation, which is the one most dietitians use today, and the revised Harris-Benedict equation, an older formula that is still found in textbooks. Both use age, sex, height and weight.</p>
+<h2>How the two formulas compare</h2>
+<p>For a 30-year-old man at 5 ft 10 in and 170 lb, the weight is about 77.1 kg and the height about 177.8 cm. Mifflin-St Jeor gives 10 x 77.1 + 6.25 x 177.8 - 5 x 30 + 5, or roughly 1,737 calories a day. Revised Harris-Benedict gives 88.362 + 13.397 x 77.1 + 4.799 x 177.8 - 5.677 x 30, or roughly 1,804 calories a day. The gap of about 67 calories shows why a single number should be treated as an estimate.</p>
+<h2>From resting rate to daily needs</h2>
+<p>BMR only covers a day at rest. To estimate what you burn in real life, multiply it by an activity factor, or use the <a href="calorie-calculator.html">calorie calculator</a> which does that step for you. People who are taller, heavier or younger usually have a higher BMR, because larger bodies and more lean tissue use more energy.</p>
+<p>Muscle burns more energy at rest than fat, but the effect is modest, so the formulas do not measure body composition directly. If your BMR seems low or you feel unusually tired or cold, speak with a doctor rather than cutting calories further. This page gives general estimates, not medical advice. For body composition, try the <a href="body-fat-calculator.html">body fat calculator</a>, and read the <a href="blog-how-many-calories-a-day.html">daily calorie guide</a>.</p>
+<h2>Frequently asked questions</h2>
+<dl class="faq">
+  <dt>Which formula is more accurate, Mifflin-St Jeor or Harris-Benedict?</dt>
+  <dd>In studies of adults, Mifflin-St Jeor tends to land closer to measured resting energy for most people. Harris-Benedict is still useful as a second opinion, but it was derived from a different population and often reads slightly higher. The page shows both so you can see the range.</dd>
+  <dt>Can I eat less than my BMR to lose weight?</dt>
+  <dd>A doctor or dietitian should supervise any plan that drops below your resting rate, because very low intake can be risky. Most people lose weight safely by eating between their BMR and their total daily needs. Use the calorie calculator to see that total.</dd>
+  <dt>Does BMR drop with age?</dt>
+  <dd>Yes, on average the formulas give a lower resting rate for older adults, because lean muscle mass tends to fall with age. The age term in each equation accounts for this. Strength training can help slow the loss of lean tissue.</dd>
+  <dt>Does BMR change if I gain muscle?</dt>
+  <dd>Building muscle raises resting energy use, but slowly. The published formulas rely on height, weight, age and sex, so they do not adjust for a single workout program. Track your own trend over months rather than expecting a quick jump.</dd>
+</dl>
+</div>
   </main>
   <aside class="side"><h3 id="sh"></h3><div id="side" class="sidelist"></div></aside>
 </div><div class="srcbox">

@@ -33,7 +33,7 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23003366'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='%2366cc33' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="style.css?v=bd830724fb">
 
-    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:29a6b334a3,calc-es:50e4531479,fr:b695d9e4ff,calc-fr:225d9d17bf,de:3ee821630b,calc-de:f1d6da8326,pt:41a1958525,calc-pt:3f56bd8005,ar:0c49a953a8,calc-ar:1cde6eace0"></script>
+    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:8bfac42dbb,calc-es:50e4531479,fr:1f23b718cf,calc-fr:225d9d17bf,de:df358fdb2c,calc-de:f1d6da8326,pt:a4da937b55,calc-pt:3f56bd8005,ar:f35bc19c79,calc-ar:1cde6eace0"></script>
     <script id="ld" type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -86,6 +86,44 @@
         "price": "0",
         "priceCurrency": "USD"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://calculatorpro.blog/gpa-calculator.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is this the same scale as my university?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The calculator uses the common four-point scale with plus and minus grades. Some schools use a flat scale without plus or minus or cap repeats, so check your student handbook."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I enter a pass or pass-fail course?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Pass-fail courses usually do not count toward GPA. Leave their credits at zero so they do not affect the weighted average."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What credits should I enter for each course?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use the credit value listed in your course catalog, such as 3 or 4. If you are unsure, check the syllabus or your transcript."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use it for a semester or a cumulative GPA?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Enter the courses for the term to get a semester GPA, or enter all graded courses so far to estimate a cumulative GPA."
+          }
+        }
+      ]
     }
   ]
 }
@@ -208,6 +246,27 @@
     </div>
     <div id="tb"></div>
     <p class="note" data-i18n="calc.note">Estimates only. Not financial advice.</p>
+  <div class="txt">
+<h2>How grade point average is weighted</h2>
+<p>The GPA calculator averages letter grades weighted by course credits. Each grade is turned into a grade point on the common four-point scale: an A is 4.0, an A- is 3.7, a B+ is 3.3, and so on down to an F at 0. The calculator multiplies each grade point by the credits for that course, adds the results into total quality points, and divides by the total credits attempted.</p>
+<h2>Entering your courses</h2>
+<p>You have six rows to start with. Pick a grade from the list and type the number of credits for each course. Leave unused rows at zero credits and they are ignored. If a course carries four credits while another carries two, the four-credit grade pulls the average twice as hard, which is exactly what a transcript does.</p>
+<h3>A worked example</h3>
+<p>Suppose you take a 4-credit course graded A (4.0), a 3-credit course graded B (3.0) and a 3-credit course graded A- (3.7). Quality points are 16 + 9 + 11.1 = 36.1 over 10 credits, so the GPA is 3.61. Check how a final exam could change a course grade with the <a href="grade-calculator.html">grade calculator</a>.</p>
+<h2>Things to check</h2>
+<p>Schools differ on whether plus and minus grades count and on how retaken courses are treated, so compare the result with your official transcript. Adding the credits for a course you plan to drop or retake shows how much the average could move. If you want to raise a grade, the grade calculator shows what a final exam would need to do.</p>
+<h2>Frequently asked questions</h2>
+<dl class="faq">
+  <dt>Is this the same scale as my university?</dt>
+  <dd>The calculator uses the common four-point scale with plus and minus grades. Some schools use a flat scale without plus or minus or cap repeats, so check your student handbook.</dd>
+  <dt>How do I enter a pass or pass-fail course?</dt>
+  <dd>Pass-fail courses usually do not count toward GPA. Leave their credits at zero so they do not affect the weighted average.</dd>
+  <dt>What credits should I enter for each course?</dt>
+  <dd>Use the credit value listed in your course catalog, such as 3 or 4. If you are unsure, check the syllabus or your transcript.</dd>
+  <dt>Can I use it for a semester or a cumulative GPA?</dt>
+  <dd>Yes. Enter the courses for the term to get a semester GPA, or enter all graded courses so far to estimate a cumulative GPA.</dd>
+</dl>
+</div>
   </main>
   <aside class="side"><h3 id="sh"></h3><div id="side" class="sidelist"></div></aside>
 </div>

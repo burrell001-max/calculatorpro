@@ -33,7 +33,7 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23003366'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='%2366cc33' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="style.css?v=bd830724fb">
 
-    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:29a6b334a3,calc-es:50e4531479,fr:b695d9e4ff,calc-fr:225d9d17bf,de:3ee821630b,calc-de:f1d6da8326,pt:41a1958525,calc-pt:3f56bd8005,ar:0c49a953a8,calc-ar:1cde6eace0"></script>
+    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:8bfac42dbb,calc-es:50e4531479,fr:1f23b718cf,calc-fr:225d9d17bf,de:df358fdb2c,calc-de:f1d6da8326,pt:a4da937b55,calc-pt:3f56bd8005,ar:f35bc19c79,calc-ar:1cde6eace0"></script>
     <script id="ld" type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -87,6 +87,44 @@
         "price": "0",
         "priceCurrency": "USD"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://calculatorpro.blog/payment-calculator.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why does the calculator round the payoff up to a whole month?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Payments come once a month, so a fractional result is not a date you can use. The final payment is usually smaller than the regular amount because the loan ends partway through that month."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much of my payment goes to interest each month?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Multiply the remaining balance by one twelfth of the yearly rate. On $15,000 at 6%, that is $75 in the first month, so a $400 payment reduces the balance by about $325."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use this for a credit card?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, if the rate stays fixed and you add no new purchases. Many cards have variable rates and new spending, so treat the result as a rough guide and pay more than the minimum."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if I pay an amount that is only slightly above the interest?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The payoff takes a very long time and small changes have a large effect. Raising the payment by even $50 can cut years off the schedule."
+          }
+        }
+      ]
     }
   ]
 }
@@ -209,6 +247,26 @@
     </div>
     <div id="tb"></div>
     <p class="note" data-i18n="calc.note">Estimates only. Not financial advice.</p>
+  <div class="txt">
+<h2>From a payment to a payoff date</h2>
+<p>Most loan tools ask how long you want to borrow. This one works the other way: enter a balance, a rate and the monthly payment you plan to make, and it estimates how long the debt will take to clear. It solves the amortization formula for the number of payments and rounds up to the next whole month.</p>
+<h2>An example</h2>
+<p>Suppose you owe $15,000 at 6% and pay $400 a month. The first month charges about $75 in interest, so most of the payment cuts the balance. The formula gives about 42 months to pay off, with total interest near $1,650. Raise the payment to $500 and the payoff drops to roughly 33 months and the interest cost falls to about $1,300.</p>
+<h2>Why the payment has to clear the interest</h2>
+<p>If the payment is no larger than the monthly interest, the balance never falls. The tool shows a warning when that happens, including the minimum interest amount for the balance you entered. Always pay more than that figure, and aim to pay well above it so progress is visible.</p>
+<p>This view is useful for credit cards, store accounts and car loans where you decide the payment. For a payment set by the lender, use the <a href="loan-calculator.html">loan calculator</a> or the <a href="amortization-calculator.html">amortization calculator</a>. To see how extra principal shortens a mortgage, try the <a href="extra-payment-calculator.html">extra payment calculator</a>. The estimate assumes a fixed rate and no new charges added to the balance.</p>
+<h2>Frequently asked questions</h2>
+<dl class="faq">
+  <dt>Why does the calculator round the payoff up to a whole month?</dt>
+  <dd>Payments come once a month, so a fractional result is not a date you can use. The final payment is usually smaller than the regular amount because the loan ends partway through that month.</dd>
+  <dt>How much of my payment goes to interest each month?</dt>
+  <dd>Multiply the remaining balance by one twelfth of the yearly rate. On $15,000 at 6%, that is $75 in the first month, so a $400 payment reduces the balance by about $325.</dd>
+  <dt>Can I use this for a credit card?</dt>
+  <dd>Yes, if the rate stays fixed and you add no new purchases. Many cards have variable rates and new spending, so treat the result as a rough guide and pay more than the minimum.</dd>
+  <dt>What if I pay an amount that is only slightly above the interest?</dt>
+  <dd>The payoff takes a very long time and small changes have a large effect. Raising the payment by even $50 can cut years off the schedule.</dd>
+</dl>
+</div>
   </main>
   <aside class="side"><h3 id="sh"></h3><div id="side" class="sidelist"></div></aside>
 </div><div class="srcbox">

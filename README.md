@@ -41,6 +41,10 @@ node tools/check-i18n.mjs   # verifies every language covers every key
   the contact form cannot send.
 - `content/calculators.mjs` — the single registry that feeds the Tools
   dropdown, sidebars, footer links and sitemaps. Add a calculator here once.
+- `content/calc-en-extras.mjs` (`content/extras/*.mjs`) — English explanation
+  and FAQ blocks for the calculator pages, keyed by page file stem. The build
+  injects them into the English page and derives its `FAQPage` JSON-LD from the
+  same `faq` arrays. German keeps its own copy in `content/calc-de-extras.mjs`.
 - `content/ui-common.mjs` — shared chrome strings (nav, footer, ads, blog).
 
 Generated pages are committed, so the live site needs no build step. If you

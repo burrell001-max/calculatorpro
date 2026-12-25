@@ -33,7 +33,7 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23003366'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='%2366cc33' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="style.css?v=bd830724fb">
 
-    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:29a6b334a3,calc-es:50e4531479,fr:b695d9e4ff,calc-fr:225d9d17bf,de:3ee821630b,calc-de:f1d6da8326,pt:41a1958525,calc-pt:3f56bd8005,ar:0c49a953a8,calc-ar:1cde6eace0"></script>
+    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:8bfac42dbb,calc-es:50e4531479,fr:1f23b718cf,calc-fr:225d9d17bf,de:df358fdb2c,calc-de:f1d6da8326,pt:a4da937b55,calc-pt:3f56bd8005,ar:f35bc19c79,calc-ar:1cde6eace0"></script>
     <script id="ld" type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -87,6 +87,44 @@
         "price": "0",
         "priceCurrency": "USD"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://calculatorpro.blog/retirement-calculator.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What withdrawal rate should I use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Four percent is a common starting point from historical research, but it is not a guarantee. A lower rate is safer for a long retirement, and your mix of investments and spending pattern also matter."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the calculator account for inflation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The balance and income are shown in nominal terms. To see today's purchasing power, subtract expected inflation from the annual return you enter."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much should I save each month?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There is no single figure that fits everyone. Aim to save a meaningful share of income, capture any employer match, and check the projection every year or two against your actual progress."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Social Security included in the income estimate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The tool covers only your own savings. Add any pension, Social Security or other income separately when you estimate the total you will have to live on."
+          }
+        }
+      ]
     }
   ]
 }
@@ -209,6 +247,26 @@
     </div>
     <div id="tb"></div>
     <p class="note" data-i18n="calc.note">Estimates only. Not financial advice.</p>
+  <div class="txt">
+<h2>Projecting retirement savings</h2>
+<p>This tool gives a rough picture of your nest egg at retirement. Enter your current age, the age you plan to stop working, what you have saved, what you add each month, an expected annual return and a withdrawal rate. It compounds your current savings and monthly contributions until retirement, then estimates the yearly income your balance could support.</p>
+<h2>An example</h2>
+<p>A 35-year-old with $50,000 saved, adding $800 a month and earning 6.5% a year until age 65 has 30 years of growth. The projected balance is roughly $1.23 million. At a 4% withdrawal rate, that supports about $49,000 a year, or a little over $4,100 a month, before taxes. The tool also splits the total into the money you contributed and the growth you earned.</p>
+<h2>Assumptions that change everything</h2>
+<p>The return is a guess, not a promise. Real markets fall as well as rise, and a bad decade near the end of your career hurts more than a bad decade early on. The estimate also ignores inflation, taxes, fees and Social Security, so the income figure is in today's dollars only if you pick a return that is already after inflation.</p>
+<p>Try a lower return and a higher return to see the range of outcomes, then compare balances in the <a href="investment-calculator.html">investment calculator</a> and see what rising prices do in the <a href="inflation-calculator.html">inflation calculator</a>. Our guide <a href="blog-compound-interest-explained.html">how compound interest works</a> explains why starting early matters more than the amount you start with. This is an educational estimate, not financial advice.</p>
+<h2>Frequently asked questions</h2>
+<dl class="faq">
+  <dt>What withdrawal rate should I use?</dt>
+  <dd>Four percent is a common starting point from historical research, but it is not a guarantee. A lower rate is safer for a long retirement, and your mix of investments and spending pattern also matter.</dd>
+  <dt>Does the calculator account for inflation?</dt>
+  <dd>No. The balance and income are shown in nominal terms. To see today's purchasing power, subtract expected inflation from the annual return you enter.</dd>
+  <dt>How much should I save each month?</dt>
+  <dd>There is no single figure that fits everyone. Aim to save a meaningful share of income, capture any employer match, and check the projection every year or two against your actual progress.</dd>
+  <dt>Is Social Security included in the income estimate?</dt>
+  <dd>No. The tool covers only your own savings. Add any pension, Social Security or other income separately when you estimate the total you will have to live on.</dd>
+</dl>
+</div>
   </main>
   <aside class="side"><h3 id="sh"></h3><div id="side" class="sidelist"></div></aside>
 </div><div class="srcbox">

@@ -33,7 +33,7 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23003366'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='%2366cc33' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="style.css?v=bd830724fb">
 
-    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:29a6b334a3,calc-es:50e4531479,fr:b695d9e4ff,calc-fr:225d9d17bf,de:3ee821630b,calc-de:f1d6da8326,pt:41a1958525,calc-pt:3f56bd8005,ar:0c49a953a8,calc-ar:1cde6eace0"></script>
+    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:8bfac42dbb,calc-es:50e4531479,fr:1f23b718cf,calc-fr:225d9d17bf,de:df358fdb2c,calc-de:f1d6da8326,pt:a4da937b55,calc-pt:3f56bd8005,ar:f35bc19c79,calc-ar:1cde6eace0"></script>
     <script id="ld" type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -87,6 +87,44 @@
         "price": "0",
         "priceCurrency": "USD"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://calculatorpro.blog/ideal-weight-calculator.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why do the four formulas disagree?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Each was built from different datasets and clinical goals. Devine and Hamwi came from drug dosing, Robinson adjusted that work, and Miller used a different population. The differences are small, usually a few pounds, which is why the page shows all four."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do these formulas work for children?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. These equations are for adults and assume a height of at least 5 feet. Children and teenagers are assessed with growth charts that track height, weight and age together. Ask a pediatrician for the right chart."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if I am taller than average?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The formulas add a fixed number of pounds per inch above 5 feet, so they still give a result for tall adults. However, tall people vary a lot in frame and lean mass. Treat the output as a rough clinical reference, not a personal target."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is ideal weight the same as a healthy weight?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Ideal weight formulas give a single reference number for dosing or planning. Healthy weight is a range shaped by muscle, bone, age and health. BMI and body fat estimates, plus a doctor's view, tell you more than any single formula."
+          }
+        }
+      ]
     }
   ]
 }
@@ -209,6 +247,26 @@
     </div>
     <div id="tb"></div>
     <p class="note" data-i18n="calc.note">Estimates only. Not financial advice.</p>
+  <div class="txt">
+<h2>Four formulas, one range</h2>
+<p>There is no single ideal body weight. Researchers have proposed several formulas over the last century, each based on height and sex. This calculator shows four of them side by side: Devine, Robinson, Miller and Hamwi. All four assume a height of 5 feet or more, add a set amount for each inch above 5 feet, and give different baselines for men and women. Seeing them together is more useful than trusting one.</p>
+<h2>An example at 5 ft 8 in</h2>
+<p>For a man 68 inches tall, that is 8 inches above 5 feet. The formulas give kilograms: Devine is 50 + 2.3 x 8 = 68.4 kg, Robinson is 52 + 1.9 x 8 = 67.2 kg, Miller is 56.2 + 1.41 x 8 = 67.5 kg, and Hamwi is 48 + 2.7 x 8 = 69.6 kg. The calculator converts each result to pounds, so the page shows about 148 to 153 lb, a spread of roughly five pounds. For a woman of the same height the baselines are lower and the results fall around 138 to 141 lb.</p>
+<h2>How to read the result</h2>
+<p>These formulas were designed for clinical dosing, such as adjusting drug doses or planning ventilation, not for setting a personal goal. A healthy body weight depends on frame, muscle, age and overall health. Use the number as one reference point, not a target to chase. The <a href="bmi.html">BMI calculator</a> gives a healthy weight range for your height, and the <a href="body-fat-calculator.html">body fat calculator</a> adds body composition.</p>
+<p>People with a larger or smaller frame can be healthy outside the formula result. Talk with a doctor before starting a major weight change. The <a href="blog-bmi-explained.html">BMI guide</a> explains why one number never tells the whole story. This page gives estimates only, not medical advice.</p>
+<h2>Frequently asked questions</h2>
+<dl class="faq">
+  <dt>Why do the four formulas disagree?</dt>
+  <dd>Each was built from different datasets and clinical goals. Devine and Hamwi came from drug dosing, Robinson adjusted that work, and Miller used a different population. The differences are small, usually a few pounds, which is why the page shows all four.</dd>
+  <dt>Do these formulas work for children?</dt>
+  <dd>No. These equations are for adults and assume a height of at least 5 feet. Children and teenagers are assessed with growth charts that track height, weight and age together. Ask a pediatrician for the right chart.</dd>
+  <dt>What if I am taller than average?</dt>
+  <dd>The formulas add a fixed number of pounds per inch above 5 feet, so they still give a result for tall adults. However, tall people vary a lot in frame and lean mass. Treat the output as a rough clinical reference, not a personal target.</dd>
+  <dt>Is ideal weight the same as a healthy weight?</dt>
+  <dd>No. Ideal weight formulas give a single reference number for dosing or planning. Healthy weight is a range shaped by muscle, bone, age and health. BMI and body fat estimates, plus a doctor's view, tell you more than any single formula.</dd>
+</dl>
+</div>
   </main>
   <aside class="side"><h3 id="sh"></h3><div id="side" class="sidelist"></div></aside>
 </div><div class="srcbox">

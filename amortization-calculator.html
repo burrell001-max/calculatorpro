@@ -33,7 +33,7 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23003366'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='%2366cc33' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="style.css?v=bd830724fb">
 
-    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:29a6b334a3,calc-es:50e4531479,fr:b695d9e4ff,calc-fr:225d9d17bf,de:3ee821630b,calc-de:f1d6da8326,pt:41a1958525,calc-pt:3f56bd8005,ar:0c49a953a8,calc-ar:1cde6eace0"></script>
+    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:8bfac42dbb,calc-es:50e4531479,fr:1f23b718cf,calc-fr:225d9d17bf,de:df358fdb2c,calc-de:f1d6da8326,pt:a4da937b55,calc-pt:3f56bd8005,ar:f35bc19c79,calc-ar:1cde6eace0"></script>
     <script id="ld" type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -87,6 +87,44 @@
         "price": "0",
         "priceCurrency": "USD"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://calculatorpro.blog/amortization-calculator.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why does interest take most of my early payments?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Interest is charged on what you still owe. When the balance is close to the full loan amount, the interest cost of one month is large relative to the payment, leaving only a small slice for principal."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the annual table match my lender's statement exactly?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not always. Lenders differ on rounding, payment dates and whether interest accrues daily. The totals should be close, but small gaps of a few dollars can appear over a year."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I see how a lump-sum payment changes the schedule?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Enter the new balance and a shorter remaining term to approximate it, or use the extra payment calculator, which reruns the schedule with a recurring additional principal amount."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the schedule valid for an adjustable-rate loan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It assumes one fixed rate for the whole term. An adjustable-rate mortgage resets, so each new rate needs a fresh schedule."
+          }
+        }
+      ]
     }
   ]
 }
@@ -209,6 +247,25 @@
     </div>
     <div id="tb"></div>
     <p class="note" data-i18n="calc.note">Estimates only. Not financial advice.</p>
+  <div class="txt">
+<h2>What amortization means</h2>
+<p>Amortization is the process of paying off a loan in equal installments where part of each payment covers interest and part reduces the balance. Early in the loan most of the payment is interest; later, more goes to principal. This page lays out the split year by year so you can see the balance shrink.</p>
+<h2>How the schedule is built</h2>
+<p>The calculator first finds the monthly payment from the loan amount, rate and term. Each month it charges interest on the remaining balance at one twelfth of the yearly rate, subtracts that from the payment and applies the rest to principal. The annual rows add up the interest and principal paid in each year and show the ending balance. The defaults use a $250,000 loan at 6.5% over 30 years.</p>
+<h2>Why the table matters</h2>
+<p>Reading the schedule shows why extra payments early are so effective. Every dollar of principal removed early also removes all future interest that dollar would have generated. To test that, try the <a href="extra-payment-calculator.html">extra payment calculator</a> and compare the payoff date with the <a href="index.html">mortgage calculator</a>. Our guide to <a href="blog-amortization-explained.html">amortization</a> explains the curve in more detail, and <a href="blog-how-extra-payments-cut-interest.html">how extra payments cut interest</a> covers practical ways to pay faster. The numbers are estimates for a fixed-rate loan and ignore fees and escrow. Your lender can send a full amortization schedule for the exact loan you sign.</p>
+<h2>Frequently asked questions</h2>
+<dl class="faq">
+  <dt>Why does interest take most of my early payments?</dt>
+  <dd>Interest is charged on what you still owe. When the balance is close to the full loan amount, the interest cost of one month is large relative to the payment, leaving only a small slice for principal.</dd>
+  <dt>Does the annual table match my lender's statement exactly?</dt>
+  <dd>Not always. Lenders differ on rounding, payment dates and whether interest accrues daily. The totals should be close, but small gaps of a few dollars can appear over a year.</dd>
+  <dt>Can I see how a lump-sum payment changes the schedule?</dt>
+  <dd>Enter the new balance and a shorter remaining term to approximate it, or use the extra payment calculator, which reruns the schedule with a recurring additional principal amount.</dd>
+  <dt>Is the schedule valid for an adjustable-rate loan?</dt>
+  <dd>No. It assumes one fixed rate for the whole term. An adjustable-rate mortgage resets, so each new rate needs a fresh schedule.</dd>
+</dl>
+</div>
   </main>
   <aside class="side"><h3 id="sh"></h3><div id="side" class="sidelist"></div></aside>
 </div><div class="srcbox">

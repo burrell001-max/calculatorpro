@@ -33,7 +33,7 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23003366'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='%2366cc33' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="style.css?v=bd830724fb">
 
-    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:29a6b334a3,calc-es:50e4531479,fr:b695d9e4ff,calc-fr:225d9d17bf,de:3ee821630b,calc-de:f1d6da8326,pt:41a1958525,calc-pt:3f56bd8005,ar:0c49a953a8,calc-ar:1cde6eace0"></script>
+    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:8bfac42dbb,calc-es:50e4531479,fr:1f23b718cf,calc-fr:225d9d17bf,de:df358fdb2c,calc-de:f1d6da8326,pt:a4da937b55,calc-pt:3f56bd8005,ar:f35bc19c79,calc-ar:1cde6eace0"></script>
     <script id="ld" type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -87,6 +87,44 @@
         "price": "0",
         "priceCurrency": "USD"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://calculatorpro.blog/loan-calculator.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does the loan calculator include fees or insurance?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It returns principal and interest only. Origination fees, insurance products and late charges change the real cost, so ask your lender for the annual percentage rate, which folds fees into one number."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if I choose a shorter term?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The monthly payment goes up because the same balance is spread over fewer months. Total interest falls, often by a lot, because you borrow the money for less time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use it for a personal loan or a student loan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, for any fixed-rate loan repaid in equal monthly installments. For a mortgage with taxes and insurance, use the main mortgage calculator, and for a car, the auto loan calculator has sales tax fields."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is the payment different from what my bank quoted?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Small differences come from rounding, the exact day your payment is due, and any fees financed into the loan. Treat the result as an estimate and compare it with the lender's truth-in-lending disclosure."
+          }
+        }
+      ]
     }
   ]
 }
@@ -209,6 +247,25 @@
     </div>
     <div id="tb"></div>
     <p class="note" data-i18n="calc.note">Estimates only. Not financial advice.</p>
+  <div class="txt">
+<h2>How the loan calculator works</h2>
+<p>This tool estimates the monthly payment on a fixed-rate loan. Enter the amount you borrow, the yearly interest rate and the term in years. It uses the standard amortizing payment formula: the monthly rate is the yearly rate divided by twelve, and the payment equals the amount times the monthly rate divided by one minus the rate compounded over the number of payments.</p>
+<h2>An example</h2>
+<p>Borrow $20,000 at 6.5% for 5 years. The monthly rate is about 0.54%, the term is 60 payments, and the estimated payment is roughly $391. Across the term you would pay back about $23,480, so roughly $3,480 of that is interest. Change the term to 3 years and the payment rises, while the total interest falls.</p>
+<h2>What to keep in mind</h2>
+<p>The result covers principal and interest only. Fees, insurance and late charges are not included. A fixed rate keeps the payment the same every month, which makes budgeting simple. Use the <a href="amortization-calculator.html">amortization calculator</a> to see how each payment splits between interest and principal, and the <a href="payment-calculator.html">payment calculator</a> to do the reverse: start from a payment and see how long it takes to clear a balance. For background on how loans are structured, read <a href="blog-how-mortgages-work.html">how mortgages work</a>. Rates change over time, so compare the result with a real quote before you commit. Figures are estimates only and not a loan offer.</p>
+<h2>Frequently asked questions</h2>
+<dl class="faq">
+  <dt>Does the loan calculator include fees or insurance?</dt>
+  <dd>No. It returns principal and interest only. Origination fees, insurance products and late charges change the real cost, so ask your lender for the annual percentage rate, which folds fees into one number.</dd>
+  <dt>What happens if I choose a shorter term?</dt>
+  <dd>The monthly payment goes up because the same balance is spread over fewer months. Total interest falls, often by a lot, because you borrow the money for less time.</dd>
+  <dt>Can I use it for a personal loan or a student loan?</dt>
+  <dd>Yes, for any fixed-rate loan repaid in equal monthly installments. For a mortgage with taxes and insurance, use the main mortgage calculator, and for a car, the auto loan calculator has sales tax fields.</dd>
+  <dt>Why is the payment different from what my bank quoted?</dt>
+  <dd>Small differences come from rounding, the exact day your payment is due, and any fees financed into the loan. Treat the result as an estimate and compare it with the lender's truth-in-lending disclosure.</dd>
+</dl>
+</div>
   </main>
   <aside class="side"><h3 id="sh"></h3><div id="side" class="sidelist"></div></aside>
 </div><div class="srcbox">

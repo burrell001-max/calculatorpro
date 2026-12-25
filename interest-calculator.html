@@ -33,7 +33,7 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23003366'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='%2366cc33' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="style.css?v=bd830724fb">
 
-    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:29a6b334a3,calc-es:50e4531479,fr:b695d9e4ff,calc-fr:225d9d17bf,de:3ee821630b,calc-de:f1d6da8326,pt:41a1958525,calc-pt:3f56bd8005,ar:0c49a953a8,calc-ar:1cde6eace0"></script>
+    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:8bfac42dbb,calc-es:50e4531479,fr:1f23b718cf,calc-fr:225d9d17bf,de:df358fdb2c,calc-de:f1d6da8326,pt:a4da937b55,calc-pt:3f56bd8005,ar:f35bc19c79,calc-ar:1cde6eace0"></script>
     <script id="ld" type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -87,6 +87,44 @@
         "price": "0",
         "priceCurrency": "USD"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://calculatorpro.blog/interest-calculator.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the difference between simple and compound interest?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Simple interest is paid only on the original amount. Compound interest is paid on the original amount plus interest already earned, which makes the balance grow faster over time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which compounding option should I pick?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Match the account or product you are modelling. Savings accounts often compound daily or monthly, while many bonds pay twice a year and some certificates compound annually."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the order of deposits matter in the result?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The calculator treats deposits as happening at the end of each month. Depositing earlier in the month would add a little more interest, so real results can be slightly higher."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is my bank's advertised yield higher than the rate I entered?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Banks often quote the annual percentage yield, which already reflects compounding. A 5% rate compounded daily gives an effective yield near 5.13%."
+          }
+        }
+      ]
     }
   ]
 }
@@ -209,6 +247,26 @@
     </div>
     <div id="tb"></div>
     <p class="note" data-i18n="calc.note">Estimates only. Not financial advice.</p>
+  <div class="txt">
+<h2>Compound interest made visible</h2>
+<p>This calculator shows how a balance grows when it earns interest and you add money regularly. Enter a starting balance, a yearly rate, a time horizon, how often interest compounds and an optional monthly deposit. The tool converts the yearly rate to a monthly equivalent, then applies the compound interest formula to your starting amount and to each deposit.</p>
+<h2>An example</h2>
+<p>Start with $10,000 at 5% compounded monthly for 10 years and add nothing. The ending balance is about $16,470, so roughly $6,470 is interest earned. Add $100 a month and the balance climbs to about $32,000. The $10,000 start plus $12,000 of new deposits make up $22,000 of that, and the rest is interest.</p>
+<h2>Why compounding frequency matters</h2>
+<p>More frequent compounding pushes the annual yield slightly above the stated rate. Daily compounding at 5% gives an effective yield of about 5.13%, while annual compounding gives exactly 5%. The gap grows with the rate and the time involved. The yearly table shows how much of the balance came from deposits and how much from interest.</p>
+<p>This is the same mechanism behind savings accounts, bonds and long-term investing. Explore it further with the <a href="investment-calculator.html">investment calculator</a>, which lets contributions rise each year, and the <a href="retirement-calculator.html">retirement calculator</a>. Our guide <a href="blog-compound-interest-explained.html">how compound interest works</a> covers the formula and the rule of 72 in plain language. Returns are never guaranteed, and results are estimates that ignore taxes and fees.</p>
+<h2>Frequently asked questions</h2>
+<dl class="faq">
+  <dt>What is the difference between simple and compound interest?</dt>
+  <dd>Simple interest is paid only on the original amount. Compound interest is paid on the original amount plus interest already earned, which makes the balance grow faster over time.</dd>
+  <dt>Which compounding option should I pick?</dt>
+  <dd>Match the account or product you are modelling. Savings accounts often compound daily or monthly, while many bonds pay twice a year and some certificates compound annually.</dd>
+  <dt>Does the order of deposits matter in the result?</dt>
+  <dd>The calculator treats deposits as happening at the end of each month. Depositing earlier in the month would add a little more interest, so real results can be slightly higher.</dd>
+  <dt>Why is my bank's advertised yield higher than the rate I entered?</dt>
+  <dd>Banks often quote the annual percentage yield, which already reflects compounding. A 5% rate compounded daily gives an effective yield near 5.13%.</dd>
+</dl>
+</div>
   </main>
   <aside class="side"><h3 id="sh"></h3><div id="side" class="sidelist"></div></aside>
 </div><div class="srcbox">

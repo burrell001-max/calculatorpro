@@ -33,7 +33,7 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23003366'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='%2366cc33' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="style.css?v=bd830724fb">
 
-    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:29a6b334a3,calc-es:50e4531479,fr:b695d9e4ff,calc-fr:225d9d17bf,de:3ee821630b,calc-de:f1d6da8326,pt:41a1958525,calc-pt:3f56bd8005,ar:0c49a953a8,calc-ar:1cde6eace0"></script>
+    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:8bfac42dbb,calc-es:50e4531479,fr:1f23b718cf,calc-fr:225d9d17bf,de:df358fdb2c,calc-de:f1d6da8326,pt:a4da937b55,calc-pt:3f56bd8005,ar:f35bc19c79,calc-ar:1cde6eace0"></script>
     <script id="ld" type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -86,6 +86,44 @@
         "price": "0",
         "priceCurrency": "USD"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://calculatorpro.blog/standard-deviation-calculator.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the difference between sample and population standard deviation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The sample version divides the squared deviations by n − 1 and is used when your data is a sample of a larger group. The population version divides by n and is used when you have every value."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I enter numbers separated by spaces?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Commas, spaces and semicolons all work as separators. Anything that is not a valid number is ignored, so pasting a column from a spreadsheet usually works."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does it say I need at least two numbers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Standard deviation measures spread around the mean, and a single value has no spread. With fewer than two valid numbers the calculator shows a message instead of a result."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does a standard deviation of zero mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It means every value in the list is identical, so none of them differ from the mean. The variance is also zero in that case."
+          }
+        }
+      ]
     }
   ]
 }
@@ -208,6 +246,27 @@
     </div>
     <div id="tb"></div>
     <p class="note" data-i18n="calc.note">Estimates only. Not financial advice.</p>
+  <div class="txt">
+<h2>Measure how spread out your numbers are</h2>
+<p>Standard deviation is a single number that says how far a set of values typically sits from their average. Paste or type your numbers separated by commas, spaces or semicolons, and the calculator returns both the sample and population versions, along with the count, sum, mean and variance.</p>
+<h2>Sample or population?</h2>
+<p>Use the sample standard deviation when your numbers are a sample taken from something larger, such as 20 test scores from a whole school. It divides by n − 1, which corrects for the fact that you are estimating from part of the group. Use the population version when you have every value in the group, such as the scores of all six students in one class; it divides by n. The page shows both so you can pick the one your task requires.</p>
+<h2>A worked example</h2>
+<p>The default list is 10, 12, 23, 23, 16, 23, 21 and 16. There are 8 values, the sum is 144 and the mean is 18. The squared distances from the mean add up to 192. Dividing by 7 gives a sample variance of about 27.43 and a sample standard deviation of about 5.24. Dividing by 8 gives a population variance of 24 and a population standard deviation of about 4.90.</p>
+<h2>Reading the result</h2>
+<p>A small standard deviation means the values cluster tightly around the mean; a large one means they are spread out. If your data is skewed by a few very large or small values, the median and range may describe it better. You need at least two numbers. For step-by-step expressions, use the <a href="scientific-calculator.html">scientific calculator</a>; to compare a value against a total, try the <a href="percentage-calculator.html">percentage calculator</a>.</p>
+<h2>Frequently asked questions</h2>
+<dl class="faq">
+  <dt>What is the difference between sample and population standard deviation?</dt>
+  <dd>The sample version divides the squared deviations by n − 1 and is used when your data is a sample of a larger group. The population version divides by n and is used when you have every value.</dd>
+  <dt>Can I enter numbers separated by spaces?</dt>
+  <dd>Yes. Commas, spaces and semicolons all work as separators. Anything that is not a valid number is ignored, so pasting a column from a spreadsheet usually works.</dd>
+  <dt>Why does it say I need at least two numbers?</dt>
+  <dd>Standard deviation measures spread around the mean, and a single value has no spread. With fewer than two valid numbers the calculator shows a message instead of a result.</dd>
+  <dt>What does a standard deviation of zero mean?</dt>
+  <dd>It means every value in the list is identical, so none of them differ from the mean. The variance is also zero in that case.</dd>
+</dl>
+</div>
   </main>
   <aside class="side"><h3 id="sh"></h3><div id="side" class="sidelist"></div></aside>
 </div>

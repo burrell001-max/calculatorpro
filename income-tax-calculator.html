@@ -33,7 +33,7 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23003366'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='%2366cc33' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="style.css?v=bd830724fb">
 
-    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:29a6b334a3,calc-es:50e4531479,fr:b695d9e4ff,calc-fr:225d9d17bf,de:3ee821630b,calc-de:f1d6da8326,pt:41a1958525,calc-pt:3f56bd8005,ar:0c49a953a8,calc-ar:1cde6eace0"></script>
+    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:8bfac42dbb,calc-es:50e4531479,fr:1f23b718cf,calc-fr:225d9d17bf,de:df358fdb2c,calc-de:f1d6da8326,pt:a4da937b55,calc-pt:3f56bd8005,ar:f35bc19c79,calc-ar:1cde6eace0"></script>
     <script id="ld" type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -87,6 +87,44 @@
         "price": "0",
         "priceCurrency": "USD"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://calculatorpro.blog/income-tax-calculator.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why is my marginal rate higher than my effective rate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The marginal rate applies only to your last dollar of income. The effective rate is total tax divided by total income, which averages the lower rates paid on earlier dollars."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do 401(k) contributions reduce my tax here?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, pre-tax contributions lower the income used in the estimate. Roth contributions do not reduce current taxable income, so do not enter them in the deductions field."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this include Social Security and Medicare?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Payroll taxes are separate and generally apply to wages. State income tax is also not included, and both can change your total bill noticeably."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is this the final tax I will owe?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It ignores credits, itemized deductions and other income. Use it to understand brackets and plan, then confirm with tax software or a qualified tax professional."
+          }
+        }
+      ]
     }
   ]
 }
@@ -209,6 +247,26 @@
     </div>
     <div id="tb"></div>
     <p class="note" data-i18n="calc.note">Estimates only. Not financial advice.</p>
+  <div class="txt">
+<h2>Estimating US federal income tax</h2>
+<p>This tool estimates federal income tax for 2026 using the standard deduction and the tax brackets for single filers and married couples filing jointly. Enter your yearly income and any pre-tax deductions such as traditional 401(k) contributions. It subtracts the deduction, walks through each bracket and reports the tax, the marginal rate and the effective rate.</p>
+<h2>How the brackets work</h2>
+<p>The United States uses progressive brackets. Only the income inside each band is taxed at that band's rate, not your whole income. For a single filer with $85,000 of income and no deductions, the standard deduction of $16,100 leaves $68,900 of taxable income. The first $12,400 is taxed at 10%, the next band at 12%, and the remainder at 22%. The estimated tax is about $9,870, an effective rate near 11.6%, even though the marginal rate is 22%.</p>
+<h2>What is left out</h2>
+<p>Social Security and Medicare taxes, state income tax, credits such as the child tax credit and itemized deductions are not included. The estimate uses 2026 brackets and assumes the standard deduction. It is a planning estimate, not tax advice.</p>
+<p>See how pre-tax deductions lower your bill, then convert the result into take-home pay per month with the <a href="salary-calculator.html">salary calculator</a> and see how your pay compares with living costs using the <a href="inflation-calculator.html">inflation calculator</a>. Check what a loan payment would do to your budget with the <a href="dti-calculator.html">debt-to-income calculator</a>. Tax rules can change, so confirm the brackets with the tax authority before filing.</p>
+<h2>Frequently asked questions</h2>
+<dl class="faq">
+  <dt>Why is my marginal rate higher than my effective rate?</dt>
+  <dd>The marginal rate applies only to your last dollar of income. The effective rate is total tax divided by total income, which averages the lower rates paid on earlier dollars.</dd>
+  <dt>Do 401(k) contributions reduce my tax here?</dt>
+  <dd>Yes, pre-tax contributions lower the income used in the estimate. Roth contributions do not reduce current taxable income, so do not enter them in the deductions field.</dd>
+  <dt>Does this include Social Security and Medicare?</dt>
+  <dd>No. Payroll taxes are separate and generally apply to wages. State income tax is also not included, and both can change your total bill noticeably.</dd>
+  <dt>Is this the final tax I will owe?</dt>
+  <dd>No. It ignores credits, itemized deductions and other income. Use it to understand brackets and plan, then confirm with tax software or a qualified tax professional.</dd>
+</dl>
+</div>
   </main>
   <aside class="side"><h3 id="sh"></h3><div id="side" class="sidelist"></div></aside>
 </div><div class="srcbox">

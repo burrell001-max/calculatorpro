@@ -33,7 +33,7 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23003366'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='%2366cc33' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="style.css?v=bd830724fb">
 
-    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:29a6b334a3,calc-es:50e4531479,fr:b695d9e4ff,calc-fr:225d9d17bf,de:3ee821630b,calc-de:f1d6da8326,pt:41a1958525,calc-pt:3f56bd8005,ar:0c49a953a8,calc-ar:1cde6eace0"></script>
+    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:8bfac42dbb,calc-es:50e4531479,fr:1f23b718cf,calc-fr:225d9d17bf,de:df358fdb2c,calc-de:f1d6da8326,pt:a4da937b55,calc-pt:3f56bd8005,ar:f35bc19c79,calc-ar:1cde6eace0"></script>
     <script id="ld" type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -86,6 +86,44 @@
         "price": "0",
         "priceCurrency": "USD"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://calculatorpro.blog/time-calculator.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What happens if I subtract a larger time from a smaller one?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The result is negative and shown with a minus sign in front of the h:mm:ss value. The other rows show the same negative duration in seconds, minutes and hours."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I enter minutes above 59?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Minutes and seconds are added up in total, so 90 minutes is accepted and converted into one hour and 30 minutes."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it handle days?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Very long durations are shown as many hours, for example 48:00:00 for two days. Use the date calculator for calendar days."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I read the decimal hours row?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Decimal hours divides the duration by 3,600. One hour and 30 minutes shows as 1.5, which matches the decimal format many timesheet systems use."
+          }
+        }
+      ]
     }
   ]
 }
@@ -208,6 +246,27 @@
     </div>
     <div id="tb"></div>
     <p class="note" data-i18n="calc.note">Estimates only. Not financial advice.</p>
+  <div class="txt">
+<h2>Adding and subtracting time</h2>
+<p>The time calculator adds or subtracts two lengths of time, each entered as hours, minutes and seconds. It works like a stopwatch calculator: the result is shown in h:mm:ss format, with extra rows for the same duration in total seconds, total minutes and decimal hours. Negative results keep a minus sign, which is useful when you subtract a longer duration from a shorter one.</p>
+<h2>How the result is built</h2>
+<p>The calculator converts each time to seconds, applies the chosen operation, then converts back. Seconds above 59 roll into minutes and minutes above 59 roll into hours. The format keeps two digits on minutes and seconds, so two hours and five minutes reads as 2:05:00 rather than 2:5:0.</p>
+<h3>A worked example</h3>
+<p>Suppose one task takes 2 hours 45 minutes and a second takes 1 hour 30 minutes 15 seconds. Added together, the total is 4:15:15. The same entry under Subtract gives 1:14:45. Total hours, about 4.25, is handy if you need a decimal figure for a timesheet or a billing sheet.</p>
+<h2>Where it helps</h2>
+<p>Use it for summing training sessions, video lengths, travel legs or study blocks. It is also handy for checking whether a set of short tasks fits inside a fixed window, such as a meeting agenda or a rehearsal. Remember to enter zero in the fields you do not need. To find the length of one shift between a start and an end clock time, the <a href="hours-calculator.html">hours calculator</a> is quicker. To count days instead of hours, open the <a href="date-calculator.html">date calculator</a>.</p>
+<h2>Frequently asked questions</h2>
+<dl class="faq">
+  <dt>What happens if I subtract a larger time from a smaller one?</dt>
+  <dd>The result is negative and shown with a minus sign in front of the h:mm:ss value. The other rows show the same negative duration in seconds, minutes and hours.</dd>
+  <dt>Can I enter minutes above 59?</dt>
+  <dd>Yes. Minutes and seconds are added up in total, so 90 minutes is accepted and converted into one hour and 30 minutes.</dd>
+  <dt>Does it handle days?</dt>
+  <dd>No. Very long durations are shown as many hours, for example 48:00:00 for two days. Use the date calculator for calendar days.</dd>
+  <dt>How do I read the decimal hours row?</dt>
+  <dd>Decimal hours divides the duration by 3,600. One hour and 30 minutes shows as 1.5, which matches the decimal format many timesheet systems use.</dd>
+</dl>
+</div>
   </main>
   <aside class="side"><h3 id="sh"></h3><div id="side" class="sidelist"></div></aside>
 </div>

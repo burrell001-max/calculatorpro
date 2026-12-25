@@ -33,7 +33,7 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23003366'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='%2366cc33' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="style.css?v=bd830724fb">
 
-    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:29a6b334a3,calc-es:50e4531479,fr:b695d9e4ff,calc-fr:225d9d17bf,de:3ee821630b,calc-de:f1d6da8326,pt:41a1958525,calc-pt:3f56bd8005,ar:0c49a953a8,calc-ar:1cde6eace0"></script>
+    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:8bfac42dbb,calc-es:50e4531479,fr:1f23b718cf,calc-fr:225d9d17bf,de:df358fdb2c,calc-de:f1d6da8326,pt:a4da937b55,calc-pt:3f56bd8005,ar:f35bc19c79,calc-ar:1cde6eace0"></script>
     <script id="ld" type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -86,6 +86,44 @@
         "price": "0",
         "priceCurrency": "USD"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://calculatorpro.blog/volume-calculator.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the difference between volume and surface area?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Volume is the amount of space inside a shape, measured in cubic units. Surface area is the total area of the outside, measured in square units. The calculator reports both."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it convert feet to metres?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Enter every dimension in the same unit, such as feet or centimetres, and the results use that unit. The calculator only does the geometry."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I get the volume of a cone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Choose Cone, enter the base radius as Dimension 1 and the height as Dimension 2. The result is one-third of a cylinder with the same radius and height."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use it for a sphere's surface area?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Choose Sphere and enter the radius as Dimension 1. The volume uses four-thirds π r³ and the surface area uses 4 π r²."
+          }
+        }
+      ]
     }
   ]
 }
@@ -208,6 +246,33 @@
     </div>
     <div id="tb"></div>
     <p class="note" data-i18n="calc.note">Estimates only. Not financial advice.</p>
+  <div class="txt">
+<h2>Volume and surface area of common shapes</h2>
+<p>This calculator handles five common shapes: cube, box, sphere, cylinder and cone. Pick the shape, then enter the dimensions it needs. The page shows the volume first and the surface area below it, both in the same units you typed.</p>
+<h2>Which dimensions to enter</h2>
+<ul>
+<li><strong>Cube:</strong> use Dimension 1 as the edge length.</li>
+<li><strong>Box:</strong> use all three fields for length, width and height.</li>
+<li><strong>Sphere:</strong> use Dimension 1 as the radius.</li>
+<li><strong>Cylinder and cone:</strong> use Dimension 1 as the radius and Dimension 2 as the height.</li>
+</ul>
+<h2>The formulas</h2>
+<p>A cube is the edge cubed, with surface area six times the edge squared. A box is length × width × height. A sphere is four-thirds π × r³. A cylinder is π × r² × height, and a cone is one-third of that. Surface area is the total area of the outside faces, which matters when you need to paint, wrap or coat the object.</p>
+<h2>A worked example</h2>
+<p>The default is a box with dimensions 3, 4 and 5. Its volume is 3 × 4 × 5 = 60 cubic units. Its surface area is 2 × (3×4 + 4×5 + 3×5) = 94 square units. If you switch to a cylinder with radius 3 and height 4, the volume becomes about 113.1 cubic units.</p>
+<p>The tool does not convert units, so keep all dimensions in the same unit. For a poured slab, the <a href="concrete-calculator.html">concrete calculator</a> turns volume into bags; for general arithmetic, use the <a href="scientific-calculator.html">scientific calculator</a>.</p>
+<h2>Frequently asked questions</h2>
+<dl class="faq">
+  <dt>What is the difference between volume and surface area?</dt>
+  <dd>Volume is the amount of space inside a shape, measured in cubic units. Surface area is the total area of the outside, measured in square units. The calculator reports both.</dd>
+  <dt>Does it convert feet to metres?</dt>
+  <dd>No. Enter every dimension in the same unit, such as feet or centimetres, and the results use that unit. The calculator only does the geometry.</dd>
+  <dt>How do I get the volume of a cone?</dt>
+  <dd>Choose Cone, enter the base radius as Dimension 1 and the height as Dimension 2. The result is one-third of a cylinder with the same radius and height.</dd>
+  <dt>Can I use it for a sphere's surface area?</dt>
+  <dd>Yes. Choose Sphere and enter the radius as Dimension 1. The volume uses four-thirds π r³ and the surface area uses 4 π r².</dd>
+</dl>
+</div>
   </main>
   <aside class="side"><h3 id="sh"></h3><div id="side" class="sidelist"></div></aside>
 </div>

@@ -462,9 +462,17 @@ window.I18N = {
     "tool.volume": "Calculadora de volumen"
   },
   "meta": {
+    "blog-post:amortization-explained": {
+      "title": "La amortización explicada: cómo se reparte cada cuota | CalculatorPro",
+      "desc": "La amortización explica por qué las primeras cuotas son casi todo intereses. Ve la fórmula en palabras, un ejemplo resuelto y cómo cambia el calendario al pagar capital extra."
+    },
     "blog-post:bmi-explained": {
       "title": "El IMC explicado: qué significa el número y qué no ve | CalculatorPro",
       "desc": "El índice de masa corporal es una herramienta de cribado rápida, no un diagnóstico. Aprende cómo se calcula, qué significan las categorías y cuándo la cintura o la grasa corporal dicen más."
+    },
+    "blog-post:compound-interest-explained": {
+      "title": "Cómo funciona el interés compuesto (con ejemplos) | CalculatorPro",
+      "desc": "El interés compuesto paga intereses sobre tus intereses. Descubre la fórmula, la frecuencia de capitalización, la regla del 72 y cómo las mismas matemáticas juegan en contra del deudor."
     },
     "blog-post:how-many-calories-a-day": {
       "title": "¿Cuántas calorías al día? Guía práctica de tus necesidades energéticas | CalculatorPro",
@@ -497,6 +505,10 @@ window.I18N = {
     "blog-post:how-extra-payments-cut-interest": {
       "title": "Cómo los pagos extra reducen los intereses de la hipoteca | CalculatorPro",
       "desc": "Pagar un poco más a capital acorta la hipoteca y reduce los intereses totales. Así funcionan las cuentas y cuándo no conviene pagar de más."
+    },
+    "blog-post:how-mortgages-work": {
+      "title": "Cómo funciona una hipoteca: guía sencilla | CalculatorPro",
+      "desc": "Una hipoteca convierte la compra de una vivienda en una cuota mensual. Descubre cómo encajan capital, intereses, escrow, seguro hipotecario y plazo, y cómo comparar ofertas."
     },
     "blog-post:how-much-house-can-you-afford": {
       "title": "¿Cuánta casa puedes permitirte? | CalculatorPro",

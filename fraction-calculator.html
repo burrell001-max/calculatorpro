@@ -33,7 +33,7 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23003366'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='%2366cc33' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="style.css?v=bd830724fb">
 
-    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:29a6b334a3,calc-es:50e4531479,fr:b695d9e4ff,calc-fr:225d9d17bf,de:3ee821630b,calc-de:f1d6da8326,pt:41a1958525,calc-pt:3f56bd8005,ar:0c49a953a8,calc-ar:1cde6eace0"></script>
+    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:8bfac42dbb,calc-es:50e4531479,fr:1f23b718cf,calc-fr:225d9d17bf,de:df358fdb2c,calc-de:f1d6da8326,pt:a4da937b55,calc-pt:3f56bd8005,ar:f35bc19c79,calc-ar:1cde6eace0"></script>
     <script id="ld" type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -86,6 +86,44 @@
         "price": "0",
         "priceCurrency": "USD"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://calculatorpro.blog/fraction-calculator.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does the fraction calculator reduce the answer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Every result is divided by the greatest common divisor of the numerator and denominator, so 2/4 becomes 1/2 and 6/4 becomes 3/2. The mixed-number row shows the whole part separately."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I enter a negative fraction?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Put the minus sign on the numerator, for example -1 over 2. The calculator keeps the denominator positive and moves any sign to the top, so the reduced answer is displayed clearly."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why can the denominator not be zero?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A fraction with a zero denominator is undefined, because no number multiplied by zero gives a non-zero numerator. The page shows a warning instead of a number when either denominator is zero."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can it handle mixed numbers?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Enter each mixed number as an improper fraction first, such as 7/4 for 1 3/4. The result is then shown back as a mixed number, which is easier to read."
+          }
+        }
+      ]
     }
   ]
 }
@@ -208,6 +246,27 @@
     </div>
     <div id="tb"></div>
     <p class="note" data-i18n="calc.note">Estimates only. Not financial advice.</p>
+  <div class="txt">
+<h2>Adding, subtracting and simplifying fractions</h2>
+<p>This tool takes two fractions, applies the operation you pick, and shows the answer in its simplest form. Enter the first numerator and denominator, choose add, subtract, multiply or divide, then enter the second fraction. The calculator also shows the answer as a mixed number and as a decimal.</p>
+<h2>How the arithmetic works</h2>
+<p>To add or subtract, the tool converts both fractions to a common denominator, combines the numerators, and then divides both parts by their greatest common divisor. For multiplication it multiplies numerators and denominators directly. For division it multiplies the first fraction by the flipped second fraction. In every case the result is reduced, and the denominator is kept positive.</p>
+<h2>A worked example</h2>
+<p>Take 1/2 + 1/3, the default values. The common denominator is 6, so 1/2 becomes 3/6 and 1/3 becomes 2/6. Adding gives 5/6, which cannot be reduced further. As a decimal that is about 0.8333. If you instead divide 1/2 by 1/3, the calculator multiplies 1/2 by 3/1 and returns 3/2, or 1 1/2.</p>
+<h2>When to use it</h2>
+<p>Fractions come up in cooking, woodworking, measurements and homework, and a reduced answer is easier to compare with a ruler or a measuring cup. Two inputs are protected: a denominator of zero is rejected, and dividing by a fraction with a numerator of zero returns a clear message instead of an error. To turn a fraction into a percentage, use the <a href="percentage-calculator.html">percentage calculator</a>; for mixed sums with powers and brackets, use the <a href="scientific-calculator.html">scientific calculator</a>.</p>
+<h2>Frequently asked questions</h2>
+<dl class="faq">
+  <dt>Does the fraction calculator reduce the answer?</dt>
+  <dd>Yes. Every result is divided by the greatest common divisor of the numerator and denominator, so 2/4 becomes 1/2 and 6/4 becomes 3/2. The mixed-number row shows the whole part separately.</dd>
+  <dt>How do I enter a negative fraction?</dt>
+  <dd>Put the minus sign on the numerator, for example -1 over 2. The calculator keeps the denominator positive and moves any sign to the top, so the reduced answer is displayed clearly.</dd>
+  <dt>Why can the denominator not be zero?</dt>
+  <dd>A fraction with a zero denominator is undefined, because no number multiplied by zero gives a non-zero numerator. The page shows a warning instead of a number when either denominator is zero.</dd>
+  <dt>Can it handle mixed numbers?</dt>
+  <dd>Enter each mixed number as an improper fraction first, such as 7/4 for 1 3/4. The result is then shown back as a mixed number, which is easier to read.</dd>
+</dl>
+</div>
   </main>
   <aside class="side"><h3 id="sh"></h3><div id="side" class="sidelist"></div></aside>
 </div>

@@ -33,7 +33,7 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23003366'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='%2366cc33' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="style.css?v=bd830724fb">
 
-    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:29a6b334a3,calc-es:50e4531479,fr:b695d9e4ff,calc-fr:225d9d17bf,de:3ee821630b,calc-de:f1d6da8326,pt:41a1958525,calc-pt:3f56bd8005,ar:0c49a953a8,calc-ar:1cde6eace0"></script>
+    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:8bfac42dbb,calc-es:50e4531479,fr:1f23b718cf,calc-fr:225d9d17bf,de:df358fdb2c,calc-de:f1d6da8326,pt:a4da937b55,calc-pt:3f56bd8005,ar:f35bc19c79,calc-ar:1cde6eace0"></script>
     <script id="ld" type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -87,6 +87,44 @@
         "price": "0",
         "priceCurrency": "USD"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://calculatorpro.blog/investment-calculator.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What annual return is realistic?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Long-run stock market returns have averaged around 7% a year before inflation in the United States, but returns vary widely from decade to decade. A range from 4% to 8% is useful for planning."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the calculator include fees and taxes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Fund fees and taxes reduce the real result. A fee of 0.5% a year sounds small but can cut a large share of growth over several decades, so subtract it from your return assumption."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I include the yearly contribution increase?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use it if you plan to raise your savings as income grows. Even a 2% annual increase can meaningfully lift the final balance over a long period."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can the balance go down in real life?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. This tool shows a smooth average path. Market drops are normal, and the value of an investment can fall as well as rise."
+          }
+        }
+      ]
     }
   ]
 }
@@ -209,6 +247,26 @@
     </div>
     <div id="tb"></div>
     <p class="note" data-i18n="calc.note">Estimates only. Not financial advice.</p>
+  <div class="txt">
+<h2>Growing an investment over time</h2>
+<p>This calculator projects how a lump sum and regular monthly contributions can grow. It differs from the simple interest tool because you can raise your contribution each year, which models pay rises or a habit of increasing savings. Enter a starting amount, a monthly contribution, a yearly increase percentage, an expected return and a number of years.</p>
+<h2>How the projection is calculated</h2>
+<p>Each month the balance earns one twelfth of the annual return, then the contribution for that month is added. Once a year the contribution steps up by the percentage you set. The yearly table shows how much you put in, how much came from earnings and the ending balance. The defaults assume $10,000 to start, $500 a month, a 7% return, no annual increase and 20 years.</p>
+<h2>Reading the result honestly</h2>
+<p>The difference between the contributed total and the ending balance is the power of compounding: earnings themselves earn more over time. But a steady 7% every year is a simplification. Real investments move up and down, fees take a slice, and taxes depend on the account. A lower return assumption, such as 5%, gives a more cautious range.</p>
+<p>Use the tool to compare scenarios, not to predict the future. See the effect of inflation in the <a href="inflation-calculator.html">inflation calculator</a>, test a savings plan for retirement in the <a href="retirement-calculator.html">retirement calculator</a>, and read <a href="blog-compound-interest-explained.html">how compound interest works</a> for the underlying math. Results are illustrative and not investment advice.</p>
+<h2>Frequently asked questions</h2>
+<dl class="faq">
+  <dt>What annual return is realistic?</dt>
+  <dd>Long-run stock market returns have averaged around 7% a year before inflation in the United States, but returns vary widely from decade to decade. A range from 4% to 8% is useful for planning.</dd>
+  <dt>Does the calculator include fees and taxes?</dt>
+  <dd>No. Fund fees and taxes reduce the real result. A fee of 0.5% a year sounds small but can cut a large share of growth over several decades, so subtract it from your return assumption.</dd>
+  <dt>Should I include the yearly contribution increase?</dt>
+  <dd>Use it if you plan to raise your savings as income grows. Even a 2% annual increase can meaningfully lift the final balance over a long period.</dd>
+  <dt>Can the balance go down in real life?</dt>
+  <dd>Yes. This tool shows a smooth average path. Market drops are normal, and the value of an investment can fall as well as rise.</dd>
+</dl>
+</div>
   </main>
   <aside class="side"><h3 id="sh"></h3><div id="side" class="sidelist"></div></aside>
 </div><div class="srcbox">

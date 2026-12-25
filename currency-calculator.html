@@ -33,7 +33,7 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23003366'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='%2366cc33' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="style.css?v=bd830724fb">
 
-    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:29a6b334a3,calc-es:50e4531479,fr:b695d9e4ff,calc-fr:225d9d17bf,de:3ee821630b,calc-de:f1d6da8326,pt:41a1958525,calc-pt:3f56bd8005,ar:0c49a953a8,calc-ar:1cde6eace0"></script>
+    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:8bfac42dbb,calc-es:50e4531479,fr:1f23b718cf,calc-fr:225d9d17bf,de:df358fdb2c,calc-de:f1d6da8326,pt:a4da937b55,calc-pt:3f56bd8005,ar:f35bc19c79,calc-ar:1cde6eace0"></script>
     <script id="ld" type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -87,6 +87,44 @@
         "price": "0",
         "priceCurrency": "USD"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://calculatorpro.blog/currency-calculator.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why can't the calculator show live exchange rates?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Live rates need a data provider that updates continuously. This site runs entirely in your browser with no third-party data feed, so you enter the rate you have found."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between the mid-market rate and the rate I get?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The mid-market rate is the midpoint between buy and sell prices on the currency market. Providers add a margin and sometimes a fee, so your actual rate is lower when buying foreign currency."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which direction does the rate go?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The rate means one unit of the From currency equals that many units of the To currency. If one US dollar equals 0.92 euros, enter 0.92 to convert dollars to euros."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Are there fees for paying by card abroad?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Many cards charge a foreign transaction fee, often a small percentage of each purchase. Check your card's terms before relying on it overseas, and always choose to be billed in the local currency."
+          }
+        }
+      ]
     }
   ]
 }
@@ -209,6 +247,26 @@
     </div>
     <div id="tb"></div>
     <p class="note" data-i18n="calc.note">Estimates only. Not financial advice.</p>
+  <div class="txt">
+<h2>Converting with a rate you supply</h2>
+<p>This calculator converts an amount from one currency to another using an exchange rate that you enter. Type the amount, the two currency codes and the rate: how many units of the second currency one unit of the first buys. It multiplies the amount by the rate and also shows the reverse rate.</p>
+<h2>Why the rate is manual</h2>
+<p>Exchange rates move all day. Rather than show a stale figure and pretend it is current, the tool asks you to look up today's rate from your bank, card issuer or a currency service and type it in. The result is only as accurate as the rate you entered.</p>
+<h2>What a bank adds on top</h2>
+<p>The rate you see on a news site is the mid-market rate. Banks, airport kiosks and card networks usually add a margin or a fixed fee, so the rate you actually get is worse. When comparing options, convert the same amount at each provider's real rate, including fees, and check the total you would receive.</p>
+<p>The defaults convert 100 US dollars to euros at 0.92, giving 92 euros. The reverse rate shows that one euro buys about 1.09 dollars. This tool is for quick estimates, not accounting. For planning a trip budget, compare totals with the <a href="percentage-calculator.html">percentage calculator</a> for taxes or surcharges and the <a href="tip.html">tip calculator</a> for service charges. Figures are estimates only.</p>
+<h2>Frequently asked questions</h2>
+<dl class="faq">
+  <dt>Why can't the calculator show live exchange rates?</dt>
+  <dd>Live rates need a data provider that updates continuously. This site runs entirely in your browser with no third-party data feed, so you enter the rate you have found.</dd>
+  <dt>What is the difference between the mid-market rate and the rate I get?</dt>
+  <dd>The mid-market rate is the midpoint between buy and sell prices on the currency market. Providers add a margin and sometimes a fee, so your actual rate is lower when buying foreign currency.</dd>
+  <dt>Which direction does the rate go?</dt>
+  <dd>The rate means one unit of the From currency equals that many units of the To currency. If one US dollar equals 0.92 euros, enter 0.92 to convert dollars to euros.</dd>
+  <dt>Are there fees for paying by card abroad?</dt>
+  <dd>Many cards charge a foreign transaction fee, often a small percentage of each purchase. Check your card's terms before relying on it overseas, and always choose to be billed in the local currency.</dd>
+</dl>
+</div>
   </main>
   <aside class="side"><h3 id="sh"></h3><div id="side" class="sidelist"></div></aside>
 </div><div class="srcbox">

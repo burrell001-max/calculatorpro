@@ -33,7 +33,7 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23003366'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='%2366cc33' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="style.css?v=bd830724fb">
 
-    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:29a6b334a3,calc-es:50e4531479,fr:b695d9e4ff,calc-fr:225d9d17bf,de:3ee821630b,calc-de:f1d6da8326,pt:41a1958525,calc-pt:3f56bd8005,ar:0c49a953a8,calc-ar:1cde6eace0"></script>
+    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:8bfac42dbb,calc-es:50e4531479,fr:1f23b718cf,calc-fr:225d9d17bf,de:df358fdb2c,calc-de:f1d6da8326,pt:a4da937b55,calc-pt:3f56bd8005,ar:f35bc19c79,calc-ar:1cde6eace0"></script>
     <script id="ld" type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -87,6 +87,44 @@
         "price": "0",
         "priceCurrency": "USD"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://calculatorpro.blog/calorie-calculator.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is the calorie estimate the same for men and women?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The Mifflin-St Jeor equation adds 5 for men and subtracts 161 for women before applying the activity factor. That reflects average differences in resting metabolism. Individual results still vary with body composition, age, hormones and health conditions."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does my watch show a different number?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Wearables estimate energy from heart rate and motion, and their formulas differ. This calculator uses a published resting equation and a simple activity multiplier. Treat both as rough guides and compare them with your weight trend over several weeks."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much weight will a 500-calorie deficit lose?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A deficit of 500 calories a day is often described as about one pound a week, because a pound of body weight is roughly 3,500 calories. Real loss slows as you get lighter and can be masked by water shifts, so weekly averages matter more than daily readings."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I eat back the calories I exercise?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The activity factor already includes your usual training, so the total estimate covers it. Adding extra food for every workout can cancel the deficit. If your activity changes a lot from week to week, adjust the activity level instead."
+          }
+        }
+      ]
     }
   ]
 }
@@ -209,6 +247,26 @@
     </div>
     <div id="tb"></div>
     <p class="note" data-i18n="calc.note">Estimates only. Not financial advice.</p>
+  <div class="txt">
+<h2>How many calories you burn in a day</h2>
+<p>This calculator estimates your total daily energy expenditure: the calories your body uses in a day at the activity level you choose. It first finds your resting energy with the Mifflin-St Jeor equation, using age, sex, height and weight. That resting figure is your basal metabolic rate, or BMR. It then multiplies the BMR by an activity factor between 1.2 for a mostly seated day and 1.9 for very heavy training or physical work.</p>
+<h2>An example with the default values</h2>
+<p>Take a 30-year-old man who is 5 ft 10 in (70 inches) tall and weighs 170 lb. Weight converts to about 77.1 kg and height to 177.8 cm. The Mifflin-St Jeor result is 10 x 77.1 + 6.25 x 177.8 - 5 x 30 + 5, which is about 1,737 calories at rest. With the default light activity factor of 1.375, the daily total is about 2,388 calories. The calculator also shows a plan with 500 calories less for gradual loss of about one pound a week, and 500 more for gradual gain.</p>
+<h2>What the activity factor means</h2>
+<p>Most people overestimate how active they are. A desk job with a short walk counts as light. Moderate means training three to five days a week. Very active covers hard training six or seven days a week, or a physical job. If weight is not moving the way the estimate predicts after three or four weeks, adjust the factor or portions rather than trusting one number.</p>
+<p>The 500-calorie offset comes from the rough rule that a pound of body weight is near 3,500 calories. It is a starting point, not a promise. Check the resting figure separately with the <a href="bmr-calculator.html">BMR calculator</a>, plan the macronutrient split with the <a href="macro-calculator.html">macro calculator</a>, and read more in the guide on <a href="blog-how-many-calories-a-day.html">how many calories a day you need</a>. Very low calorie diets should be supervised by a doctor. This is a general estimate, not medical advice.</p>
+<h2>Frequently asked questions</h2>
+<dl class="faq">
+  <dt>Is the calorie estimate the same for men and women?</dt>
+  <dd>The Mifflin-St Jeor equation adds 5 for men and subtracts 161 for women before applying the activity factor. That reflects average differences in resting metabolism. Individual results still vary with body composition, age, hormones and health conditions.</dd>
+  <dt>Why does my watch show a different number?</dt>
+  <dd>Wearables estimate energy from heart rate and motion, and their formulas differ. This calculator uses a published resting equation and a simple activity multiplier. Treat both as rough guides and compare them with your weight trend over several weeks.</dd>
+  <dt>How much weight will a 500-calorie deficit lose?</dt>
+  <dd>A deficit of 500 calories a day is often described as about one pound a week, because a pound of body weight is roughly 3,500 calories. Real loss slows as you get lighter and can be masked by water shifts, so weekly averages matter more than daily readings.</dd>
+  <dt>Should I eat back the calories I exercise?</dt>
+  <dd>The activity factor already includes your usual training, so the total estimate covers it. Adding extra food for every workout can cancel the deficit. If your activity changes a lot from week to week, adjust the activity level instead.</dd>
+</dl>
+</div>
   </main>
   <aside class="side"><h3 id="sh"></h3><div id="side" class="sidelist"></div></aside>
 </div><div class="srcbox">

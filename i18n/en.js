@@ -308,7 +308,7 @@ window.I18N = {
     "privacy.h2Rights": "Your rights",
     "privacy.h2Third": "Third parties",
     "privacy.linkContact": "Contact page",
-    "privacy.pAds": "CalculatorPro is free and funded by ads served through Google AdSense (publisher ID ca-pub-5783852883880667), and ads appear on the pages now. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve ads based on your visit to this site and/or other sites on the Internet. In the EEA, the UK and Switzerland, a Google-certified consent message from Google Privacy & messaging (Funding Choices) asks for your consent before advertising cookies are used. Advertising and analytics storage default to denied in those regions under Google Consent Mode v2, and you can change or withdraw your choice at any time through the privacy settings control in that message. You can opt out of personalised advertising in Google Ads Settings (https://adssettings.google.com), at www.aboutads.info, or at www.youronlinechoices.eu, and read how Google uses data from sites that use its services at https://policies.google.com/technologies/partner-sites. Blocking cookies does not stop the calculators working. Your inputs are processed only in your browser and are never sent to us.",
+    "privacy.pAds": "CalculatorPro is free and funded by ads served through Google AdSense (publisher ID ca-pub-5783852883880667), and ads appear on the pages now. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve ads based on your visit to this site and/or other sites on the Internet. In the EEA, the UK and Switzerland, a Google-certified consent message from Google Privacy & messaging (Funding Choices) asks for your consent before advertising cookies are used. Advertising and analytics storage default to denied in those regions under Google Consent Mode v2, and you can change or withdraw your choice at any time through the privacy settings control in that message. Blocking cookies does not stop the calculators working. Your inputs are processed only in your browser and are never sent to us.",
     "privacy.pAnalytics": "Pageviews are counted with GoatCounter, a small analytics service that uses no cookies. It sets no cookie and no identifier that could follow you to other sites, and it stores no personal data: your IP address and browser details are used only in memory and never saved, and nothing you type into a calculator is sent. What is kept are anonymous daily totals: which pages were opened, how often a BMI result was calculated, the referring site, browser name, screen width and country. GoatCounter itself needs no consent choice, and blocking it does not affect any calculator. Google Tag Manager also loads on the site and loads the Google tags described above; advertising cookies set by Google and its partners are covered by the Google consent message.",
     "privacy.pCalc": "Everything you type into a calculator is processed on your device by JavaScript. We do not collect, transmit or store your numbers, and there is no account or login.",
     "privacy.pChanges": "We may update this policy as the site changes, and we will change the date at the top when we do. Material changes, such as adding a new advertising or analytics provider, will be described here before they take effect.",
@@ -480,6 +480,10 @@ window.I18N = {
       "title": "15-Year vs. 30-Year Mortgage: Which Fits Your Budget? | CalculatorPro",
       "desc": "A shorter mortgage saves interest but raises the monthly payment. Compare the real trade-offs between 15-year and 30-year loans before you choose."
     },
+    "blog-post:amortization-explained": {
+      "title": "Amortization Explained: How Each Payment Splits | CalculatorPro",
+      "desc": "Amortization is why early loan payments are mostly interest. See the formula in plain words, a worked example, and how extra principal changes the schedule."
+    },
     "blog-post:bmi-explained": {
       "title": "BMI Explained: What the Number Means and What It Misses | CalculatorPro",
       "desc": "Body mass index is a quick screening tool, not a diagnosis. Learn how BMI is calculated, what the categories mean and when waist size or body fat tells you more."
@@ -487,6 +491,10 @@ window.I18N = {
     "blog-post:closing-costs-explained": {
       "title": "Closing Costs Explained: What You Pay at the Table | CalculatorPro",
       "desc": "Closing costs add thousands to a home purchase. See the line items, who typically pays them, and how to review the numbers before you sign."
+    },
+    "blog-post:compound-interest-explained": {
+      "title": "How Compound Interest Works (With Examples) | CalculatorPro",
+      "desc": "Compound interest pays interest on your interest. See the formula, how compounding frequency works, the rule of 72, and how the same math works against borrowers."
     },
     "blog-post:debt-to-income-ratio-explained": {
       "title": "Debt-to-Income Ratio: The Number Lenders Check First | CalculatorPro",
@@ -499,6 +507,10 @@ window.I18N = {
     "blog-post:how-many-calories-a-day": {
       "title": "How Many Calories a Day? A Practical Guide to Your Energy Needs | CalculatorPro",
       "desc": "Daily calorie needs depend on your body, your activity and your goal. Learn how the estimate is built, why the 3,500-calorie rule is rough and how to adjust without guessing."
+    },
+    "blog-post:how-mortgages-work": {
+      "title": "How Mortgages Work: A Plain-English Guide | CalculatorPro",
+      "desc": "A mortgage turns a home purchase into a monthly payment. Learn how principal, interest, escrow, PMI and term fit together, and how to compare loan offers."
     },
     "blog-post:how-much-house-can-you-afford": {
       "title": "How Much House Can You Afford? | CalculatorPro",

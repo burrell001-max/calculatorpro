@@ -33,7 +33,7 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23003366'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='%2366cc33' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="style.css?v=bd830724fb">
 
-    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:29a6b334a3,calc-es:50e4531479,fr:b695d9e4ff,calc-fr:225d9d17bf,de:3ee821630b,calc-de:f1d6da8326,pt:41a1958525,calc-pt:3f56bd8005,ar:0c49a953a8,calc-ar:1cde6eace0"></script>
+    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:8bfac42dbb,calc-es:50e4531479,fr:1f23b718cf,calc-fr:225d9d17bf,de:df358fdb2c,calc-de:f1d6da8326,pt:a4da937b55,calc-pt:3f56bd8005,ar:f35bc19c79,calc-ar:1cde6eace0"></script>
     <script id="ld" type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -86,6 +86,44 @@
         "price": "0",
         "priceCurrency": "USD"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://calculatorpro.blog/percentage-calculator.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I calculate a percentage increase?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Choose the change option, enter the old value as X and the new value as Y. The calculator subtracts X from Y, divides by the size of X and multiplies by 100. A rise from 50 to 60 shows +20 percent."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is a 20 percent discount then a 20 percent increase not back to the start?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Each percentage uses a different base. The discount applies to the higher price and the increase applies to the lower one, so the two amounts are not equal."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does the second option mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It answers questions such as 30 out of 150 is what percent. Enter 30 as X and 150 as Y, and the calculator divides 30 by 150 to return 20 percent."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can the change be negative?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. If Y is smaller than X the result is shown with a minus sign, which means a decrease. The Difference row shows the raw amount of the change."
+          }
+        }
+      ]
     }
   ]
 }
@@ -208,6 +246,31 @@
     </div>
     <div id="tb"></div>
     <p class="note" data-i18n="calc.note">Estimates only. Not financial advice.</p>
+  <div class="txt">
+<h2>Three percentage questions in one tool</h2>
+<p>Percentages show up in discounts, tips, grades and pay rises, and most of them are one of three questions. Pick the question from the dropdown, enter X and Y, and the calculator gives the answer. The options are: what is X percent of Y, X is what percent of Y, and the percentage change from X to Y.</p>
+<h2>The formulas</h2>
+<ul>
+<li><strong>X percent of Y:</strong> divide X by 100, then multiply by Y.</li>
+<li><strong>X is what percent of Y:</strong> divide X by Y, then multiply by 100.</li>
+<li><strong>Change from X to Y:</strong> subtract X from Y, divide by the absolute value of X, then multiply by 100. A positive result is an increase and a negative result is a decrease.</li>
+</ul>
+<h2>Worked examples</h2>
+<p>With the defaults X = 20 and Y = 150: 20 percent of 150 is 30. 20 is 13.33 percent of 150. A change from 20 to 150 is an increase of 650 percent. A more everyday case: a $80 jacket reduced by 25 percent costs $60, and a pay rise from $50,000 to $55,000 is a 10 percent increase.</p>
+<h2>Watch the base</h2>
+<p>Percentage change always uses the starting value as the base, so a 20 percent fall followed by a 20 percent rise does not return you to where you began. A decrease from 100 to 80 is 20 percent, but the rise from 80 back to 100 is 25 percent. The calculator rejects a zero divisor for the second and third questions. For turning the result into a fraction, see the <a href="fraction-calculator.html">fraction calculator</a>; for weighted course grades, use the <a href="grade-calculator.html">grade calculator</a>.</p>
+<h2>Frequently asked questions</h2>
+<dl class="faq">
+  <dt>How do I calculate a percentage increase?</dt>
+  <dd>Choose the change option, enter the old value as X and the new value as Y. The calculator subtracts X from Y, divides by the size of X and multiplies by 100. A rise from 50 to 60 shows +20 percent.</dd>
+  <dt>Why is a 20 percent discount then a 20 percent increase not back to the start?</dt>
+  <dd>Each percentage uses a different base. The discount applies to the higher price and the increase applies to the lower one, so the two amounts are not equal.</dd>
+  <dt>What does the second option mean?</dt>
+  <dd>It answers questions such as 30 out of 150 is what percent. Enter 30 as X and 150 as Y, and the calculator divides 30 by 150 to return 20 percent.</dd>
+  <dt>Can the change be negative?</dt>
+  <dd>Yes. If Y is smaller than X the result is shown with a minus sign, which means a decrease. The Difference row shows the raw amount of the change.</dd>
+</dl>
+</div>
   </main>
   <aside class="side"><h3 id="sh"></h3><div id="side" class="sidelist"></div></aside>
 </div>

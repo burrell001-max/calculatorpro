@@ -37,6 +37,7 @@ import { pathToFileURL } from "node:url";
 import { groups, LANGS, LANG_LABEL, OG_LOCALE } from "../content/calculators.mjs";
 import { CALCULATORS, CALC_BY_KEY, CALC_SLUGS } from "../content/calc-pages.mjs";
 import { DE_EXTRA } from "../content/calc-de-extras.mjs";
+import { EN_EXTRA } from "../content/calc-en-extras.mjs";
 import { PAGE_SOURCES, REVIEWED } from "../content/sources.mjs";
 import { blogIndexMeta, sitemapMeta } from "../content/meta.mjs";
 
@@ -257,6 +258,9 @@ function crumbs(list) {
   return `<nav class="crumb" aria-label="Breadcrumb">${parts.join(" / ")}</nav>`;
 }
 
+/* English explanation block and FAQ for a calculator page, keyed by file stem. */
+const enExtraFor = (page) => EN_EXTRA[page.file.replace(/\.html$/, "")] || null;
+
 /* Breadcrumb labels are written as plain English in the page modules, so they
    are translated here: known labels through the dictionary, a guide's own
    headline through its language pack. */
@@ -308,6 +312,20 @@ function ldGraph(page, lang, meta, crumbList) {
   }
   const extra = page.jsonld ? (typeof page.jsonld === "function" ? page.jsonld(lang) : page.jsonld) : [];
   extra.forEach((n) => graph.push(n));
+  /* English calculator pages carry a visible FAQ; publish the same questions
+     as FAQPage structured data so the markup and the rich result agree. */
+  const faq = lang === "en" && enExtraFor(page) ? enExtraFor(page).faq : null;
+  if (faq && faq.length) {
+    graph.push({
+      "@type": "FAQPage",
+      "@id": url + "#faq",
+      mainEntity: faq.map(([q, a]) => ({
+        "@type": "Question",
+        name: q,
+        acceptedAnswer: { "@type": "Answer", text: a }
+      }))
+    });
+  }
   return JSON.stringify({ "@context": "https://schema.org", "@graph": graph }, null, 2);
 }
 
@@ -448,6 +466,22 @@ function bodyFor(page, lang) {
   if (lang === "de") {
     const extra = page.calcKey ? DE_EXTRA[page.calcKey] : (page.page === "calc" ? DE_EXTRA._hub : null);
     if (extra) body = body.replace("</main>", extra + "\n  </main>");
+  }
+  if (lang === "en") {
+    const extra = enExtraFor(page);
+    if (extra) {
+      const parts = [];
+      if (extra.html) parts.push(extra.html);
+      if (extra.faq && extra.faq.length) {
+        const items = extra.faq.map(([q, a]) => `  <dt>${q}</dt>\n  <dd>${a}</dd>`).join("\n");
+        parts.push(`<h2>Frequently asked questions</h2>\n<dl class="faq">\n${items}\n</dl>`);
+      }
+      const block = `<div class="txt">\n${parts.join("\n")}\n</div>`;
+      /* Engine pages close their own <main>; the page modules (index, bmi, tip)
+         get a <main> wrapper from render(), so their blocks go at the end. */
+      const at = body.lastIndexOf("</main>");
+      body = at > -1 ? body.slice(0, at) + block + "\n  " + body.slice(at) : body + "\n      " + block;
+    }
   }
   return body + sourcesBlock(page.file, lang);
 }

@@ -33,7 +33,7 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23003366'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='%2366cc33' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="style.css?v=bd830724fb">
 
-    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:29a6b334a3,calc-es:50e4531479,fr:b695d9e4ff,calc-fr:225d9d17bf,de:3ee821630b,calc-de:f1d6da8326,pt:41a1958525,calc-pt:3f56bd8005,ar:0c49a953a8,calc-ar:1cde6eace0"></script>
+    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:8bfac42dbb,calc-es:50e4531479,fr:1f23b718cf,calc-fr:225d9d17bf,de:df358fdb2c,calc-de:f1d6da8326,pt:a4da937b55,calc-pt:3f56bd8005,ar:f35bc19c79,calc-ar:1cde6eace0"></script>
     <script id="ld" type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -86,6 +86,44 @@
         "price": "0",
         "priceCurrency": "USD"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://calculatorpro.blog/triangle-calculator.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I enter any three side lengths?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Only if they can form a triangle. Each pair of sides must add up to more than the third side. The tool tells you when the numbers do not meet that rule."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does obtuse mean here?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "An obtuse triangle has one angle larger than 90 degrees. The calculator finds it by comparing the squares of the sides, and reports whether the shape is right, acute or obtuse."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it work for equilateral triangles?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Enter the same value three times, for example 5, 5 and 5. The area and perimeter are calculated and the type is shown as equilateral and acute."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which side is angle A opposite to?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Angle A is opposite side a, angle B is opposite side b, and angle C is opposite side c. That is why the angle matching the longest side is the largest."
+          }
+        }
+      ]
     }
   ]
 }
@@ -208,6 +246,27 @@
     </div>
     <div id="tb"></div>
     <p class="note" data-i18n="calc.note">Estimates only. Not financial advice.</p>
+  <div class="txt">
+<h2>Find area and angles from three sides</h2>
+<p>Enter the lengths of all three sides and this calculator works out the rest of the triangle. It returns the area, the perimeter, all three angles and the triangle type, such as right or obtuse and scalene or isosceles. This is useful for checking a homework answer, sizing a plot or verifying a cut list.</p>
+<h2>How it is calculated</h2>
+<p>The area uses Heron's formula. The calculator first finds the semi-perimeter s, which is half of a + b + c, then takes the square root of s × (s − a) × (s − b) × (s − c). Each angle comes from the law of cosines: for angle A opposite side a, the cosine is (b² + c² − a²) divided by 2bc. The type is checked by comparing the squares of the sorted sides: equal sums mean right, a larger sum means acute, and a smaller sum means obtuse.</p>
+<h2>A worked example</h2>
+<p>With sides 3, 4 and 5, the perimeter is 12 and the semi-perimeter is 6. Heron's formula gives the square root of 6 × 3 × 2 × 1, which is 6 square units. The angle opposite the 5 side is 90 degrees, the other two are about 53.13 and 36.87 degrees, so the result is a right, scalene triangle.</p>
+<h2>When the sides do not fit</h2>
+<p>A triangle needs the sum of any two sides to exceed the third. If the numbers fail that test, the calculator reports that they cannot form a triangle rather than inventing a shape. For three-dimensional solids such as boxes and cylinders, use the <a href="volume-calculator.html">volume calculator</a>; for roots and trigonometry in one expression, try the <a href="scientific-calculator.html">scientific calculator</a>.</p>
+<h2>Frequently asked questions</h2>
+<dl class="faq">
+  <dt>Can I enter any three side lengths?</dt>
+  <dd>Only if they can form a triangle. Each pair of sides must add up to more than the third side. The tool tells you when the numbers do not meet that rule.</dd>
+  <dt>What does obtuse mean here?</dt>
+  <dd>An obtuse triangle has one angle larger than 90 degrees. The calculator finds it by comparing the squares of the sides, and reports whether the shape is right, acute or obtuse.</dd>
+  <dt>Does it work for equilateral triangles?</dt>
+  <dd>Yes. Enter the same value three times, for example 5, 5 and 5. The area and perimeter are calculated and the type is shown as equilateral and acute.</dd>
+  <dt>Which side is angle A opposite to?</dt>
+  <dd>Angle A is opposite side a, angle B is opposite side b, and angle C is opposite side c. That is why the angle matching the longest side is the largest.</dd>
+</dl>
+</div>
   </main>
   <aside class="side"><h3 id="sh"></h3><div id="side" class="sidelist"></div></aside>
 </div>

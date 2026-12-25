@@ -33,8 +33,15 @@ export default {
 <h2>Reason 4: escrow analysis and cushion rules</h2>
 <p>Once a year the servicer compares what it collected with what it paid out. If the account is short, you can usually choose between one larger payment and a smaller increase spread over the year. Most servicers also keep a cushion of up to two months of escrow payments, which is legal and shows up as a slightly higher monthly figure.</p>
 
+<h3>How an escrow shortage changes the bill</h3>
+<p>Here is an illustrative example. Suppose the servicer collected $450 a month for tax and insurance, but the actual bills came to $5,940 for the year, or $495 a month. The account is $540 short, and the new monthly escrow amount must cover both the higher ongoing cost and the shortfall over twelve months. That adds about $45 to the monthly amount and another $45 to repay the shortage, for roughly $585 a month, a rise of $135 compared with the old escrow figure. The servicer should send an escrow account statement that shows the projection, the shortage and the new payment.</p>
+<p>An overage works the same way in reverse. If the servicer collected more than it paid out, the surplus is usually refunded if it is large enough, or applied to future bills and your monthly payment falls. The key point is that the analysis looks back at the previous twelve months and projects the next twelve, so a one-off tax bill or a premium change can affect two years of payments.</p>
+
 <h2>Reason 5: HOA dues and special assessments</h2>
 <p>HOA dues are usually paid separately, but a special assessment for a roof or a lawsuit can appear with little notice. Read the association's reserve study before buying a condo or townhouse; an underfunded reserve is a future bill.</p>
+
+<h2>Reason 6: adjustable-rate resets</h2>
+<p>If your loan is an adjustable-rate mortgage rather than a fixed-rate loan, the rate itself can change at scheduled adjustment dates after the initial fixed period. The new payment depends on the index, the margin and any cap on how much the rate can move in one period. The loan documents list those caps.</p>
 
 <h2>How to check whether your payment is correct</h2>
 <ol>
@@ -43,5 +50,6 @@ export default {
 <li>Check the mortgage insurance removal date and loan-to-value percentage.</li>
 <li>Ask the servicer for a written breakdown if a line item is unclear.</li>
 </ol>
+<p>If the increase is large, you can ask the servicer to spread a shortage over a longer period, which some allow, or pay the shortage in one lump sum to keep the monthly amount lower. Escrow waivers are possible on some conventional loans with enough equity, but they mean paying tax and insurance bills yourself, so you must be disciplined about setting the money aside.</p>
 <p>None of this changes your loan balance or your rate. If the principal-and-interest figure itself moved on a fixed-rate loan, ask questions immediately, because that part should not change. Closing costs and other one-time charges are a separate subject, covered in our <a href="blog-closing-costs-explained.html">closing costs guide</a>, and a <a href="loan-calculator.html">loan calculator</a> can show how a different term or rate would compare. All figures here are illustrative estimates, not a quote from a lender.</p>`
 };

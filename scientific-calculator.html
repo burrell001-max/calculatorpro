@@ -33,7 +33,7 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23003366'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='%2366cc33' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="style.css?v=bd830724fb">
 
-    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:29a6b334a3,calc-es:50e4531479,fr:b695d9e4ff,calc-fr:225d9d17bf,de:3ee821630b,calc-de:f1d6da8326,pt:41a1958525,calc-pt:3f56bd8005,ar:0c49a953a8,calc-ar:1cde6eace0"></script>
+    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:8bfac42dbb,calc-es:50e4531479,fr:1f23b718cf,calc-fr:225d9d17bf,de:df358fdb2c,calc-de:f1d6da8326,pt:a4da937b55,calc-pt:3f56bd8005,ar:f35bc19c79,calc-ar:1cde6eace0"></script>
     <script id="ld" type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -86,6 +86,44 @@
         "price": "0",
         "priceCurrency": "USD"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://calculatorpro.blog/scientific-calculator.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does the scientific calculator use degrees or radians?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You choose. The Angles field switches every trigonometric function between degrees and radians. The default is degrees, so sin(30) returns 0.5 until you change it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can it solve equations?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It evaluates one expression at a time and returns a number. For example, it computes 2^3 or sqrt(16) + 5, but it does not rearrange an equation to isolate an unknown."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the difference between log and ln?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "log is the base-10 logarithm, so log(100) is 2. ln is the natural logarithm with base e, so ln(e) is 1. Both are available directly in the expression field."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why did my expression return an error?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Most errors come from an unmatched bracket, a misspelled function name, or a character the parser does not recognize. Check the brackets first, then confirm the function names are spelled as listed on the page."
+          }
+        }
+      ]
     }
   ]
 }
@@ -208,6 +246,31 @@
     </div>
     <div id="tb"></div>
     <p class="note" data-i18n="calc.note">Estimates only. Not financial advice.</p>
+  <div class="txt">
+<h2>What this scientific calculator does</h2>
+<p>This calculator reads a math expression the way you would write it on paper and returns one number. It accepts the four basic operations, parentheses, powers with the ^ symbol, and the functions sin, cos, tan, asin, acos, atan, sqrt, log (base 10), ln (natural log), exp, abs, floor, ceil and round. The constants pi and e are built in, and π and % are accepted as shortcuts.</p>
+<h2>Degrees or radians</h2>
+<p>Trigonometric functions need to know which angle unit you mean. Set the Angles menu to Degrees to compute sin(30) = 0.5, or to Radians to compute the angle in radians instead. Getting this setting wrong is the most common source of a surprising result, so check it before trusting an odd sine or cosine.</p>
+<h2>A worked example</h2>
+<p>The default expression is sqrt(16) + 2^3 * sin(30). With degrees selected, sqrt(16) is 4, 2^3 is 8 and sin(30) is 0.5, so the result is 4 + 8 × 0.5 = 8. The calculator follows normal order of operations, so powers and functions run before multiplication, and multiplication before addition. Use brackets whenever you want to change that order.</p>
+<h2>Practical tips</h2>
+<ul>
+<li>Enter one complete expression rather than several steps, and add brackets where the grouping matters.</li>
+<li>If the calculator shows an error instead of a number, check for a missing bracket, a doubled operator or a function name it does not know.</li>
+<li>Results are rounded to about twelve significant digits, which is plenty for homework and everyday work. For statistics, the <a href="standard-deviation-calculator.html">standard deviation calculator</a> saves you from retyping a long list; for quick arithmetic, try the <a href="fraction-calculator.html">fraction calculator</a>.</li>
+</ul>
+<h2>Frequently asked questions</h2>
+<dl class="faq">
+  <dt>Does the scientific calculator use degrees or radians?</dt>
+  <dd>You choose. The Angles field switches every trigonometric function between degrees and radians. The default is degrees, so sin(30) returns 0.5 until you change it.</dd>
+  <dt>Can it solve equations?</dt>
+  <dd>No. It evaluates one expression at a time and returns a number. For example, it computes 2^3 or sqrt(16) + 5, but it does not rearrange an equation to isolate an unknown.</dd>
+  <dt>What is the difference between log and ln?</dt>
+  <dd>log is the base-10 logarithm, so log(100) is 2. ln is the natural logarithm with base e, so ln(e) is 1. Both are available directly in the expression field.</dd>
+  <dt>Why did my expression return an error?</dt>
+  <dd>Most errors come from an unmatched bracket, a misspelled function name, or a character the parser does not recognize. Check the brackets first, then confirm the function names are spelled as listed on the page.</dd>
+</dl>
+</div>
   </main>
   <aside class="side"><h3 id="sh"></h3><div id="side" class="sidelist"></div></aside>
 </div>

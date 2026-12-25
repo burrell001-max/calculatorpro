@@ -462,9 +462,17 @@ window.I18N = {
     "tool.volume": "Calculateur de volume"
   },
   "meta": {
+    "blog-post:amortization-explained": {
+      "title": "L'amortissement expliqué : comment se répartit chaque mensualité | CalculatorPro",
+      "desc": "L'amortissement explique pourquoi les premières mensualités sont surtout des intérêts. Découvrez la formule en mots, un exemple chiffré et l'effet d'un remboursement anticipé."
+    },
     "blog-post:bmi-explained": {
       "title": "L'IMC expliqué : ce que le chiffre veut dire et ce qu'il ignore | CalculatorPro",
       "desc": "L'indice de masse corporelle est un outil de dépistage rapide, pas un diagnostic. Découvrez comment il se calcule, ce que signifient les catégories et quand le tour de taille ou la masse grasse en disent plus."
+    },
+    "blog-post:compound-interest-explained": {
+      "title": "Comment fonctionnent les intérêts composés (avec exemples) | CalculatorPro",
+      "desc": "Les intérêts composés paient des intérêts sur vos intérêts. Découvrez la formule, la fréquence de capitalisation, la règle de 72 et comment ce mécanisme joue aussi contre l'emprunteur."
     },
     "blog-post:how-many-calories-a-day": {
       "title": "Combien de calories par jour ? Guide pratique de vos besoins | CalculatorPro",
@@ -497,6 +505,10 @@ window.I18N = {
     "blog-post:how-extra-payments-cut-interest": {
       "title": "Comment les remboursements anticipés réduisent les intérêts | CalculatorPro",
       "desc": "Verser un peu plus au capital raccourcit le prêt et réduit les intérêts totaux. Voici le calcul et les cas où cela ne vaut pas la peine."
+    },
+    "blog-post:how-mortgages-work": {
+      "title": "Comment fonctionne un crédit immobilier : guide simple | CalculatorPro",
+      "desc": "Un crédit immobilier transforme l'achat d'un logement en mensualité. Découvrez comment s'articulent capital, intérêts, escrow, assurance et durée, et comment comparer les offres."
     },
     "blog-post:how-much-house-can-you-afford": {
       "title": "Quel prix de logement pouvez-vous financer ? | CalculatorPro",

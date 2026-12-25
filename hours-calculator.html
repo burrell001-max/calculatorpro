@@ -33,7 +33,7 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23003366'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='%2366cc33' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="style.css?v=bd830724fb">
 
-    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:29a6b334a3,calc-es:50e4531479,fr:b695d9e4ff,calc-fr:225d9d17bf,de:3ee821630b,calc-de:f1d6da8326,pt:41a1958525,calc-pt:3f56bd8005,ar:0c49a953a8,calc-ar:1cde6eace0"></script>
+    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:8bfac42dbb,calc-es:50e4531479,fr:1f23b718cf,calc-fr:225d9d17bf,de:df358fdb2c,calc-de:f1d6da8326,pt:a4da937b55,calc-pt:3f56bd8005,ar:f35bc19c79,calc-ar:1cde6eace0"></script>
     <script id="ld" type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -86,6 +86,44 @@
         "price": "0",
         "priceCurrency": "USD"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://calculatorpro.blog/hours-calculator.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does the calculator handle overnight shifts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. If the end time is earlier than the start time, the calculator treats the shift as crossing midnight and adds one day before subtracting."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the unpaid break subtracted automatically?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The break field defaults to 30 minutes. Set it to zero if you were paid for the full shift or if there was no break."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is decimal time different from hours and minutes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Decimal time divides the minutes by 60. Fifteen minutes is 0.25 of an hour, so 5 hours 15 minutes becomes 5.25, which is the format payroll systems usually accept."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it calculate overtime?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It reports the plain shift length and pay at the rate entered. Any overtime premium or weekend differential has to be added separately."
+          }
+        }
+      ]
     }
   ]
 }
@@ -208,6 +246,27 @@
     </div>
     <div id="tb"></div>
     <p class="note" data-i18n="calc.note">Estimates only. Not financial advice.</p>
+  <div class="txt">
+<h2>Tracking hours worked and pay</h2>
+<p>The hours calculator finds the time between a start and an end clock time, subtracts an unpaid break, and reports the shift as hours and minutes plus a decimal. If you enter an hourly rate, it also shows the pay for that shift. Overnight shifts work as well: when the end time is earlier than the start time, the calculator assumes the shift crosses midnight and adds 24 hours.</p>
+<h2>How the shift is computed</h2>
+<p>Both times are converted to minutes after midnight, the start is subtracted from the end, and the break is deducted. A 9:00 to 17:30 shift with a 30-minute break comes to 8 hours exactly, or 8.00 in decimal terms. At an hourly rate of $20, the pay row shows $160.00.</p>
+<h3>A part-time example</h3>
+<p>A shift from 16:00 to 21:15 with no break is 5 hours 15 minutes, or 5.25 decimal hours. That decimal value is what most payroll systems need, so you can copy it straight into a timesheet.</p>
+<h2>Points to check</h2>
+<p>The calculator covers one shift at a time. For a full week, add up the decimal hours from each day and compare the total with your contract. Keep a note of unpaid breaks, since a 30-minute break five days a week is two and a half hours you are not paid for. Overtime, shift differentials and taxes are not included. To convert the result into weekly, monthly or yearly pay, use the <a href="salary-calculator.html">salary calculator</a>, and for simple percentage splits try the <a href="percentage-calculator.html">percentage calculator</a>.</p>
+<h2>Frequently asked questions</h2>
+<dl class="faq">
+  <dt>Does the calculator handle overnight shifts?</dt>
+  <dd>Yes. If the end time is earlier than the start time, the calculator treats the shift as crossing midnight and adds one day before subtracting.</dd>
+  <dt>Is the unpaid break subtracted automatically?</dt>
+  <dd>The break field defaults to 30 minutes. Set it to zero if you were paid for the full shift or if there was no break.</dd>
+  <dt>Why is decimal time different from hours and minutes?</dt>
+  <dd>Decimal time divides the minutes by 60. Fifteen minutes is 0.25 of an hour, so 5 hours 15 minutes becomes 5.25, which is the format payroll systems usually accept.</dd>
+  <dt>Does it calculate overtime?</dt>
+  <dd>No. It reports the plain shift length and pay at the rate entered. Any overtime premium or weekend differential has to be added separately.</dd>
+</dl>
+</div>
   </main>
   <aside class="side"><h3 id="sh"></h3><div id="side" class="sidelist"></div></aside>
 </div>

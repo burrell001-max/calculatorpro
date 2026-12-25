@@ -33,7 +33,7 @@
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23003366'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='%2366cc33' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="style.css?v=bd830724fb">
 
-    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:29a6b334a3,calc-es:50e4531479,fr:b695d9e4ff,calc-fr:225d9d17bf,de:3ee821630b,calc-de:f1d6da8326,pt:41a1958525,calc-pt:3f56bd8005,ar:0c49a953a8,calc-ar:1cde6eace0"></script>
+    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:8bfac42dbb,calc-es:50e4531479,fr:1f23b718cf,calc-fr:225d9d17bf,de:df358fdb2c,calc-de:f1d6da8326,pt:a4da937b55,calc-pt:3f56bd8005,ar:f35bc19c79,calc-ar:1cde6eace0"></script>
     <script id="ld" type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -86,6 +86,44 @@
         "price": "0",
         "priceCurrency": "USD"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://calculatorpro.blog/height-calculator.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How accurate is the mid-parental height formula?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It gives a rough midpoint with a likely range of about four inches either side. Most children fall in that range, but individual growth can differ because many factors affect height."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the calculator work for children under two?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The method assumes both parents are measured in inches and the child is past infancy. For babies, growth charts from a pediatrician are the right tool."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if only one parent's height is known?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The formula needs both parents' heights. If one is unknown, the estimate will be less reliable, so use a growth chart instead."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does the boy and girl calculation differ by five inches?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The formula shifts the midpoint by five inches because adult men and women differ in average height by about that amount. It is a statistical adjustment, not a rule for an individual child."
+          }
+        }
+      ]
     }
   ]
 }
@@ -208,6 +246,25 @@
     </div>
     <div id="tb"></div>
     <p class="note" data-i18n="calc.note">Estimates only. Not financial advice.</p>
+  <div class="txt">
+<h2>Predicting adult height from parents</h2>
+<p>The height calculator uses the mid-parental method, a simple formula that estimates a child's adult height from the heights of both parents. For a boy it adds five inches to the sum of the parents' heights and divides by two. For a girl it subtracts five inches before dividing. The result is an estimate, not a prediction, and the calculator also shows a likely range of four inches above and four inches below the midpoint.</p>
+<h2>A worked example</h2>
+<p>Take a father who is 70 inches tall and a mother who is 64 inches tall. For a boy, add 70 and 64 to get 134, add 5 to get 139, and divide by two for 69.5 inches, or about 5 feet 9.5 inches. For a girl, subtract 5 from 134 to get 129, then divide by two for 64.5 inches, about 5 feet 4.5 inches. The likely range for the boy is roughly 5 feet 5.5 inches to 6 feet 1.5 inches.</p>
+<h2>Why the range is wide</h2>
+<p>Height depends on nutrition, sleep, overall health, hormones and genetics from many relatives, not only the two parents. The mid-parental figure is a midpoint that doctors use as a rough check on growth charts, not a promise. If a child is tracking far outside the range or stops growing earlier than expected, a pediatrician can assess growth properly. For a general health screening number for adults, see the <a href="bmi.html">BMI calculator</a>.</p>
+<h2>Frequently asked questions</h2>
+<dl class="faq">
+  <dt>How accurate is the mid-parental height formula?</dt>
+  <dd>It gives a rough midpoint with a likely range of about four inches either side. Most children fall in that range, but individual growth can differ because many factors affect height.</dd>
+  <dt>Does the calculator work for children under two?</dt>
+  <dd>The method assumes both parents are measured in inches and the child is past infancy. For babies, growth charts from a pediatrician are the right tool.</dd>
+  <dt>What if only one parent's height is known?</dt>
+  <dd>The formula needs both parents' heights. If one is unknown, the estimate will be less reliable, so use a growth chart instead.</dd>
+  <dt>Why does the boy and girl calculation differ by five inches?</dt>
+  <dd>The formula shifts the midpoint by five inches because adult men and women differ in average height by about that amount. It is a statistical adjustment, not a rule for an individual child.</dd>
+</dl>
+</div>
   </main>
   <aside class="side"><h3 id="sh"></h3><div id="side" class="sidelist"></div></aside>
 </div>

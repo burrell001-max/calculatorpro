@@ -17,11 +17,17 @@ export default {
 <p>Points are also paid from savings, so the comparison should include what that money would have earned elsewhere. If the same 3,200 dollars would sit in an emergency fund earning a modest return, the true break-even is slightly longer than the simple division suggests.</p>
 <p>Ask for a loan estimate that shows points separately from origination charges, because the tax treatment and the accounting differ between the two.</p>
 
+<h2>Discount points vs. lender credits</h2>
+<p>Points and credits sit on opposite ends of the same dial. Points are cash you pay now to get a lower rate. Lender credits work the other way: you accept a higher rate and the lender covers some of your closing costs. The loan estimate shows both. A credit reduces cash needed at closing, which helps a buyer with limited savings, but it raises the monthly payment for the life of the loan.</p>
+<p>The break-even idea works in reverse here. If a lender credit is 1,600 dollars and the higher rate costs 27 dollars a month, the credit is recovered in about 59 months as well. If you sell before then, the credit was the better deal; if you keep the loan longer, paying points would have cost less overall. Neither option is free. The choice depends on how much cash you have and how long you expect to keep the loan.</p>
+
 <h2>Temporary buydowns</h2>
 <p>A temporary buydown lowers the rate for a fixed period, usually the first one to three years, then steps up to the note rate. A common structure is the 2-1 buydown: the rate is two points below the note rate in year one, one point below in year two, and at the note rate from year three. The cost is usually funded by the seller or the buyer as a lump sum held in escrow and released to the lender over the buydown period.</p>
 <h3>Who benefits from a buydown</h3>
 <p>Buyers who expect income to rise, or who are stretching slightly in the first year, can find a buydown useful. Sellers in a slow market sometimes offer one as a concession instead of cutting the price, which spreads the benefit across the first years of the loan without lowering the comparable sale price.</p>
 <p>The trade-off is that the payment rises on a schedule. Anyone whose budget only works at the introductory rate is borrowing against future income, and that is a plan with a deadline attached.</p>
+<h3>A 2-1 example</h3>
+<p>On a 320,000 dollar loan with a 7 percent note rate, principal and interest are about 2,129 dollars. In a 2-1 buydown the payment is about 1,718 dollars in year one, 1,919 dollars in year two, and 2,129 dollars from year three onward. The seller or buyer funds the difference, roughly 7,450 dollars in this illustration, into an escrow account. Before agreeing, calculate whether the full note payment fits your budget in year three. These numbers are illustrative and rates vary.</p>
 
 <h2>When points make sense</h2>
 <ul>
@@ -36,6 +42,6 @@ export default {
 <p>There is also a middle path. A slightly smaller loan, or the same loan with extra principal payments, reduces interest without an upfront fee, though it does not lower the contractual payment.</p>
 
 <h2>Compare before you commit</h2>
-<p>Ask each lender for quotes at zero points and at one or two points on the same day, then run the monthly figures through the <a href="index.html">mortgage calculator</a>. Use the <a href="amortization-calculator.html">amortization calculator</a> to see how the lower rate changes total interest over the full term, and read <a href="blog-refinancing-when-it-pays-off.html">when refinancing pays off</a> before assuming a future refinance will rescue a short stay. If the goal is simply to pay less interest, <a href="extra-payment-calculator.html">extra principal payments</a> achieve something similar without a closing cost.</p>
+<p>Ask each lender for quotes at zero points and at one or two points on the same day, then run the monthly figures through the <a href="index.html">mortgage calculator</a>. Use the <a href="amortization-calculator.html">amortization calculator</a> to see how the lower rate changes total interest over the full term, and read <a href="blog-refinancing-when-it-pays-off.html">when refinancing pays off</a> before assuming a future refinance will rescue a short stay. If the goal is simply to pay less interest, <a href="extra-payment-calculator.html">extra principal payments</a> achieve something similar without a closing cost. For the other fees on the same estimate, see <a href="blog-closing-costs-explained.html">closing costs explained</a>.</p>
 <p>Figures here are illustrative. Actual point costs, rate reductions and eligibility vary by lender, loan program and market conditions, and none of this is financial advice.</p>`
 };
