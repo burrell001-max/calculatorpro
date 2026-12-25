@@ -11,6 +11,7 @@ export const DE_EXTRA = {
   <h2>Rechner für Alltag, Schule, Beruf und Gesundheit</h2>
   ${P("CalculatorPro sammelt kostenlose Online-Rechner auf einer Seite. Wählen Sie einen Rechner aus der Liste rechts oder über das Menü. Jede Rechnung läuft in Ihrem Browser: Die eingegebenen Werte werden nicht an einen Server geschickt.")}
   ${P("Die Ergebnisse sind Schätzungen. Jeder Rechner nennt seine Formel und die verwendeten Annahmen. Bei Geld- und Gesundheitsfragen ersetzen die Ergebnisse keine Beratung durch Fachleute.")}
+  ${P("Die Rechner sind für schnelle Schätzungen gedacht und ersetzen keine Steuer-, Finanz- oder Gesundheitsberatung. Runden Sie Zwischenergebnisse erst am Ende: Wer zu früh rundet, kann bei mehreren Schritten um Cents oder Prozentpunkte danebenliegen. Prüfen Sie wichtige Ergebnisse mit einer zweiten Rechnung oder fragen Sie eine Fachperson.")}
   <h3>Beispiel</h3>
   ${P("Sie möchten wissen, wie hoch die Rate für ein Darlehen über 20.000 $ bei 6,5 % Zins und 5 Jahren Laufzeit ist. Öffnen Sie den Darlehensrechner, lassen Sie die Standardwerte stehen und klicken Sie auf Berechnen. Der Rechner zeigt die Monatsrate und die gesamten Zinsen.")}
 </section>`,
@@ -37,6 +38,7 @@ export const DE_EXTRA = {
     "2 Stunden 45 Minuten plus 1 Stunde 30 Minuten 15 Sekunden ergibt 4:15:15.",
     "1 Stunde minus 20 Minuten ergibt 0:40:00, also 2.400 Sekunden.",
   ])}
+  ${P("Tragen Sie Stunden, Minuten und Sekunden als ganze Zahlen ein. Minuten und Sekunden über 59 rechnet der Rechner automatisch in die nächste Einheit um. Für die Umrechnung einer einzelnen Dauer setzen Sie die zweite Dauer auf null oder wählen Sie Addieren.")}
   ${P("Nutzen Sie den Rechner zum Beispiel für Trainingszeiten, Arbeitszeiten oder die Länge einer Aufnahme.")}
 </section>`,
 
@@ -168,6 +170,7 @@ export const DE_EXTRA = {
   ${P("Die Formel verteilt die Schuld so, dass sie nach der letzten Rate genau null ist. Im ersten Monat fallen die meisten Zinsen an, deshalb ist der Tilgungsanteil am Anfang klein. Der Rechner rundet die Anzeige auf Cent; die letzte Rate kann deshalb ein paar Cent abweichen.")}
   <h3>Beispiel</h3>
   ${P("20.000 $ bei 6,5 % Zins und 5 Jahren Laufzeit ergeben 60 Monatsraten von rund 391,32 $. Insgesamt zahlen Sie etwa 23.479,38 $. Davon sind rund 3.479,38 $ Zinsen.")}
+  ${P("Der Rechner verwendet den Jahreszins als Nominalzins und rechnet mit monatlicher Verzinsung. Vergleichen Sie Angebote deshalb mit dem effektiven Jahreszins, den die Bank angibt, und achten Sie auf Gebühren.")}
   ${P("Der Rechner berücksichtigt keine Bearbeitungsgebühren, Versicherungen oder Sondertilgungen. Das Ergebnis ist eine Schätzung für den Vergleich von Angeboten.")}
 </section>`,
 
