@@ -4,8 +4,8 @@
    3. calc dictionaries have the same keys as i18n/calc-en.js
    4. blog packs exist for every article slug and have non-trivial bodies
    5. every language directory holds a real page per English page, with the
-      translation baked into the markup, its own canonical URL and the full
-      hreflang block
+      translation baked into the markup, its own canonical URL and the same
+      hreflang block as the English page (noindexed languages are omitted)
    Run: node tools/check-i18n.mjs */
 import fs from "node:fs";
 import path from "node:path";
@@ -133,7 +133,9 @@ for (const lang of LANGS) {
     const canon = (html.match(/<link rel="canonical" id="canonical" href="([^"]+)"/) || [])[1] || "";
     if (!canon.endsWith("/" + lang + "/" + f)) fail(`${lang}/${f}: canonical is ${canon}`);
     const alts = (html.match(/rel="alternate" hreflang=/g) || []).length;
-    if (alts !== 7) fail(`${lang}/${f}: ${alts} hreflang links, expected 7`);
+    const enHtml = fs.readFileSync(path.join(ROOT, f), "utf8");
+    const wantAlts = (enHtml.match(/rel="alternate" hreflang=/g) || []).length;
+    if (alts !== wantAlts) fail(`${lang}/${f}: ${alts} hreflang links, expected ${wantAlts}`);
     tags += (html.match(/data-i18n="/g) || []).length;
     const re = /<([a-zA-Z][a-zA-Z0-9]*)([^>]*\sdata-i18n="([^"]+)"[^>]*)>([^<]*)<\/\1>/g;
     let m;

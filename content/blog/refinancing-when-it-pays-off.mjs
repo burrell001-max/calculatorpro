@@ -4,7 +4,7 @@ export default {
   desc: "Refinancing trades closing costs for a lower payment. Learn the break-even math, when cash-out is risky and what to try first.",
   date: "2026-12-03",
   dateLabel: "December 3, 2026",
-  author: "CalculatorPro Editorial Team",
+  author: "Kent Williams",
   section: "Mortgage guides",
   body: `<p>Refinancing replaces one loan with another. Sometimes that is a clear win: a lower rate, a shorter term, or the removal of mortgage insurance. Sometimes it is an expensive way to borrow money you did not need to borrow. The difference is arithmetic, and the arithmetic starts with closing costs.</p>
 

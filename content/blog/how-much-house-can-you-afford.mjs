@@ -4,7 +4,7 @@ export default {
   desc: "Work out a realistic price range from your income, debts, down payment and taxes instead of borrowing the maximum you are offered.",
   date: "2026-11-29",
   dateLabel: "November 29, 2026",
-  author: "CalculatorPro Editorial Team",
+  author: "Kent Williams",
   section: "Mortgage guides",
   body: `<p>Affordability is not the same as the maximum a lender will approve. Banks test risk; you live with the payment. A useful price range comes from your own budget first, then gets checked against lending limits, not the other way around. The numbers that decide what a house really costs each month are less mysterious than the process around them.</p>
 

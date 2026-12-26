@@ -4,7 +4,7 @@ export default {
   desc: "Break-even is the year owning beats renting. See which costs move it and how to estimate your own crossover point.",
   date: "2026-11-25",
   dateLabel: "November 25, 2026",
-  author: "CalculatorPro Editorial Team",
+  author: "Kent Williams",
   section: "Mortgage guides",
   body: `<p>Buying a home is often described as the obvious long-term win, but the honest answer depends on how long you stay. The break-even year is the point where the total cost of owning the home drops below the total cost of renting a similar one. Before that year, renting can leave you ahead. After it, owning usually pulls away. The catch is that the break-even year is not fixed: it moves with your down payment, your interest rate, local taxes, how fast rents rise, and how long you plan to stay put.</p>
 

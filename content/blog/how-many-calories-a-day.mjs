@@ -4,7 +4,7 @@ export default {
   desc: "Daily calorie needs depend on your body, your activity and your goal. Learn how the estimate is built, why the 3,500-calorie rule is rough and how to adjust without guessing.",
   date: "2026-12-06",
   dateLabel: "December 6, 2026",
-  author: "CalculatorPro Editorial Team",
+  author: "Kent Williams",
   section: "Health and fitness",
   sectionKey: "grp.fitness",
   tools: [

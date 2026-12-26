@@ -4,7 +4,7 @@ export default {
   desc: "Private mortgage insurance adds to many monthly payments. Learn how PMI is priced, how to remove it, and the cheaper ways to avoid it entirely.",
   date: "2026-11-13",
   dateLabel: "November 13, 2026",
-  author: "CalculatorPro Editorial Team",
+  author: "Kent Williams",
   section: "Mortgage guides",
   body: `<p>Private mortgage insurance, usually shortened to PMI, protects the lender if a borrower defaults. It does not protect the borrower at all, which is why it feels like an extra bill with nothing to show for it. It exists because a loan above 80% of the home's value is riskier for the lender, and most conventional loans with a small down payment carry it until the balance falls far enough.</p>
 

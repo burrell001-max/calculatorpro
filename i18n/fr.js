@@ -1,6 +1,24 @@
 window.I18N = {
   "lang": "fr",
   "ui": {
+    "footer.cookies": "Politique de cookies",
+    "h1.cookies": "Politique de cookies",
+    "about.h2Author": "Qui écrit CalculatorPro",
+    "about.pAuthor": "CalculatorPro est écrit et maintenu par Kent Williams. Les calculateurs et les guides donnent uniquement des informations générales et des estimations. Ils ne constituent pas un conseil financier, fiscal ou médical, et aucune qualification professionnelle n'est revendiquée.",
+    "cookies.updated": "Dernière mise à jour : 26 décembre 2026",
+    "cookies.lead": "Cette Politique de cookies explique comment CalculatorPro utilise les cookies et un stockage similaire, quels tiers déposent des cookies sur nos pages et comment vous pouvez les contrôler.",
+    "cookies.h2What": "Qu'est-ce qu'un cookie ?",
+    "cookies.pWhat": "Les cookies sont de petits fichiers texte qu'un site web enregistre dans votre navigateur. Ils peuvent mémoriser des réglages ou aider à mesurer et personnaliser la publicité. Certains sont déposés par le site, d'autres par des tiers comme Google.",
+    "cookies.h2Own": "Cookies et stockage que nous utilisons",
+    "cookies.pOwn": "CalculatorPro ne dépose aucun cookie propriétaire. Les calculateurs fonctionnent dans votre navigateur et les nombres que vous saisissez ne nous sont jamais envoyés. Votre choix de consentement est enregistré dans le stockage local de votre navigateur, pas dans un cookie, pour que la bannière ne redemande pas à chaque page.",
+    "cookies.h2Third": "Cookies de tiers",
+    "cookies.pThird": "Google AdSense et Google Tag Manager sont chargés sur nos pages. Google et ses partenaires peuvent déposer des cookies comme __gads, __gpi et IDE pour afficher des annonces, limiter les annonces répétées et mesurer la publicité. GoatCounter, notre compteur de pages vues, ne dépose aucun cookie.",
+    "cookies.h2Consent": "Consentement des visiteurs de l'EEE et du Royaume-Uni",
+    "cookies.pConsent": "Les visiteurs de l'Espace économique européen (EEE) et du Royaume-Uni voient une bannière de consentement avant l'utilisation des cookies publicitaires. Vous pouvez accepter ou refuser les cookies non essentiels, et votre choix est appliqué via Google Consent Mode v2. Dans l'EEE, au Royaume-Uni et en Suisse, le message de consentement de Google peut aussi vous demander vos choix. Vous pouvez modifier ou retirer votre consentement à tout moment en effaçant les données de ce site dans votre navigateur ou avec les réglages de confidentialité du message de Google.",
+    "cookies.h2Manage": "Comment gérer les cookies",
+    "cookies.pManage": "Vous pouvez bloquer ou supprimer les cookies dans les réglages de votre navigateur. Bloquer les cookies n'empêche pas les calculateurs de fonctionner. Pour refuser la publicité personnalisée, utilisez Google Ads Settings sur adssettings.google.com, aboutads.info ou youronlinechoices.eu.",
+    "cookies.h2More": "Plus d'informations",
+    "cookies.pMore": "Lisez notre Politique de confidentialité pour la description complète des données que nous traitons, ou contactez-nous pour toute question.",
     "src.h2": "Méthode",
     "src.sources": "Sources",
     "src.reviewed": "Dernière révision :",
@@ -339,7 +357,7 @@ window.I18N = {
     "privacy.pLocal": "Chaque traduction a sa propre adresse : l'anglais à la racine, puis l'espagnol, le français, l'allemand, le portugais et l'arabe sous /es/, /fr/, /de/, /pt/ et /ar/. La langue choisie fait partie de l'adresse elle-même : le site n'enregistre donc pas votre choix dans votre navigateur et rien concernant votre langue ne vous suit. Vous pouvez en changer à tout moment avec le menu de l'en-tête.",
     "privacy.pRights": "Selon votre lieu de résidence, vous pouvez disposer d'un droit d'accès, de rectification ou d'effacement des données personnelles que nous détenons, d'un droit d'opposition au traitement et d'un droit de retirer votre consentement. Comme nous ne détenons presque rien, la plupart des demandes trouvent une réponse immédiate. Écrivez-nous et nous répondrons dans le délai légal, généralement 30 jours. Vous pouvez aussi saisir votre autorité locale de protection des données.",
     "privacy.pThird": "Le site est hébergé sur GitHub Pages et intègre Google AdSense, Google Tag Manager ainsi que le compteur de visites GoatCounter chargé depuis gc.zgo.at. Les liens vers d'autres sites sont fournis à titre de référence ; leurs pratiques de confidentialité leur appartiennent.",
-    "privacy.updated": "Dernière mise à jour : 24 décembre 2026",
+    "privacy.updated": "Dernière mise à jour : 26 décembre 2026",
     "rentbuy.a1": "Non. C'est une hypothèse que vous choisissez. Essayez 0 %, 3 % et 5 % pour voir à quel point la réponse en dépend avant de décider.",
     "rentbuy.a2": "Les horizons courts, des prix élevés par rapport au loyer et un coût d'opportunité élevé pour l'apport favorisent la location. L'achat a généralement besoin de plusieurs années pour absorber les frais initiaux.",
     "rentbuy.a3": "Non. L'achat construit du patrimoine lentement au début, car les premières échéances sont surtout des intérêts. Un locataire qui investit la différence peut s'en sortir mieux, d'où l'importance de la comparaison avec l'épargne investie.",
@@ -462,6 +480,10 @@ window.I18N = {
     "tool.volume": "Calculateur de volume"
   },
   "meta": {
+    "cookies": {
+      "title": "Politique de cookies | CalculatorPro",
+      "desc": "Quels cookies et stockages CalculatorPro et ses partenaires publicitaires utilisent, comment fonctionne le consentement pour les visiteurs de l'EEE et du Royaume-Uni et comment gérer les cookies."
+    },
     "blog-post:amortization-explained": {
       "title": "L'amortissement expliqué : comment se répartit chaque mensualité | CalculatorPro",
       "desc": "L'amortissement explique pourquoi les premières mensualités sont surtout des intérêts. Découvrez la formule en mots, un exemple chiffré et l'effet d'un remboursement anticipé."

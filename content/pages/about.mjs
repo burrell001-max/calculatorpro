@@ -1,6 +1,8 @@
 /* About page: who runs the site, how the calculators are built and checked. */
 export const ui = {
   "about.lead": "CalculatorPro is a free collection of online calculators for money, health, math and everyday tasks. No accounts, no paywalls, no clutter: enter your numbers and get a clear answer.",
+  "about.h2Author": "Who writes CalculatorPro",
+  "about.pAuthor": "CalculatorPro is written and maintained by Kent Williams. The calculators and guides give general information and estimates only. They are not financial, tax or medical advice, and no professional qualifications are claimed.",
   "about.h2What": "What you can do here",
   "about.liMortgage": "Estimate a mortgage payment, the costs of owning a home, and a full payoff schedule",
   "about.liExtra": "See how an extra principal payment changes interest and the payoff date",
@@ -39,6 +41,8 @@ export default {
   ads: { sidebar: false },
   body: `<div class="txt">
         <p data-i18n="about.lead">CalculatorPro is a free collection of online calculators for money, health, math and everyday tasks. No accounts, no paywalls, no clutter: enter your numbers and get a clear answer.</p>
+        <h2 data-i18n="about.h2Author">Who writes CalculatorPro</h2>
+        <p data-i18n="about.pAuthor">CalculatorPro is written and maintained by Kent Williams. The calculators and guides give general information and estimates only. They are not financial, tax or medical advice, and no professional qualifications are claimed.</p>
         <h2 data-i18n="about.h2What">What you can do here</h2>
         <ul>
           <li><a href="index.html" data-i18n="about.liMortgage">Estimate a mortgage payment, the costs of owning a home, and a full payoff schedule</a></li>

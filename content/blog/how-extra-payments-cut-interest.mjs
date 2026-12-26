@@ -4,7 +4,7 @@ export default {
   desc: "Paying a little extra toward principal shortens your mortgage and cuts total interest. Here is how the math works and when extra payments are a bad idea.",
   date: "2026-11-09",
   dateLabel: "November 9, 2026",
-  author: "CalculatorPro Editorial Team",
+  author: "Kent Williams",
   section: "Mortgage guides",
   body: `<p>Every extra dollar sent to principal does two things at once: it reduces the balance that interest is calculated on, and it does so for every remaining month of the loan. That is why a modest extra payment can save far more than the amount paid. The effect is easy to see and easy to overestimate, so it helps to understand the mechanics before committing money.</p>
 

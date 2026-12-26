@@ -4,7 +4,7 @@ export default {
   desc: "A shorter mortgage saves interest but raises the monthly payment. Compare the real trade-offs between 15-year and 30-year loans before you choose.",
   date: "2026-11-18",
   dateLabel: "November 18, 2026",
-  author: "CalculatorPro Editorial Team",
+  author: "Kent Williams",
   section: "Mortgage guides",
   body: `<p>The choice between a 15-year and a 30-year mortgage is a trade between a higher monthly commitment and a much smaller total cost. Most borrowers focus on the payment, which is the right instinct, but the comparison only becomes clear when both numbers sit side by side with the same loan amount, the same down payment and realistic rates.</p>
 

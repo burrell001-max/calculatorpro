@@ -1,6 +1,24 @@
 window.I18N = {
   "lang": "pt",
   "ui": {
+    "footer.cookies": "Política de Cookies",
+    "h1.cookies": "Política de Cookies",
+    "about.h2Author": "Quem escreve o CalculatorPro",
+    "about.pAuthor": "O CalculatorPro é escrito e mantido por Kent Williams. As calculadoras e guias oferecem apenas informações gerais e estimativas. Não constituem aconselhamento financeiro, fiscal ou médico, e nenhuma qualificação profissional é declarada.",
+    "cookies.updated": "Última atualização: 26 de dezembro de 2026",
+    "cookies.lead": "Esta Política de Cookies explica como o CalculatorPro usa cookies e armazenamento semelhante, quais terceiros definem cookies em nossas páginas e como você pode controlá-los.",
+    "cookies.h2What": "O que são cookies",
+    "cookies.pWhat": "Cookies são pequenos arquivos de texto que um site armazena no seu navegador. Eles podem lembrar configurações ou ajudar a medir e personalizar publicidade. Alguns são definidos pelo site e outros por terceiros, como o Google.",
+    "cookies.h2Own": "Cookies e armazenamento que usamos",
+    "cookies.pOwn": "O CalculatorPro não define cookies próprios. As calculadoras rodam no seu navegador e os números que você digita nunca são enviados para nós. A escolha de consentimento é salva no armazenamento local do seu navegador, não em um cookie, para que o aviso não pergunte de novo em cada página.",
+    "cookies.h2Third": "Cookies de terceiros",
+    "cookies.pThird": "O Google AdSense e o Google Tag Manager são carregados em nossas páginas. O Google e seus parceiros podem definir cookies como __gads, __gpi e IDE para exibir anúncios, limitar anúncios repetidos e medir publicidade. O GoatCounter, nosso contador de visitas, não usa cookies.",
+    "cookies.h2Consent": "Consentimento para visitantes do EEE e do Reino Unido",
+    "cookies.pConsent": "Visitantes do Espaço Econômico Europeu (EEE) e do Reino Unido veem um aviso de consentimento antes que cookies de publicidade sejam usados. Você pode aceitar ou rejeitar cookies não essenciais, e sua escolha é aplicada pelo Google Consent Mode v2. No EEE, no Reino Unido e na Suíça, a mensagem de consentimento do Google também pode pedir sua escolha. Você pode alterar ou retirar o consentimento a qualquer momento limpando os dados deste site no seu navegador ou usando o controle de configurações de privacidade na mensagem do Google.",
+    "cookies.h2Manage": "Como gerenciar cookies",
+    "cookies.pManage": "Você pode bloquear ou excluir cookies nas configurações do seu navegador. Bloquear cookies não impede que as calculadoras funcionem. Para sair da publicidade personalizada, use o Google Ads Settings em adssettings.google.com, aboutads.info ou youronlinechoices.eu.",
+    "cookies.h2More": "Mais informações",
+    "cookies.pMore": "Leia nossa Política de Privacidade para ver a descrição completa dos dados que tratamos, ou fale conosco se tiver dúvidas.",
     "src.h2": "Método",
     "src.sources": "Fontes",
     "src.reviewed": "Última revisão:",
@@ -339,7 +357,7 @@ window.I18N = {
     "privacy.pLocal": "Cada tradução tem o seu próprio endereço: o inglês na raiz e o espanhol, o francês, o alemão, o português e o árabe em /es/, /fr/, /de/, /pt/ e /ar/. O idioma escolhido faz parte do próprio endereço, por isso o site não guarda a sua escolha no navegador e nada sobre o seu idioma o acompanha. Pode mudar a qualquer momento no menu do cabeçalho.",
     "privacy.pRights": "Dependendo de onde você mora, você pode ter o direito de acessar, corrigir ou excluir dados pessoais que mantemos, de se opor ao tratamento e de retirar o consentimento. Como guardamos quase nada, a maioria dos pedidos é atendida imediatamente. Envie um e-mail e responderemos no prazo que a lei permite, normalmente 30 dias. Você também pode reclamar junto à autoridade de proteção de dados do seu país.",
     "privacy.pThird": "O site é hospedado no GitHub Pages e incorpora o Google AdSense, o Google Tag Manager e o contador de visitas GoatCounter carregado de gc.zgo.at. Os links para outros sites são oferecidos como referência; as práticas de privacidade deles são de responsabilidade deles.",
-    "privacy.updated": "Última atualização: 24 de dezembro de 2026",
+    "privacy.updated": "Última atualização: 26 de dezembro de 2026",
     "rentbuy.a1": "Não. É uma premissa que você escolhe. Teste 0%, 3% e 5% para ver o quanto a resposta depende disso antes de decidir.",
     "rentbuy.a2": "Horizontes curtos, preços altos em relação ao aluguel e um alto custo de oportunidade da entrada favorecem alugar. Comprar geralmente precisa de vários anos para absorver os custos iniciais.",
     "rentbuy.a3": "Não. Comprar constrói patrimônio lentamente no começo porque a maior parte das primeiras parcelas é de juros. Um inquilino que investe a diferença pode sair na frente, e é por isso que a comparação com a poupança investida importa.",
@@ -462,6 +480,10 @@ window.I18N = {
     "tool.volume": "Calculadora de volume"
   },
   "meta": {
+    "cookies": {
+      "title": "Política de Cookies | CalculatorPro",
+      "desc": "Quais cookies e armazenamento o CalculatorPro e seus parceiros de publicidade usam, como funciona o consentimento para visitantes do EEE e do Reino Unido e como gerenciar cookies."
+    },
     "blog-post:amortization-explained": {
       "title": "Amortização explicada: como cada parcela é dividida | CalculatorPro",
       "desc": "A amortização explica por que as primeiras parcelas são quase só juros. Veja a fórmula em palavras, um exemplo calculado e como o pagamento extra muda o cronograma."

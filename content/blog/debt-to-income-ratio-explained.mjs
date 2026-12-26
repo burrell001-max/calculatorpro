@@ -4,7 +4,7 @@ export default {
   desc: "Front-end and back-end DTI explained: what counts as income and debt, the thresholds lenders use, and how to improve yours.",
   date: "2026-11-27",
   dateLabel: "November 27, 2026",
-  author: "CalculatorPro Editorial Team",
+  author: "Kent Williams",
   section: "Mortgage guides",
   body: `<p>Before a lender talks about rates, it looks at how much of your income is already committed. That is what the debt-to-income ratio measures, and it is one of the few numbers in a mortgage application you can genuinely improve before you apply. The idea is simple, but the details of what counts on each side of the fraction decide whether you look comfortable or stretched.</p>
 

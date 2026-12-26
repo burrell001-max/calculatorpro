@@ -4,7 +4,7 @@ export default {
   desc: "Closing costs add thousands to a home purchase. See the line items, who typically pays them, and how to review the numbers before you sign.",
   date: "2026-11-23",
   dateLabel: "November 23, 2026",
-  author: "CalculatorPro Editorial Team",
+  author: "Kent Williams",
   section: "Mortgage guides",
   body: `<p>The down payment is the number buyers plan for. Closing costs are the number that surprises them. They are unavoidable in some form on almost every purchase and refinance, and they are usually paid in cash on the day the loan funds, separate from the down payment itself.</p>
 

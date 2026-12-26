@@ -4,7 +4,7 @@ export default {
   desc: "Amortization is why early loan payments are mostly interest. See the formula in plain words, a worked example, and how extra principal changes the schedule.",
   date: "2026-12-18",
   dateLabel: "December 18, 2026",
-  author: "CalculatorPro Editorial Team",
+  author: "Kent Williams",
   section: "Mortgage guides",
   tools: [["tool.amortization", "amortization-calculator.html"], ["tool.mortgage", "index.html"], ["tool.extra", "extra-payment-calculator.html"]],
   body: `<p>Amortization sounds technical, but it describes something simple: spreading a loan into equal payments so that the balance reaches zero exactly at the end of the term. Along the way, each payment is split between interest and principal, and the split changes every month. Understanding that change is the key to reading a loan schedule, judging an extra payment, and comparing offers with different rates or terms.</p>

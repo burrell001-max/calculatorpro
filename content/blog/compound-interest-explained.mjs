@@ -4,7 +4,7 @@ export default {
   desc: "Compound interest pays interest on your interest. See the formula, how compounding frequency works, the rule of 72, and how the same math works against borrowers.",
   date: "2026-12-16",
   dateLabel: "December 16, 2026",
-  author: "CalculatorPro Editorial Team",
+  author: "Kent Williams",
   section: "Money guides",
   tools: [["tool.interest", "interest-calculator.html"], ["tool.investment", "investment-calculator.html"], ["tool.retirement", "retirement-calculator.html"]],
   body: `<p>Compound interest is interest paid on interest. When a balance earns a return, that return is added to the balance, and the next period's interest is calculated on the larger amount. Over short periods the effect is modest. Over decades it can matter more than the amount you originally put in. The same mechanism works against you when you borrow at a high rate and do not pay the balance down.</p>

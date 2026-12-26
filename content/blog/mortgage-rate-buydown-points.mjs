@@ -4,7 +4,7 @@ export default {
   desc: "Discount points and temporary buydowns can cut your rate, but only pay off if you stay long enough. Here is the break-even math.",
   date: "2026-12-01",
   dateLabel: "December 1, 2026",
-  author: "CalculatorPro Editorial Team",
+  author: "Kent Williams",
   section: "Mortgage guides",
   body: `<p>A mortgage rate is a price, and like most prices it can be moved by paying more upfront. Discount points and temporary buydowns both lower the rate, but they do it in different ways and with different risks. Whether either is worth the money comes down to one question: how long will you keep this loan?</p>
 

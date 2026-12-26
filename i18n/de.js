@@ -1,6 +1,24 @@
 window.I18N = {
   "lang": "de",
   "ui": {
+    "footer.cookies": "Cookie-Richtlinie",
+    "h1.cookies": "Cookie-Richtlinie",
+    "about.h2Author": "Wer CalculatorPro schreibt",
+    "about.pAuthor": "CalculatorPro wird von Kent Williams geschrieben und gepflegt. Die Rechner und Ratgeber geben nur allgemeine Informationen und Schätzungen. Sie sind keine Finanz-, Steuer- oder Gesundheitsberatung, und es werden keine beruflichen Qualifikationen beansprucht.",
+    "cookies.updated": "Zuletzt aktualisiert: 26. Dezember 2026",
+    "cookies.lead": "Diese Cookie-Richtlinie erklärt, wie CalculatorPro Cookies und ähnliche Speichertechniken nutzt, welche Dritten Cookies auf unseren Seiten setzen und wie Sie sie kontrollieren können.",
+    "cookies.h2What": "Was Cookies sind",
+    "cookies.pWhat": "Cookies sind kleine Textdateien, die eine Website in Ihrem Browser speichert. Sie können Einstellungen merken oder helfen, Werbung zu messen und zu personalisieren. Einige setzt die Website, andere setzen Dritte wie Google.",
+    "cookies.h2Own": "Cookies und Speicher, die wir setzen",
+    "cookies.pOwn": "CalculatorPro setzt keine eigenen Cookies. Die Rechner laufen in Ihrem Browser und die eingegebenen Zahlen werden nie an uns gesendet. Ihre Zustimmung wird im lokalen Speicher Ihres Browsers gespeichert, nicht in einem Cookie, damit das Banner nicht auf jeder Seite erneut fragt.",
+    "cookies.h2Third": "Cookies von Dritten",
+    "cookies.pThird": "Google AdSense und Google Tag Manager werden auf unseren Seiten geladen. Google und seine Partner können Cookies wie __gads, __gpi und IDE setzen, um Anzeigen zu liefern, wiederholte Anzeigen zu begrenzen und Werbung zu messen. GoatCounter, unser Seitenzähler, setzt keine Cookies.",
+    "cookies.h2Consent": "Zustimmung für Besucher im EWR und im Vereinigten Königreich",
+    "cookies.pConsent": "Besucher im Europäischen Wirtschaftsraum (EWR) und im Vereinigten Königreich sehen ein Zustimmungsbanner, bevor Werbe-Cookies verwendet werden. Sie können nicht notwendige Cookies akzeptieren oder ablehnen, und Ihre Wahl wird über Google Consent Mode v2 angewendet. Im EWR, im Vereinigten Königreich und in der Schweiz kann auch die Google-Zustimmungsmeldung nach Ihrer Wahl fragen. Sie können Ihre Zustimmung jederzeit ändern oder widerrufen, indem Sie die Daten dieser Website in Ihrem Browser löschen oder die Datenschutzeinstellungen in der Google-Meldung nutzen.",
+    "cookies.h2Manage": "Cookies verwalten",
+    "cookies.pManage": "Sie können Cookies in Ihren Browsereinstellungen blockieren oder löschen. Das Blockieren von Cookies hindert die Rechner nicht an der Arbeit. Um personalisierte Werbung abzulehnen, nutzen Sie Google Ads Settings auf adssettings.google.com, aboutads.info oder youronlinechoices.eu.",
+    "cookies.h2More": "Weitere Informationen",
+    "cookies.pMore": "Lesen Sie unsere Datenschutzrichtlinie für die vollständige Beschreibung der verarbeiteten Daten, oder kontaktieren Sie uns bei Fragen.",
     "src.h2": "Methode",
     "src.sources": "Quellen",
     "src.reviewed": "Zuletzt geprüft:",
@@ -339,7 +357,7 @@ window.I18N = {
     "privacy.pLocal": "Jede Übersetzung hat ihre eigene Adresse: Englisch auf der Hauptebene und Spanisch, Französisch, Deutsch, Portugiesisch und Arabisch unter /es/, /fr/, /de/, /pt/ und /ar/. Die gewählte Sprache steckt in der Adresse selbst; die Website speichert Ihre Wahl also nicht in Ihrem Browser, und nichts über Ihre Sprache folgt Ihnen weiter. Sie können sie jederzeit über das Menü in der Kopfzeile wechseln.",
     "privacy.pRights": "Je nach Wohnort haben Sie möglicherweise das Recht, die bei uns gespeicherten personenbezogenen Daten einzusehen, berichtigen oder löschen zu lassen, der Verarbeitung zu widersprechen und eine Einwilligung zu widerrufen. Da wir fast nichts speichern, beantworten wir die meisten Anfragen sofort. Schreiben Sie uns, und wir antworten innerhalb der gesetzlichen Frist, in der Regel binnen 30 Tagen. Sie können sich außerdem bei Ihrer Datenschutzaufsichtsbehörde beschweren.",
     "privacy.pThird": "Die Website wird bei GitHub Pages gehostet und bindet Google AdSense, Google Tag Manager sowie den von gc.zgo.at geladenen Besucherzähler GoatCounter ein. Links zu anderen Websites dienen der Information; deren Datenschutzpraxis liegt bei ihnen.",
-    "privacy.updated": "Zuletzt aktualisiert: 24. Dezember 2026",
+    "privacy.updated": "Zuletzt aktualisiert: 26. Dezember 2026",
     "rentbuy.a1": "Nein. Es ist eine Annahme, die Sie wählen. Probieren Sie 0 %, 3 % und 5 %, um zu sehen, wie stark das Ergebnis davon abhängt.",
     "rentbuy.a2": "Kurze Zeiträume, hohe Preise im Verhältnis zur Miete und hohe Opportunitätskosten der Anzahlung sprechen alle fürs Mieten. Beim Kaufen dauert es meist mehrere Jahre, bis die Anfangskosten aufgegangen sind.",
     "rentbuy.a3": "Nein. Beim Kaufen entsteht anfangs nur langsam Eigenkapital, weil die meisten frühen Raten Zinsen sind. Wer mietet und die Differenz investiert, kann am Ende vorne liegen – deshalb ist der Vergleich mit den investierten Ersparnissen wichtig.",
@@ -462,6 +480,10 @@ window.I18N = {
     "tool.volume": "Volumenrechner"
   },
   "meta": {
+    "cookies": {
+      "title": "Cookie-Richtlinie | CalculatorPro",
+      "desc": "Welche Cookies und Speicher CalculatorPro und seine Werbepartner nutzen, wie die Zustimmung für Besucher im EWR und im Vereinigten Königreich funktioniert und wie Sie Cookies verwalten."
+    },
     "blog-post:amortization-explained": {
       "title": "Tilgung erklärt: So teilt sich jede Rate auf | CalculatorPro",
       "desc": "Wegen der Tilgung bestehen frühe Raten fast nur aus Zinsen. Lesen Sie die Formel in Worten, ein Rechenbeispiel und wie Sondertilgungen den Plan verändern."

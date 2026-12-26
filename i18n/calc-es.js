@@ -1,4 +1,5 @@
 window.CP_CALC = {
+  "Enter the exchange rate you want to use.": "Introduce el tipo de cambio que quieres usar.",
   "{0} cal/day": "{0} cal/día",
   "{0} characters": "{0} caracteres",
   "{0} cu yd ({1} cu ft)": "{0} yd³ ({1} ft³)",

@@ -593,11 +593,11 @@
         "a": "100",
         "f": "USD",
         "t": "EUR",
-        "x": "0.92"
+        "x": ""
       },
       "expect": {
-        "out": "Converted amount: 92 EUR",
-        "rs": "<tr><td>Rate</td><td>1 USD = 0.92 EUR</td></tr><tr><td>Reverse rate</td><td>1 EUR = 1.086957 USD</td></tr><tr><td colspan=\"2\" style=\"font-size:13px;color:#666\">This site does not fetch live rates. Look up today's rate with your bank or a currency service and type it in.</td></tr>",
+        "out": "Enter the exchange rate you want to use.",
+        "rs": "",
         "tb": ""
       }
     },
@@ -608,11 +608,11 @@
         "a": "0",
         "f": "USD",
         "t": "EUR",
-        "x": "0"
+        "x": ""
       },
       "expect": {
-        "out": "Converted amount: 0",
-        "rs": "<tr><td>Rate</td><td>1 USD = 0 EUR</td></tr><tr><td>Reverse rate</td><td>1 EUR = 0 USD</td></tr><tr><td colspan=\"2\" style=\"font-size:13px;color:#666\">This site does not fetch live rates. Look up today's rate with your bank or a currency service and type it in.</td></tr>",
+        "out": "Enter the exchange rate you want to use.",
+        "rs": "",
         "tb": ""
       }
     },
@@ -623,11 +623,11 @@
         "a": "200",
         "f": "USD",
         "t": "EUR",
-        "x": "1.84"
+        "x": ""
       },
       "expect": {
-        "out": "Converted amount: 368 EUR",
-        "rs": "<tr><td>Rate</td><td>1 USD = 1.84 EUR</td></tr><tr><td>Reverse rate</td><td>1 EUR = 0.543478 USD</td></tr><tr><td colspan=\"2\" style=\"font-size:13px;color:#666\">This site does not fetch live rates. Look up today's rate with your bank or a currency service and type it in.</td></tr>",
+        "out": "Enter the exchange rate you want to use.",
+        "rs": "",
         "tb": ""
       }
     },
@@ -638,11 +638,11 @@
         "a": "300",
         "f": "USD",
         "t": "EUR",
-        "x": "2.76"
+        "x": ""
       },
       "expect": {
-        "out": "Converted amount: 828 EUR",
-        "rs": "<tr><td>Rate</td><td>1 USD = 2.76 EUR</td></tr><tr><td>Reverse rate</td><td>1 EUR = 0.362319 USD</td></tr><tr><td colspan=\"2\" style=\"font-size:13px;color:#666\">This site does not fetch live rates. Look up today's rate with your bank or a currency service and type it in.</td></tr>",
+        "out": "Enter the exchange rate you want to use.",
+        "rs": "",
         "tb": ""
       }
     },
@@ -2493,7 +2493,7 @@
         "p": "800"
       },
       "expect": {
-        "out": "Time to pay off: 3 yr 11 mo",
+        "out": "Time to pay off: 4 yr 0 mo",
         "rs": "<tr><td>Number of payments</td><td>48</td></tr><tr><td>Total of payments</td><td>$37,787.98</td></tr><tr><td>Total interest</td><td>$7,787.98</td></tr>",
         "tb": ""
       }

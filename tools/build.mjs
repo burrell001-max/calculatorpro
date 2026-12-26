@@ -43,9 +43,10 @@ import { blogIndexMeta, sitemapMeta } from "../content/meta.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const SITE = "https://calculatorpro.blog/";
-const TODAY = "2026-12-06";
+const TODAY = "2026-12-26";
 const INDEXNOW_KEY = "c4a1f7b93e2d48b6a05c9f31d7e62b84";
-const AUTHOR = "CalculatorPro Editorial Team";
+const AUTHOR = "Kent Williams";
+const AUTHOR_URL = SITE + "about.html";
 
 /* Cache busters for the shared assets. GitHub Pages caches them for about ten
    minutes, so browsers kept the old header after a deploy. Hashing the file
@@ -161,6 +162,7 @@ const H1_KEYS = {
   contact: "h1.contact",
   about: "h1.about",
   privacy: "h1.privacy",
+  cookies: "h1.cookies",
   terms: "h1.terms",
   fitness: "h1.fitness",
   math: "h1.math",
@@ -169,9 +171,10 @@ const H1_KEYS = {
   sitemap: "h1.sitemap"
 };
 
-function alternates(file) {
+function alternates(page) {
+  const file = page.file;
   const home = file === "index.html";
-  const rows = LANGS.map((l) =>
+  const rows = LANGS.filter((l) => !(page.noindexLangs || []).includes(l)).map((l) =>
     `    <link rel="alternate" hreflang="${l}" href="${home && l === "en" ? SITE : abs(langFile(file, l))}">`);
   rows.push(`    <link rel="alternate" hreflang="x-default" href="${home ? SITE : abs(file)}">`);
   return rows.join("\n");
@@ -287,6 +290,8 @@ function ldGraph(page, lang, meta, crumbList) {
   };
   /* A reviewed YMYL page says when it was last checked. */
   if (PAGE_SOURCES[page.file]) webPage.dateModified = REVIEWED;
+  /* Every calculator page names its author. */
+  if (isCalculatorPage(page)) webPage.author = { "@type": "Person", name: AUTHOR, url: AUTHOR_URL };
   graph.push(webPage);
   if (page.file === "index.html") {
     graph.push({
@@ -437,13 +442,26 @@ function sitemapBody(lang) {
       ${section(uiText(lang, "sitemap.h2Home"), [[uiText(lang, "common.home"), "index.html"], [uiText(lang, "grp.financial"), "index.html"], [uiText(lang, "h1.fitness"), "fitness-and-health.html"], [uiText(lang, "h1.math"), "math-calculator.html"], [uiText(lang, "h1.other"), "other-calculator.html"]])}
       ${section(uiText(lang, "sitemap.h2Calcs"), calcLinks)}
       ${section(uiText(lang, "h1.blog"), [[uiText(lang, "tool.blog"), "blog.html"]].concat(posts.map((p) => [postText(p, lang, "title"), `blog-${p.slug}.html`])))}
-      ${section(uiText(lang, "sitemap.h2Info"), [[uiText(lang, "h1.about"), "about.html"], [uiText(lang, "h1.contact"), "contact.html"], [uiText(lang, "h1.privacy"), "privacy.html"], [uiText(lang, "h1.terms"), "terms.html"]])}
+      ${section(uiText(lang, "sitemap.h2Info"), [[uiText(lang, "h1.about"), "about.html"], [uiText(lang, "h1.contact"), "contact.html"], [uiText(lang, "h1.privacy"), "privacy.html"], [uiText(lang, "h1.cookies"), "cookies.html"], [uiText(lang, "h1.terms"), "terms.html"]])}
     </div>`;
 }
 
-/* How the calculator works, the sources behind its thresholds, and the date the
-   page was last checked. The method sentence is translated through the normal
-   data-i18n bake; source titles stay in their published language. */
+/* Pages that contain a calculator (the 34 dedicated calc pages, the five
+   mortgage tools, BMI and the tip calculator). The calc.html hub is not a
+   calculator page of its own and is already noindex. */
+const CALC_PAGE_FILES = new Set([
+  "index.html", "extra-payment-calculator.html", "rent-vs-buy-calculator.html",
+  "dti-calculator.html", "home-affordability-calculator.html", "bmi.html", "tip.html"
+]);
+const isCalculatorPage = (page) => !!page.calcKey || (page.page !== "calc" && CALC_PAGE_FILES.has(page.file));
+const bylineHtml = () => `<p class="byline"><span data-i18n="blog.by">By</span> <a href="about.html" rel="author">${esc(AUTHOR)}</a></p>`;
+
+/* How the calculator works, its formula, assumptions, a worked example, the
+   official sources behind its rules, and the date the page was last checked.
+   The method sentence and labels are translated through the normal data-i18n
+   bake; source titles stay in their published language. The detailed formula,
+   assumptions and example are English copy and appear on the English pages;
+   translations that lack them are marked noindex. */
 function sourcesBlock(file, lang) {
   const entry = PAGE_SOURCES[file];
   if (!entry) return "";
@@ -451,9 +469,17 @@ function sourcesBlock(file, lang) {
     ? `\n      <h3 data-i18n="src.sources">${esc(uiText(lang, "src.sources"))}</h3>\n      <ul>\n${entry.sources.map((s) =>
         `        <li><a href="${s.href}" rel="noopener">${esc(s.label)}</a></li>`).join("\n")}\n      </ul>`
     : "";
+  let detail = "";
+  if (lang === "en") {
+    if (entry.formula) detail += `\n      <h3>Formula</h3>\n      <p>${esc(entry.formula)}</p>`;
+    if (entry.assumptions && entry.assumptions.length) {
+      detail += `\n      <h3>Assumptions</h3>\n      <ul>\n${entry.assumptions.map((s) => `        <li>${esc(s)}</li>`).join("\n")}\n      </ul>`;
+    }
+    if (entry.example) detail += `\n      <h3>Worked example</h3>\n      <p>${esc(entry.example)}</p>`;
+  }
   return `<div class="srcbox">
       <h2 data-i18n="src.h2">${esc(uiText(lang, "src.h2"))}</h2>
-      <p data-i18n="${entry.method}">${esc(uiText(lang, entry.method))}</p>${list}
+      <p data-i18n="${entry.method}">${esc(uiText(lang, entry.method))}</p>${detail}${list}
       <p class="srcmeta"><span data-i18n="src.reviewed">${esc(uiText(lang, "src.reviewed"))}</span> <time datetime="${REVIEWED}">${REVIEWED}</time></p>
     </div>`;
 }
@@ -491,7 +517,13 @@ function render(page, lang) {
   const active = page.nav || "none";
   const meta = pageMeta(page, lang);
   const crumbList = localizeCrumbs(page.crumbs, lang, page._post);
-  const bodyTop = bodyFor(page, lang);
+  let bodyTop = bodyFor(page, lang);
+  /* Every calculator page carries its author near the top. */
+  if (isCalculatorPage(page)) {
+    const by = bylineHtml();
+    if (page.noLayout) bodyTop = bodyTop.replace(/(<p id="desc"[^>]*>[^<]*<\/p>)/, `$1\n    ${by}`);
+    else bodyTop = `${by}\n${bodyTop}`;
+  }
   const side = page.noSidebar ? "" : `<div class="cols">
     <main id="main">
 ${bodyTop}
@@ -523,8 +555,9 @@ ${bodyTop}
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(meta.title)}</title>
 <meta name="description" content="${esc(meta.desc)}">
+<meta name="google-adsense-account" content="ca-pub-5783852883880667">
     <link rel="canonical" id="canonical" href="${url}">
-${alternates(page.file)}
+${alternates(page)}
     <meta property="og:type" content="${page.article ? "article" : "website"}">
     <meta property="og:site_name" content="CalculatorPro">
     <meta property="og:title" content="${esc(meta.title)}">
@@ -534,7 +567,7 @@ ${alternates(page.file)}
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="${esc(meta.title)}">
     <meta name="twitter:description" content="${esc(meta.desc)}">
-    <meta name="robots" content="${page.noindex ? "noindex,follow" : "index,follow,max-snippet:-1,max-image-preview:large"}">
+    <meta name="robots" content="${page.noindex || (page.noindexLangs || []).includes(lang) ? "noindex,follow" : "index,follow,max-snippet:-1,max-image-preview:large"}">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23003366'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='%2366cc33' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="${up(lang)}${CSS_VER}">
 ${page.headExtra || ""}
@@ -565,6 +598,7 @@ ${inner}
     <a href="contact.html" data-i18n="footer.contact">Contact</a>
     <a href="about.html" data-i18n="footer.about">About</a>
     <a href="privacy.html" data-i18n="footer.privacy">Privacy Policy</a>
+    <a href="cookies.html" data-i18n="footer.cookies">Cookie Policy</a>
     <a href="terms.html" data-i18n="footer.terms">Terms of Use</a>
     <a href="sitemap.html" data-i18n="footer.sitemap">Sitemap</a>
   </div>
@@ -682,6 +716,11 @@ const calcPages = CALCULATORS.map((c) => {
       .replace('<h1 id="ttl" data-i18n="calc.title">Calculator</h1>', `<h1 id="ttl" data-calc="${esc(c.name)}">${esc(c.name)}</h1>`)
       .replace('<p id="desc"></p>', `<p id="desc" data-calc="${esc(c.desc)}">${esc(c.desc)}</p>`),
     scriptSrc: ENGINE_VER,
+    /* The dedicated calculator pages have English and German explanation
+       blocks only. Spanish, French, Portuguese and Arabic pages (and German
+       pages without a German block) are incomplete translations, so they are
+       noindexed and left out of the sitemap until full translations exist. */
+    noindexLangs: ["es", "fr", "pt", "ar"].concat(DE_EXTRA[c.key] ? [] : ["de"]),
     jsonld: (lang) => [{
       "@type": "WebApplication",
       "@id": abs(langFile(file, lang)) + "#app",
@@ -716,7 +755,7 @@ const blogPages = posts.map((p) => ({
     datePublished: p.date,
     dateModified: p.date,
     inLanguage: lang,
-    author: { "@type": "Organization", name: p.author || AUTHOR },
+    author: { "@type": "Person", name: p.author || AUTHOR, url: AUTHOR_URL },
     publisher: { "@type": "Organization", name: "CalculatorPro", url: SITE },
     mainEntityOfPage: { "@id": abs(langFile(`blog-${p.slug}.html`, lang)) + "#webpage" },
     articleSection: lang === "en" ? (p.section || "Mortgage guides") : uiText(lang, p.sectionKey || "tool.blog")
@@ -757,7 +796,8 @@ const sitemapPage = {
   crumbs: [["Home", "index.html"], ["Sitemap", null]],
   nav: "none",
   group: "guides",
-  ads: { sidebar: false }
+  ads: { sidebar: false },
+  noindex: true
 };
 
 /* ---------------- 404 ----------------
@@ -858,6 +898,7 @@ function notFoundHtml() {
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(uiText("en", "notfound.h1"))} | CalculatorPro</title>
 <meta name="robots" content="noindex,follow">
+<meta name="google-adsense-account" content="ca-pub-5783852883880667">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23003366'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='%2366cc33' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
 <style>
 *,*::before,*::after{box-sizing:border-box}
@@ -919,7 +960,7 @@ if (missing.length) {
 /* One sitemap per language, each listing that language's pages with every
    language version as an alternate, plus a sitemap index that points at them all. */
 const smUrl = (file, lang) => abs(langFile(file, lang));
-const indexable = all.filter((p) => !p.noindex);
+const indexableFor = (lang) => all.filter((p) => !p.noindex && !(p.noindexLangs || []).includes(lang));
 /* <priority> is only a hint, but it should still describe the page's role: the
    mortgage home page first, then the other mortgage tools, then the calculator
    pages and hubs, then the guides, then the policy pages. */
@@ -933,8 +974,8 @@ const sitemapPriority = (p) => {
   return p.page === "calc" ? "0.8" : "0.9";
 };
 for (const lang of LANGS) {
-  const urls = indexable.map((p) => {
-    const alt = LANGS.map((l) =>
+  const urls = indexableFor(lang).map((p) => {
+    const alt = LANGS.filter((l) => !(p.noindexLangs || []).includes(l)).map((l) =>
       `    <xhtml:link rel="alternate" hreflang="${l}" href="${smUrl(p.file, l)}"/>`).join("\n");
     return `  <url>
     <loc>${smUrl(p.file, lang)}</loc>

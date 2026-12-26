@@ -4,7 +4,7 @@ export default {
   desc: "A mortgage turns a home purchase into a monthly payment. Learn how principal, interest, escrow, PMI and term fit together, and how to compare loan offers.",
   date: "2026-12-20",
   dateLabel: "December 20, 2026",
-  author: "CalculatorPro Editorial Team",
+  author: "Kent Williams",
   section: "Mortgage guides",
   tools: [["tool.mortgage", "index.html"], ["tool.amortization", "amortization-calculator.html"], ["tool.extra", "extra-payment-calculator.html"], ["tool.dti", "dti-calculator.html"]],
   body: `<p>A mortgage is the loan most people use to buy a home. It turns a large one-time price into a monthly payment that lasts for fifteen or thirty years, and that monthly payment usually includes more than the loan itself. Understanding the parts makes it easier to compare offers, spot surprises in a loan estimate, and see why an extra payment can save so much.</p>

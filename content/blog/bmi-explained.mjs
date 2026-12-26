@@ -4,7 +4,7 @@ export default {
   desc: "Body mass index is a quick screening tool, not a diagnosis. Learn how BMI is calculated, what the categories mean and when waist size or body fat tells you more.",
   date: "2026-12-06",
   dateLabel: "December 6, 2026",
-  author: "CalculatorPro Editorial Team",
+  author: "Kent Williams",
   section: "Health and fitness",
   sectionKey: "grp.fitness",
   tools: [

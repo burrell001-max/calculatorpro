@@ -4,7 +4,7 @@ export default {
   desc: "A fixed rate locks your principal and interest, but taxes, insurance, PMI and escrow adjustments can still raise or lower your monthly mortgage bill.",
   date: "2026-11-04",
   dateLabel: "November 4, 2026",
-  author: "CalculatorPro Editorial Team",
+  author: "Kent Williams",
   section: "Mortgage guides",
   body: `<p>A fixed-rate mortgage does exactly what its name promises: the interest rate never changes, so the principal-and-interest portion of your payment stays the same for the entire term. Many homeowners are surprised, then, when the amount leaving their bank account drifts up or down from year to year. Nothing is broken. Most mortgage payments are a bundle of four costs, and only two of them are actually fixed.</p>
 

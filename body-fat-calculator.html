@@ -12,13 +12,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Body Fat Calculator | CalculatorPro</title>
 <meta name="description" content="Estimate body fat percentage with the U.S. Navy tape-measure method.">
+<meta name="google-adsense-account" content="ca-pub-5783852883880667">
     <link rel="canonical" id="canonical" href="https://calculatorpro.blog/body-fat-calculator.html">
     <link rel="alternate" hreflang="en" href="https://calculatorpro.blog/body-fat-calculator.html">
-    <link rel="alternate" hreflang="es" href="https://calculatorpro.blog/es/body-fat-calculator.html">
-    <link rel="alternate" hreflang="fr" href="https://calculatorpro.blog/fr/body-fat-calculator.html">
     <link rel="alternate" hreflang="de" href="https://calculatorpro.blog/de/body-fat-calculator.html">
-    <link rel="alternate" hreflang="pt" href="https://calculatorpro.blog/pt/body-fat-calculator.html">
-    <link rel="alternate" hreflang="ar" href="https://calculatorpro.blog/ar/body-fat-calculator.html">
     <link rel="alternate" hreflang="x-default" href="https://calculatorpro.blog/body-fat-calculator.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="CalculatorPro">
@@ -31,9 +28,9 @@
     <meta name="twitter:description" content="Estimate body fat percentage with the U.S. Navy tape-measure method.">
     <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23003366'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='%2366cc33' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
-    <link rel="stylesheet" href="style.css?v=bd830724fb">
+    <link rel="stylesheet" href="style.css?v=5ebfc7a343">
 
-    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:8bfac42dbb,calc-es:50e4531479,fr:1f23b718cf,calc-fr:225d9d17bf,de:df358fdb2c,calc-de:f1d6da8326,pt:a4da937b55,calc-pt:3f56bd8005,ar:f35bc19c79,calc-ar:1cde6eace0"></script>
+    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:948d451fbf,calc-es:89770838c8,fr:6855f5f5df,calc-fr:49456113d4,de:e271ffefbd,calc-de:8882292629,pt:1c927ec39e,calc-pt:d0d1a39eee,ar:9777c1cad3,calc-ar:3030e17a2b"></script>
     <script id="ld" type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -48,7 +45,12 @@
       "isPartOf": {
         "@id": "https://calculatorpro.blog/#website"
       },
-      "dateModified": "2026-12-06"
+      "dateModified": "2026-12-26",
+      "author": {
+        "@type": "Person",
+        "name": "Kent Williams",
+        "url": "https://calculatorpro.blog/about.html"
+      }
     },
     {
       "@type": "BreadcrumbList",
@@ -237,6 +239,7 @@
   <main id="app" data-calc-key="bodyfat">
     <h1 id="ttl" data-calc="Body Fat Calculator">Body Fat Calculator</h1>
     <p id="desc" data-calc="Estimate body fat percentage with the U.S. Navy tape-measure method.">Estimate body fat percentage with the U.S. Navy tape-measure method.</p>
+    <p class="byline"><span data-i18n="blog.by">By</span> <a href="about.html" rel="author">Kent Williams</a></p>
     <div class="banner" data-i18n="calc.banner">Modify the values and click Calculate</div>
     <div class="calc">
       <div class="panel" id="panel"></div>
@@ -272,7 +275,22 @@
 </div><div class="srcbox">
       <h2 data-i18n="src.h2">Method</h2>
       <p data-i18n="src.method.bodyfat">Uses the U.S. Navy circumference formula, which estimates body fat from neck, waist and hip measurements.</p>
-      <p class="srcmeta"><span data-i18n="src.reviewed">Last reviewed:</span> <time datetime="2026-12-06">2026-12-06</time></p>
+      <h3>Formula</h3>
+      <p>Men: body fat % = 86.01 × log10(waist − neck) − 70.041 × log10(height) + 36.76. Women: 163.205 × log10(waist + hip − neck) − 97.684 × log10(height) − 78.387. Measurements are in inches.</p>
+      <h3>Assumptions</h3>
+      <ul>
+        <li>Uses the U.S. Navy circumference formula with a base-10 logarithm.</li>
+        <li>Tape measurements are easy to get wrong; one inch can move the result by about a point.</li>
+        <li>Estimates body fat for adults; not a diagnosis and not for children or pregnancy.</li>
+      </ul>
+      <h3>Worked example</h3>
+      <p>Man, 70 in tall, 15 in neck, 34 in waist, 170 lb: 86.01 × log10(34 − 15) − 70.041 × log10(70) + 36.76 ≈ 17.5% body fat (fitness band). Fat mass ≈ 29.8 lb; lean mass ≈ 140.2 lb.</p>
+      <h3 data-i18n="src.sources">Sources</h3>
+      <ul>
+        <li><a href="https://apps.dtic.mil/sti/tr/pdf/ADA143890.pdf" rel="noopener">Hodgdon &amp; Beckett (1984) — Prediction of Percent Body Fat for U.S. Navy Men from Body Circumferences and Height (Naval Health Research Center report, PDF)</a></li>
+        <li><a href="https://doi.org/10.3389/fphys.2022.868627" rel="noopener">Circumference-Based Predictions of Body Fat Revisited: Preliminary Results From a US Marine Corps Body Composition Survey (Frontiers in Physiology, 2022)</a></li>
+      </ul>
+      <p class="srcmeta"><span data-i18n="src.reviewed">Last reviewed:</span> <time datetime="2026-12-26">2026-12-26</time></p>
     </div>
 </div>
 <footer>
@@ -285,13 +303,14 @@
     <a href="contact.html" data-i18n="footer.contact">Contact</a>
     <a href="about.html" data-i18n="footer.about">About</a>
     <a href="privacy.html" data-i18n="footer.privacy">Privacy Policy</a>
+    <a href="cookies.html" data-i18n="footer.cookies">Cookie Policy</a>
     <a href="terms.html" data-i18n="footer.terms">Terms of Use</a>
     <a href="sitemap.html" data-i18n="footer.sitemap">Sitemap</a>
   </div>
   <div class="fmeta" data-i18n="footer.copyright">&copy; 2026 CalculatorPro. Estimates only &mdash; not financial advice.</div>
 </footer>
 <script src="i18n.js?v=e292030092" defer></script>
-<script src="calc-engine.js?v=2cf3ac6608" defer></script>
+<script src="calc-engine.js?v=a83e1eb62b" defer></script>
 
 </body>
 </html>

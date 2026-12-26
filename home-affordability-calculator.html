@@ -12,6 +12,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Home Affordability Calculator | CalculatorPro</title>
 <meta name="description" content="Work out the maximum home price your income supports at a chosen debt-to-income limit, including taxes, insurance, HOA dues and your down payment.">
+<meta name="google-adsense-account" content="ca-pub-5783852883880667">
     <link rel="canonical" id="canonical" href="https://calculatorpro.blog/home-affordability-calculator.html">
     <link rel="alternate" hreflang="en" href="https://calculatorpro.blog/home-affordability-calculator.html">
     <link rel="alternate" hreflang="es" href="https://calculatorpro.blog/es/home-affordability-calculator.html">
@@ -31,9 +32,9 @@
     <meta name="twitter:description" content="Work out the maximum home price your income supports at a chosen debt-to-income limit, including taxes, insurance, HOA dues and your down payment.">
     <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23003366'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='%2366cc33' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
-    <link rel="stylesheet" href="style.css?v=bd830724fb">
+    <link rel="stylesheet" href="style.css?v=5ebfc7a343">
 
-    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:8bfac42dbb,calc-es:50e4531479,fr:1f23b718cf,calc-fr:225d9d17bf,de:df358fdb2c,calc-de:f1d6da8326,pt:a4da937b55,calc-pt:3f56bd8005,ar:f35bc19c79,calc-ar:1cde6eace0"></script>
+    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:948d451fbf,calc-es:89770838c8,fr:6855f5f5df,calc-fr:49456113d4,de:e271ffefbd,calc-de:8882292629,pt:1c927ec39e,calc-pt:d0d1a39eee,ar:9777c1cad3,calc-ar:3030e17a2b"></script>
     <script id="ld" type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -48,7 +49,12 @@
       "isPartOf": {
         "@id": "https://calculatorpro.blog/#website"
       },
-      "dateModified": "2026-12-06"
+      "dateModified": "2026-12-26",
+      "author": {
+        "@type": "Person",
+        "name": "Kent Williams",
+        "url": "https://calculatorpro.blog/about.html"
+      }
     },
     {
       "@type": "BreadcrumbList",
@@ -228,6 +234,7 @@
   <div class="hd"><h1 data-i18n="tool.afford">Home Affordability Calculator</h1><a href="#" onclick="print();return false" data-i18n="common.print">Print</a></div>
 <div class="cols">
     <main id="main">
+<p class="byline"><span data-i18n="blog.by">By</span> <a href="about.html" rel="author">Kent Williams</a></p>
 <div class="banner" data-i18n="common.banner">Modify the values and click Calculate</div>
       <div class="calc">
         <div class="panel">
@@ -279,12 +286,23 @@
       </div><div class="srcbox">
       <h2 data-i18n="src.h2">Method</h2>
       <p data-i18n="src.method.afford">Turns a target debt-to-income limit into a monthly payment, then into a home price at your rate, term, taxes, insurance and down payment.</p>
+      <h3>Formula</h3>
+      <p>Maximum monthly payment = monthly income × DTI limit. Solve for price from: max payment = (price − down payment) × k + price × property tax rate ÷ 12 + insurance ÷ 12 + HOA + other debts, where k is the monthly payment factor r ÷ (1 − (1 + r)^−n).</p>
+      <h3>Assumptions</h3>
+      <ul>
+        <li>Fixed rate and term; property tax, insurance and HOA stay constant.</li>
+        <li>Uses gross income and the back-end debt-to-income limit you choose.</li>
+        <li>PMI, closing costs and maintenance are not included.</li>
+      </ul>
+      <h3>Worked example</h3>
+      <p>$120,000 income, $500 other debts, $60,000 down, 6.5% for 30 years, 1.2% property tax, $1,500 insurance and a 36% limit: maximum monthly payment before other debts is $3,600, giving a maximum home price of about $458,187 and a total housing payment of about $3,100 (plus $500 other debts).</p>
       <h3 data-i18n="src.sources">Sources</h3>
       <ul>
         <li><a href="https://www.consumerfinance.gov/ask-cfpb/what-is-a-debt-to-income-ratio-en-1791/" rel="noopener">Consumer Financial Protection Bureau — What is a debt-to-income ratio?</a></li>
         <li><a href="https://selling-guide.fanniemae.com/sel/b3-6-02/debt-income-ratios" rel="noopener">Fannie Mae Selling Guide B3-6-02 — Debt-to-Income Ratios</a></li>
+        <li><a href="https://www.consumerfinance.gov/consumer-tools/mortgages/" rel="noopener">Consumer Financial Protection Bureau — Mortgages</a></li>
       </ul>
-      <p class="srcmeta"><span data-i18n="src.reviewed">Last reviewed:</span> <time datetime="2026-12-06">2026-12-06</time></p>
+      <p class="srcmeta"><span data-i18n="src.reviewed">Last reviewed:</span> <time datetime="2026-12-26">2026-12-26</time></p>
     </div>
     </main>
 <aside class="side">
@@ -316,6 +334,7 @@
     <a href="contact.html" data-i18n="footer.contact">Contact</a>
     <a href="about.html" data-i18n="footer.about">About</a>
     <a href="privacy.html" data-i18n="footer.privacy">Privacy Policy</a>
+    <a href="cookies.html" data-i18n="footer.cookies">Cookie Policy</a>
     <a href="terms.html" data-i18n="footer.terms">Terms of Use</a>
     <a href="sitemap.html" data-i18n="footer.sitemap">Sitemap</a>
   </div>
