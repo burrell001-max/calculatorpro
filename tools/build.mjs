@@ -123,6 +123,9 @@ const RTL = ["ar"];
 const langFile = (file, lang) => (lang === "en" ? file : lang + "/" + file);
 const up = (lang) => (lang === "en" ? "" : "../");
 const relTo = (fromLang, toLang, file) => up(fromLang) + langFile(file, toLang);
+const pageUrl = (file, lang) => (file === "index.html" && lang === "en" ? SITE : abs(langFile(file, lang)));
+/* A page is indexed in a language unless the page or that language is noindexed. */
+const isIndexed = (page, lang) => !page.noindex && !(page.noindexLangs || []).includes(lang);
 
 const uiText = (lang, key) => {
   const v = DICT[lang] && DICT[lang].ui ? DICT[lang].ui[key] : null;
@@ -172,11 +175,9 @@ const H1_KEYS = {
 };
 
 function alternates(page) {
-  const file = page.file;
-  const home = file === "index.html";
-  const rows = LANGS.filter((l) => !(page.noindexLangs || []).includes(l)).map((l) =>
-    `    <link rel="alternate" hreflang="${l}" href="${home && l === "en" ? SITE : abs(langFile(file, l))}">`);
-  rows.push(`    <link rel="alternate" hreflang="x-default" href="${home ? SITE : abs(file)}">`);
+  const rows = LANGS.filter((l) => isIndexed(page, l)).map((l) =>
+    `    <link rel="alternate" hreflang="${l}" href="${pageUrl(page.file, l)}">`);
+  rows.push(`    <link rel="alternate" hreflang="x-default" href="${pageUrl(page.file, "en")}">`);
   return rows.join("\n");
 }
 
@@ -277,7 +278,7 @@ function localizeCrumbs(list, lang, post) {
 }
 
 function ldGraph(page, lang, meta, crumbList) {
-  const url = page.file === "index.html" && lang === "en" ? SITE : abs(langFile(page.file, lang));
+  const url = pageUrl(page.file, lang);
   const graph = [];
   const webPage = {
     "@type": "WebPage",
@@ -319,7 +320,8 @@ function ldGraph(page, lang, meta, crumbList) {
   extra.forEach((n) => graph.push(n));
   /* English calculator pages carry a visible FAQ; publish the same questions
      as FAQPage structured data so the markup and the rich result agree. */
-  const faq = lang === "en" && enExtraFor(page) ? enExtraFor(page).faq : null;
+  const enExtra = lang === "en" ? enExtraFor(page) : null;
+  const faq = enExtra ? enExtra.faq : null;
   if (faq && faq.length) {
     graph.push({
       "@type": "FAQPage",
@@ -539,7 +541,7 @@ ${bodyTop}
     : side;
 
   const h1 = page.article ? esc(postText(page._post, lang, "title")) : page.h1;
-  const url = page.file === "index.html" && lang === "en" ? SITE : abs(langFile(page.file, lang));
+  const url = pageUrl(page.file, lang);
 
   const html = `<!DOCTYPE html>
 <html lang="${lang}" dir="${RTL.indexOf(lang) > -1 ? "rtl" : "ltr"}">
@@ -567,7 +569,7 @@ ${alternates(page)}
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="${esc(meta.title)}">
     <meta name="twitter:description" content="${esc(meta.desc)}">
-    <meta name="robots" content="${page.noindex || (page.noindexLangs || []).includes(lang) ? "noindex,follow" : "index,follow,max-snippet:-1,max-image-preview:large"}">
+    <meta name="robots" content="${isIndexed(page, lang) ? "index,follow,max-snippet:-1,max-image-preview:large" : "noindex,follow"}">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23003366'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='%2366cc33' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
     <link rel="stylesheet" href="${up(lang)}${CSS_VER}">
 ${page.headExtra || ""}
@@ -960,7 +962,7 @@ if (missing.length) {
 /* One sitemap per language, each listing that language's pages with every
    language version as an alternate, plus a sitemap index that points at them all. */
 const smUrl = (file, lang) => abs(langFile(file, lang));
-const indexableFor = (lang) => all.filter((p) => !p.noindex && !(p.noindexLangs || []).includes(lang));
+const indexableFor = (lang) => all.filter((p) => isIndexed(p, lang));
 /* <priority> is only a hint, but it should still describe the page's role: the
    mortgage home page first, then the other mortgage tools, then the calculator
    pages and hubs, then the guides, then the policy pages. */
@@ -975,7 +977,7 @@ const sitemapPriority = (p) => {
 };
 for (const lang of LANGS) {
   const urls = indexableFor(lang).map((p) => {
-    const alt = LANGS.filter((l) => !(p.noindexLangs || []).includes(l)).map((l) =>
+    const alt = LANGS.filter((l) => isIndexed(p, l)).map((l) =>
       `    <xhtml:link rel="alternate" hreflang="${l}" href="${smUrl(p.file, l)}"/>`).join("\n");
     return `  <url>
     <loc>${smUrl(p.file, lang)}</loc>

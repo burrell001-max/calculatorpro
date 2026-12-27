@@ -24,11 +24,11 @@
     } catch (e) { return false; }
   }
 
-  var CONSENT_KEYS = ['ad_storage', 'ad_user_data', 'ad_personalization', 'analytics_storage'];
+  function consentState(value) {
+    return { ad_storage: value, ad_user_data: value, ad_personalization: value, analytics_storage: value };
+  }
   function updateConsent(value) {
-    var o = {};
-    for (var i = 0; i < CONSENT_KEYS.length; i++) o[CONSENT_KEYS[i]] = value;
-    gtag('consent', 'update', o);
+    gtag('consent', 'update', consentState(value));
   }
   function readChoice() {
     try { return window.localStorage.getItem(STORAGE_KEY); } catch (e) { return null; }
@@ -38,26 +38,14 @@
     updateConsent(value);
   }
 
-  window.googlefc = window.googlefc || {};
-  window.googlefc.callbackQueue = window.googlefc.callbackQueue || [];
-
   /* In the EEA, the UK and Switzerland, advertising and analytics storage
      stay denied until the consent banner or Google message records a choice. */
-  gtag('consent', 'default', {
-    ad_storage: 'denied',
-    ad_user_data: 'denied',
-    ad_personalization: 'denied',
-    analytics_storage: 'denied',
-    region: EEA_UK_CH,
-    wait_for_update: 500
-  });
+  var denied = consentState('denied');
+  denied.region = EEA_UK_CH;
+  denied.wait_for_update = 500;
+  gtag('consent', 'default', denied);
   /* Elsewhere, grant by default. */
-  gtag('consent', 'default', {
-    ad_storage: 'granted',
-    ad_user_data: 'granted',
-    ad_personalization: 'granted',
-    analytics_storage: 'granted'
-  });
+  gtag('consent', 'default', consentState('granted'));
   gtag('set', 'ads_data_redaction', true);
   gtag('set', 'url_passthrough', true);
 
@@ -121,14 +109,4 @@
   } else {
     signalGooglefcPresent();
   }
-
-  /* Links marked data-gfc-revoke reopen the Google consent message. */
-  document.addEventListener('click', function (e) {
-    var t = e.target && e.target.closest ? e.target.closest('[data-gfc-revoke]') : null;
-    if (!t) return;
-    e.preventDefault();
-    if (window.googlefc && typeof window.googlefc.showRevocationMessage === 'function') {
-      window.googlefc.callbackQueue.push(window.googlefc.showRevocationMessage);
-    }
-  });
 })();
