@@ -65,8 +65,8 @@
       '<p style="margin:0 0 8px">We use cookies for advertising and analytics. You can accept all cookies or reject non-essential ones. ' +
       'Read our <a href="cookies.html" style="color:#003366;text-decoration:underline">Cookie Policy</a> and ' +
       '<a href="privacy.html" style="color:#003366;text-decoration:underline">Privacy Policy</a>.</p>' +
-      '<button type="button" id="cp-accept" style="background:#003366;color:#fff;border:0;border-radius:3px;padding:9px 16px;margin:0 8px 0 0;font-size:15px;cursor:pointer">Accept all</button>' +
-      '<button type="button" id="cp-reject" style="background:#eef1f5;color:#111;border:1px solid #9aa8ba;border-radius:3px;padding:9px 16px;font-size:15px;cursor:pointer">Reject non-essential</button>' +
+      '<button type="button" id="cp-accept" style="background:#003366;color:#fff;border:0;border-radius:3px;padding:9px 16px;margin:0 8px 8px 0;font-size:15px;cursor:pointer;min-height:44px;box-sizing:border-box">Accept all</button>' +
+      '<button type="button" id="cp-reject" style="background:#eef1f5;color:#111;border:1px solid #9aa8ba;border-radius:3px;padding:9px 16px;font-size:15px;cursor:pointer;min-height:44px;box-sizing:border-box">Reject non-essential</button>' +
       '</div>';
     (document.body || document.documentElement).appendChild(box);
     document.getElementById('cp-accept').addEventListener('click', function () {
