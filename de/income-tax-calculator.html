@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="de" dir="ltr">
 <head>
+<script src="/gfc-consent.js"></script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5ZXCK26G"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -11,13 +12,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Einkommensteuerrechner | CalculatorPro</title>
 <meta name="description" content="Schätzen Sie die US-Bundeseinkommensteuer 2026 mit dem Standardfreibetrag.">
+<meta name="google-adsense-account" content="ca-pub-5783852883880667">
     <link rel="canonical" id="canonical" href="https://calculatorpro.blog/de/income-tax-calculator.html">
     <link rel="alternate" hreflang="en" href="https://calculatorpro.blog/income-tax-calculator.html">
-    <link rel="alternate" hreflang="es" href="https://calculatorpro.blog/es/income-tax-calculator.html">
-    <link rel="alternate" hreflang="fr" href="https://calculatorpro.blog/fr/income-tax-calculator.html">
-    <link rel="alternate" hreflang="de" href="https://calculatorpro.blog/de/income-tax-calculator.html">
-    <link rel="alternate" hreflang="pt" href="https://calculatorpro.blog/pt/income-tax-calculator.html">
-    <link rel="alternate" hreflang="ar" href="https://calculatorpro.blog/ar/income-tax-calculator.html">
     <link rel="alternate" hreflang="x-default" href="https://calculatorpro.blog/income-tax-calculator.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="CalculatorPro">
@@ -28,11 +25,11 @@
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="Einkommensteuerrechner | CalculatorPro">
     <meta name="twitter:description" content="Schätzen Sie die US-Bundeseinkommensteuer 2026 mit dem Standardfreibetrag.">
-    <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
+    <meta name="robots" content="noindex,follow">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23003366'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='%2366cc33' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
-    <link rel="stylesheet" href="../style.css?v=8711238ae9">
+    <link rel="stylesheet" href="../style.css?v=5ebfc7a343">
 
-    <script src="../i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:f485ba6083,calc-es:50e4531479,fr:19ff6bb28b,calc-fr:225d9d17bf,de:4c9de6785e,calc-de:f1d6da8326,pt:ca95d0d979,calc-pt:9400c2c8b2,ar:04062d6e9e,calc-ar:1cde6eace0"></script>
+    <script src="../i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:948d451fbf,calc-es:89770838c8,fr:6855f5f5df,calc-fr:49456113d4,de:9f21505658,calc-de:8882292629,pt:93252d4415,calc-pt:d0d1a39eee,ar:9777c1cad3,calc-ar:3030e17a2b"></script>
     <script id="ld" type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -47,7 +44,12 @@
       "isPartOf": {
         "@id": "https://calculatorpro.blog/#website"
       },
-      "dateModified": "2026-12-06"
+      "dateModified": "2026-12-26",
+      "author": {
+        "@type": "Person",
+        "name": "Kent Williams",
+        "url": "https://calculatorpro.blog/about.html"
+      }
     },
     {
       "@type": "BreadcrumbList",
@@ -198,6 +200,7 @@
   <main id="app" data-calc-key="income">
     <h1 id="ttl" data-calc="Income Tax Calculator">Einkommensteuerrechner</h1>
     <p id="desc" data-calc="Estimate U.S. federal income tax for 2026 using the standard deduction.">Schätzen Sie die US-Bundeseinkommensteuer 2026 mit dem Standardfreibetrag.</p>
+    <p class="byline"><span data-i18n="blog.by">Von</span> <a href="about.html" rel="author">Kent Williams</a></p>
     <div class="banner" data-i18n="calc.banner">Werte ändern und auf Berechnen klicken</div>
     <div class="calc">
       <div class="panel" id="panel"></div>
@@ -218,7 +221,7 @@
         <li><a href="https://www.irs.gov/pub/irs-drop/rp-25-32.pdf" rel="noopener">Internal Revenue Service — Revenue Procedure 2025-32 (2026 inflation adjustments, PDF)</a></li>
         <li><a href="https://www.irs.gov/filing/federal-income-tax-rates-and-brackets" rel="noopener">Internal Revenue Service — Federal income tax rates and brackets</a></li>
       </ul>
-      <p class="srcmeta"><span data-i18n="src.reviewed">Zuletzt geprüft:</span> <time datetime="2026-12-06">2026-12-06</time></p>
+      <p class="srcmeta"><span data-i18n="src.reviewed">Zuletzt geprüft:</span> <time datetime="2026-12-26">2026-12-26</time></p>
     </div>
 </div>
 <footer>
@@ -231,13 +234,14 @@
     <a href="contact.html" data-i18n="footer.contact">Kontakt</a>
     <a href="about.html" data-i18n="footer.about">Über uns</a>
     <a href="privacy.html" data-i18n="footer.privacy">Datenschutz</a>
+    <a href="cookies.html" data-i18n="footer.cookies">Cookie-Richtlinie</a>
     <a href="terms.html" data-i18n="footer.terms">Nutzungsbedingungen</a>
     <a href="sitemap.html" data-i18n="footer.sitemap">Sitemap</a>
   </div>
   <div class="fmeta" data-i18n="footer.copyright">© 2026 CalculatorPro. Nur Schätzungen — keine Finanzberatung.</div>
 </footer>
 <script src="../i18n.js?v=e292030092" defer></script>
-<script src="../calc-engine.js?v=2cf3ac6608" defer></script>
+<script src="../calc-engine.js?v=a83e1eb62b" defer></script>
 
 </body>
 </html>

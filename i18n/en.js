@@ -4,6 +4,7 @@ window.I18N = {
   "lang": "en",
   "ui": {
     "about.h2Access": "Accessibility and languages",
+    "about.h2Author": "Who writes CalculatorPro",
     "about.h2Check": "How we check the numbers",
     "about.h2Contact": "Get in touch",
     "about.h2Method": "How the calculators are built",
@@ -23,6 +24,7 @@ window.I18N = {
     "about.linkTerms": "Terms of use",
     "about.note": "Our calculators give estimates for general information only. They are not financial, medical or professional advice. Check important numbers with a qualified professional.",
     "about.pAccess": "Pages are keyboard navigable, labelled for screen readers and readable on small screens. The site is available in several languages, and right-to-left layouts are supported for Arabic. The language menu sits in the header on every page.",
+    "about.pAuthor": "CalculatorPro is written and maintained by Kent Williams. The calculators and guides give general information and estimates only. They are not financial, tax or medical advice, and no professional qualifications are claimed.",
     "about.pCheck": "Every formula is written out and tested against a hand calculation with simple inputs, such as a one-year loan with a round interest rate. When a result depends on a published rule, like amortization or the standard deduction, the rule is applied literally and the page states which version is used.",
     "about.pContact": "Corrections, questions and privacy requests are welcome through the contact page. We aim to reply within two business days.",
     "about.pMethod": "Each calculator is plain JavaScript that runs in your browser. A page explains the formula and the assumptions behind it, and the defaults are ordinary, realistic values so the result makes sense before you change anything. Where a calculation relies on a rule of thumb, the page says so.",
@@ -121,6 +123,20 @@ window.I18N = {
     "contact.topicGeneral": "General question",
     "contact.topicOther": "Something else",
     "contact.topicPrivacy": "Privacy or data request",
+    "cookies.h2Consent": "Consent for visitors in the EEA and the UK",
+    "cookies.h2Manage": "How to manage cookies",
+    "cookies.h2More": "More information",
+    "cookies.h2Own": "Cookies and storage we set",
+    "cookies.h2Third": "Third-party cookies",
+    "cookies.h2What": "What cookies are",
+    "cookies.lead": "This Cookie Policy explains how CalculatorPro uses cookies and similar storage, which third parties set cookies on our pages, and how you can control them.",
+    "cookies.pConsent": "Visitors in the EEA and the UK see a consent banner before advertising cookies are used. You can accept or reject non-essential cookies, and your choice is applied through Google Consent Mode v2. In the EEA, the UK and Switzerland, Google's consent message may also ask for your choices. You can change or withdraw consent at any time by clearing this site's data in your browser or using the privacy settings control in Google's message.",
+    "cookies.pManage": "You can block or delete cookies in your browser settings. Blocking cookies does not stop the calculators from working. To opt out of personalised advertising you can use Google Ads Settings at adssettings.google.com, aboutads.info or youronlinechoices.eu.",
+    "cookies.pMore": "Read our Privacy Policy for the full description of the data we process, or contact us with any question.",
+    "cookies.pOwn": "CalculatorPro sets no first-party cookies of its own. The calculators run in your browser and the numbers you type are never sent to us. A cookie consent choice is saved in your browser's local storage, not in a cookie, so the banner does not ask again on every page.",
+    "cookies.pThird": "Google AdSense and Google Tag Manager load on our pages. Google and its partners may set cookies such as __gads, __gpi and IDE to serve ads, limit repeated ads and measure advertising. GoatCounter, our pageview counter, sets no cookies.",
+    "cookies.pWhat": "Cookies are small text files that a website stores in your browser. They can remember settings or help measure and personalise advertising. Some are set by the site and some by third parties such as Google.",
+    "cookies.updated": "Last updated: December 26, 2026",
     "dti.a1": "Use gross income, the amount before tax and other deductions. Lenders calculate the ratio on gross income.",
     "dti.a2": "The back-end ratio matters more because it includes all your debts. Many loans are judged against the back-end figure, with the front-end ratio used as a check.",
     "dti.a3": "Yes. Closing an account or paying a balance to zero can lower the minimum payment counted in the ratio. Ask the lender to exclude debts that will be paid off at closing.",
@@ -189,6 +205,7 @@ window.I18N = {
     "footer.about": "About",
     "footer.blog": "Guides",
     "footer.contact": "Contact",
+    "footer.cookies": "Cookie Policy",
     "footer.copyright": "© 2026 CalculatorPro. Estimates only — not financial advice.",
     "footer.privacy": "Privacy Policy",
     "footer.sitemap": "Sitemap",
@@ -201,6 +218,7 @@ window.I18N = {
     "h1.about": "About Us",
     "h1.blog": "Guides",
     "h1.contact": "Contact Us",
+    "h1.cookies": "Cookie Policy",
     "h1.fitness": "Fitness and Health Calculators",
     "h1.math": "Math Calculators",
     "h1.other": "Other Calculators",
@@ -308,18 +326,18 @@ window.I18N = {
     "privacy.h2Rights": "Your rights",
     "privacy.h2Third": "Third parties",
     "privacy.linkContact": "Contact page",
-    "privacy.pAds": "No advertising is shown on CalculatorPro today, and no advertising script is loaded. That is also why you see no cookie banner: there is nothing non-essential to agree to. If advertising such as Google AdSense is added later, Google and its partners may use cookies to show ads based on earlier visits to this and other websites, you will be able to opt out of personalised advertising in Google's Ads Settings or at aboutads.info and youronlinechoices.eu, this page will be updated before the change goes live, and where the law requires it, including in the EEA, the UK and Switzerland, a consent message will ask for your choice before any non-essential cookie is used.",
-    "privacy.pAnalytics": "Pageviews are counted with GoatCounter, a small analytics service that uses no cookies. It sets no cookie and no identifier that could follow you to other sites, and it stores no personal data: your IP address and browser details are used only in memory and never saved, and nothing you type into a calculator is sent. What is kept are anonymous daily totals — which pages were opened, how often a BMI result was calculated, the referring site, browser name, screen width and country. Because of that no consent banner is needed, and blocking the counter does not affect any calculator.",
+    "privacy.pAds": "CalculatorPro is free and funded by ads served through Google AdSense (publisher ID ca-pub-5783852883880667), and ads appear on the pages now. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites. Google's use of advertising cookies enables it and its partners to serve ads based on your visit to this site and/or other sites on the Internet. In the EEA, the UK and Switzerland, a Google-certified consent message from Google Privacy & messaging (Funding Choices) asks for your consent before advertising cookies are used. Advertising and analytics storage default to denied in those regions under Google Consent Mode v2, and you can change or withdraw your choice at any time through the privacy settings control in that message. Blocking cookies does not stop the calculators working. Your inputs are processed only in your browser and are never sent to us.",
+    "privacy.pAnalytics": "Pageviews are counted with GoatCounter, a small analytics service that uses no cookies. It sets no cookie and no identifier that could follow you to other sites, and it stores no personal data: your IP address and browser details are used only in memory and never saved, and nothing you type into a calculator is sent. What is kept are anonymous daily totals: which pages were opened, how often a BMI result was calculated, the referring site, browser name, screen width and country. GoatCounter itself needs no consent choice, and blocking it does not affect any calculator. Google Tag Manager also loads on the site and loads the Google tags described above; advertising cookies set by Google and its partners are covered by the Google consent message.",
     "privacy.pCalc": "Everything you type into a calculator is processed on your device by JavaScript. We do not collect, transmit or store your numbers, and there is no account or login.",
     "privacy.pChanges": "We may update this policy as the site changes, and we will change the date at the top when we do. Material changes, such as adding a new advertising or analytics provider, will be described here before they take effect.",
     "privacy.pChildren": "The site is not directed at children under 13, and we do not knowingly collect their personal information. If you believe a child has sent us personal data, contact us and we will delete it.",
     "privacy.pCollect": "We do not ask for names, email addresses or payment details to use the site. The pages are served by GitHub Pages, which may keep standard technical logs such as IP address, browser type and requested URL for security and reliability. If you email us, we keep that message so we can reply.",
     "privacy.pContact": "Questions about this policy or a data request can be sent through the contact page or by email at",
-    "privacy.pCookies": "CalculatorPro sets no cookies. The only third-party script on the page is the GoatCounter pageview counter described below, and it sets none either, so nothing sets or reads cookies while you use the site.",
+    "privacy.pCookies": "CalculatorPro does not set first-party cookies of its own. Google AdSense and Google Tag Manager load on the pages. Google and its partners may set cookies such as __gads, __gpi and IDE to serve ads, limit repeated ads and measure advertising. GoatCounter, the pageview counter, sets no cookies.",
     "privacy.pLocal": "Every translation has its own address: English at the root, and Spanish, French, German, Portuguese and Arabic under /es/, /fr/, /de/, /pt/ and /ar/. The language you pick is part of the address itself, so the site does not store your choice in your browser and nothing about your language follows you around. You can switch at any time with the menu in the header.",
     "privacy.pRights": "Depending on where you live, you may have the right to access, correct or delete personal data we hold, to object to processing, and to withdraw consent. Because we hold almost nothing, most requests are answered immediately. Email us and we will respond within the time the law allows, normally 30 days. You also have the right to complain to your local data protection authority.",
-    "privacy.pThird": "The site is hosted on GitHub Pages, and links to other sites are provided for reference; their privacy practices are their own. Apart from GitHub Pages and the GoatCounter pageview counter loaded from gc.zgo.at, no third-party service is embedded in the pages today.",
-    "privacy.updated": "Last updated: December 6, 2026",
+    "privacy.pThird": "The site is hosted on GitHub Pages and embeds Google AdSense, Google Tag Manager and the GoatCounter pageview counter loaded from gc.zgo.at. Links to other sites are provided for reference; their privacy practices are their own.",
+    "privacy.updated": "Last updated: December 26, 2026",
     "rentbuy.a1": "No. It is an assumption you choose. Try 0%, 3% and 5% to see how much the answer depends on it before you decide.",
     "rentbuy.a2": "Short time horizons, high prices relative to rent, and a high opportunity cost for the down payment all favour renting. Buying usually needs several years for the upfront costs to be absorbed.",
     "rentbuy.a3": "No. Buying builds equity slowly at first because most early payments are interest. A renter who invests the difference can end up ahead, which is why the invested-savings comparison matters.",
@@ -395,7 +413,7 @@ window.I18N = {
     "terms.linkContact": "Contact page",
     "terms.linkPrivacy": "Privacy policy",
     "terms.pAccount": "The site is provided as is, without warranties of any kind. We try to keep the calculators accurate and available, but we do not guarantee that results are error free or that the site will always be online.",
-    "terms.pAds": "No advertising is shown on the site today. If advertising is added to some pages later, advertisers will not influence calculator results, formulas or editorial content, and an advertisement is not an endorsement of the advertised product.",
+    "terms.pAds": "The site shows ads served by Google AdSense. Advertisers do not influence calculator results, formulas or editorial content, and an advertisement is not an endorsement of the advertiser or its product.",
     "terms.pChanges": "We may update these terms or the site at any time. Continued use after a change means you accept the updated terms. The date at the top shows when they last changed.",
     "terms.pContact": "Questions about these terms can be sent through the contact page.",
     "terms.pEstimates": "The calculators provide estimates based on the numbers you enter. Results may differ from real quotes, bills or medical results. Nothing on this site is financial, legal, tax or medical advice, and no result is an offer of credit or insurance.",
@@ -480,6 +498,10 @@ window.I18N = {
       "title": "15-Year vs. 30-Year Mortgage: Which Fits Your Budget? | CalculatorPro",
       "desc": "A shorter mortgage saves interest but raises the monthly payment. Compare the real trade-offs between 15-year and 30-year loans before you choose."
     },
+    "blog-post:amortization-explained": {
+      "title": "Amortization Explained: How Each Payment Splits | CalculatorPro",
+      "desc": "Amortization is why early loan payments are mostly interest. See the formula in plain words, a worked example, and how extra principal changes the schedule."
+    },
     "blog-post:bmi-explained": {
       "title": "BMI Explained: What the Number Means and What It Misses | CalculatorPro",
       "desc": "Body mass index is a quick screening tool, not a diagnosis. Learn how BMI is calculated, what the categories mean and when waist size or body fat tells you more."
@@ -487,6 +509,10 @@ window.I18N = {
     "blog-post:closing-costs-explained": {
       "title": "Closing Costs Explained: What You Pay at the Table | CalculatorPro",
       "desc": "Closing costs add thousands to a home purchase. See the line items, who typically pays them, and how to review the numbers before you sign."
+    },
+    "blog-post:compound-interest-explained": {
+      "title": "How Compound Interest Works (With Examples) | CalculatorPro",
+      "desc": "Compound interest pays interest on your interest. See the formula, how compounding frequency works, the rule of 72, and how the same math works against borrowers."
     },
     "blog-post:debt-to-income-ratio-explained": {
       "title": "Debt-to-Income Ratio: The Number Lenders Check First | CalculatorPro",
@@ -499,6 +525,10 @@ window.I18N = {
     "blog-post:how-many-calories-a-day": {
       "title": "How Many Calories a Day? A Practical Guide to Your Energy Needs | CalculatorPro",
       "desc": "Daily calorie needs depend on your body, your activity and your goal. Learn how the estimate is built, why the 3,500-calorie rule is rough and how to adjust without guessing."
+    },
+    "blog-post:how-mortgages-work": {
+      "title": "How Mortgages Work: A Plain-English Guide | CalculatorPro",
+      "desc": "A mortgage turns a home purchase into a monthly payment. Learn how principal, interest, escrow, PMI and term fit together, and how to compare loan offers."
     },
     "blog-post:how-much-house-can-you-afford": {
       "title": "How Much House Can You Afford? | CalculatorPro",
@@ -536,6 +566,10 @@ window.I18N = {
       "title": "Contact Us | CalculatorPro",
       "desc": "Contact the CalculatorPro team about a calculator, a correction, a bug or a privacy request. We reply within two business days."
     },
+    "cookies": {
+      "title": "Cookie Policy | CalculatorPro",
+      "desc": "Which cookies and storage CalculatorPro and its advertising partners use, how consent works for EEA and UK visitors, and how to manage cookies in your browser."
+    },
     "dti": {
       "title": "Debt-to-Income (DTI) Calculator | CalculatorPro",
       "desc": "Calculate your front-end and back-end debt-to-income ratios, see how lenders read them and find the maximum monthly debt at common limits."
@@ -562,7 +596,7 @@ window.I18N = {
     },
     "privacy": {
       "title": "Privacy Policy | CalculatorPro",
-      "desc": "How CalculatorPro handles your data: calculations stay in the browser, every language has its own page address, cookies are never set, and pageviews are counted anonymously without cookies or personal data."
+      "desc": "How CalculatorPro handles your data: calculations stay in the browser, every language has its own page address, and cookies from Google AdSense and Google Tag Manager plus the GoatCounter analytics are explained with opt-out links."
     },
     "rent-vs-buy": {
       "title": "Rent vs. Buy Calculator | CalculatorPro",

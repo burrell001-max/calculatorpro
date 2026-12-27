@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+<script src="/gfc-consent.js"></script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5ZXCK26G"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -11,13 +12,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Auto Loan Calculator | CalculatorPro</title>
 <meta name="description" content="Estimate a monthly car payment after sales tax, down payment and trade-in.">
+<meta name="google-adsense-account" content="ca-pub-5783852883880667">
     <link rel="canonical" id="canonical" href="https://calculatorpro.blog/auto-loan-calculator.html">
     <link rel="alternate" hreflang="en" href="https://calculatorpro.blog/auto-loan-calculator.html">
-    <link rel="alternate" hreflang="es" href="https://calculatorpro.blog/es/auto-loan-calculator.html">
-    <link rel="alternate" hreflang="fr" href="https://calculatorpro.blog/fr/auto-loan-calculator.html">
     <link rel="alternate" hreflang="de" href="https://calculatorpro.blog/de/auto-loan-calculator.html">
-    <link rel="alternate" hreflang="pt" href="https://calculatorpro.blog/pt/auto-loan-calculator.html">
-    <link rel="alternate" hreflang="ar" href="https://calculatorpro.blog/ar/auto-loan-calculator.html">
     <link rel="alternate" hreflang="x-default" href="https://calculatorpro.blog/auto-loan-calculator.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="CalculatorPro">
@@ -30,9 +28,9 @@
     <meta name="twitter:description" content="Estimate a monthly car payment after sales tax, down payment and trade-in.">
     <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23003366'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='%2366cc33' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
-    <link rel="stylesheet" href="style.css?v=8711238ae9">
+    <link rel="stylesheet" href="style.css?v=5ebfc7a343">
 
-    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:f485ba6083,calc-es:50e4531479,fr:19ff6bb28b,calc-fr:225d9d17bf,de:4c9de6785e,calc-de:f1d6da8326,pt:ca95d0d979,calc-pt:9400c2c8b2,ar:04062d6e9e,calc-ar:1cde6eace0"></script>
+    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:948d451fbf,calc-es:89770838c8,fr:6855f5f5df,calc-fr:49456113d4,de:9f21505658,calc-de:8882292629,pt:93252d4415,calc-pt:d0d1a39eee,ar:9777c1cad3,calc-ar:3030e17a2b"></script>
     <script id="ld" type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -47,7 +45,12 @@
       "isPartOf": {
         "@id": "https://calculatorpro.blog/#website"
       },
-      "dateModified": "2026-12-06"
+      "dateModified": "2026-12-26",
+      "author": {
+        "@type": "Person",
+        "name": "Kent Williams",
+        "url": "https://calculatorpro.blog/about.html"
+      }
     },
     {
       "@type": "BreadcrumbList",
@@ -86,6 +89,44 @@
         "price": "0",
         "priceCurrency": "USD"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://calculatorpro.blog/auto-loan-calculator.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why is the amount financed larger than price minus down payment?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because sales tax is added to the price before the down payment and trade-in are subtracted. On the default example, tax adds $2,450 to the amount borrowed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is a 72-month auto loan a good idea?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It lowers the monthly payment but raises total interest and keeps you paying long after the warranty ends. Many cars lose value faster than the loan balance falls over that term."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a trade-in reduce the sales tax?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends on your state. This calculator applies tax to the full price. Check your state's rules, since a tax credit for trade-ins can change the amount financed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What rate should I type in?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use the annual percentage rate from a real pre-approval offer. Rates depend on credit score, loan term, whether the car is new or used, and the lender."
+          }
+        }
+      ]
     }
   ]
 }
@@ -198,6 +239,7 @@
   <main id="app" data-calc-key="auto">
     <h1 id="ttl" data-calc="Auto Loan Calculator">Auto Loan Calculator</h1>
     <p id="desc" data-calc="Estimate a monthly car payment after sales tax, down payment and trade-in.">Estimate a monthly car payment after sales tax, down payment and trade-in.</p>
+    <p class="byline"><span data-i18n="blog.by">By</span> <a href="about.html" rel="author">Kent Williams</a></p>
     <div class="banner" data-i18n="calc.banner">Modify the values and click Calculate</div>
     <div class="calc">
       <div class="panel" id="panel"></div>
@@ -208,16 +250,51 @@
     </div>
     <div id="tb"></div>
     <p class="note" data-i18n="calc.note">Estimates only. Not financial advice.</p>
+  <div class="txt">
+<h2>Estimating a car payment</h2>
+<p>This calculator turns a vehicle price into a monthly payment. It starts with the price, adds sales tax, subtracts your down payment and trade-in value, and then amortizes the remaining loan at your rate and term in months. The default example is a $35,000 car with $5,000 down, 7% tax, a 6.9% rate and a 60-month loan.</p>
+<h2>What the numbers include</h2>
+<p>Sales tax is applied to the full vehicle price in this tool. Some states tax only the price minus the trade-in value, which lowers the amount financed. The total cost row adds the down payment and trade-in back in so you can compare offers on an all-in basis. Dealer fees, registration, extended warranties and gap insurance are not included unless you fold them into the price.</p>
+<h2>Ways to lower the payment</h2>
+<ul>
+<li>Increase the down payment or trade in a car that is paid off.</li>
+<li>Choose a shorter term. A 48-month loan costs more each month but far less interest than a 72-month loan.</li>
+<li>Compare rates from a credit union before the dealer runs your credit.</li>
+</ul>
+<p>A longer term lowers the payment but keeps you in debt longer and can leave you owing more than the car is worth. Compare a car payment with your other debts using the <a href="loan-calculator.html">loan calculator</a> and check whether it fits your income with the <a href="dti-calculator.html">debt-to-income calculator</a>. Ask the lender for the total of all payments before you sign. Figures are estimates and not a financing offer.</p>
+<h2>Frequently asked questions</h2>
+<dl class="faq">
+  <dt>Why is the amount financed larger than price minus down payment?</dt>
+  <dd>Because sales tax is added to the price before the down payment and trade-in are subtracted. On the default example, tax adds $2,450 to the amount borrowed.</dd>
+  <dt>Is a 72-month auto loan a good idea?</dt>
+  <dd>It lowers the monthly payment but raises total interest and keeps you paying long after the warranty ends. Many cars lose value faster than the loan balance falls over that term.</dd>
+  <dt>Does a trade-in reduce the sales tax?</dt>
+  <dd>It depends on your state. This calculator applies tax to the full price. Check your state's rules, since a tax credit for trade-ins can change the amount financed.</dd>
+  <dt>What rate should I type in?</dt>
+  <dd>Use the annual percentage rate from a real pre-approval offer. Rates depend on credit score, loan term, whether the car is new or used, and the lender.</dd>
+</dl>
+</div>
   </main>
   <aside class="side"><h3 id="sh"></h3><div id="side" class="sidelist"></div></aside>
 </div><div class="srcbox">
       <h2 data-i18n="src.h2">Method</h2>
       <p data-i18n="src.method.amort">Uses the standard fixed-rate amortization formula: payment = principal × monthly rate ÷ (1 − (1 + monthly rate)^−payments).</p>
+      <h3>Formula</h3>
+      <p>Loan amount = vehicle price × (1 + sales tax rate) − down payment − trade-in value. Monthly payment = loan amount × r ÷ (1 − (1 + r)^−n), where r is the annual rate ÷ 12 and n is the term in months.</p>
+      <h3>Assumptions</h3>
+      <ul>
+        <li>Sales tax is applied to the full vehicle price, not to the price minus the trade-in.</li>
+        <li>Dealer fees, registration, warranties and add-ons are not included unless you add them to the price.</li>
+        <li>Fixed interest rate for the term.</li>
+      </ul>
+      <h3>Worked example</h3>
+      <p>$35,000 vehicle, $5,000 down, no trade-in, 7% sales tax, 6.9% rate, 60 months: loan = 35,000 × 1.07 − 5,000 = $32,450; payment ≈ $641.02; total paid ≈ $38,461.14; total interest ≈ $6,011.14.</p>
       <h3 data-i18n="src.sources">Sources</h3>
       <ul>
         <li><a href="https://www.consumerfinance.gov/consumer-tools/auto-loans/" rel="noopener">Consumer Financial Protection Bureau — Auto loans</a></li>
+        <li><a href="https://www.consumerfinance.gov/ask-cfpb/what-is-amortization-and-how-does-it-affect-my-loan-en-1943/" rel="noopener">Consumer Financial Protection Bureau — How does paying down a mortgage work?</a></li>
       </ul>
-      <p class="srcmeta"><span data-i18n="src.reviewed">Last reviewed:</span> <time datetime="2026-12-06">2026-12-06</time></p>
+      <p class="srcmeta"><span data-i18n="src.reviewed">Last reviewed:</span> <time datetime="2026-12-26">2026-12-26</time></p>
     </div>
 </div>
 <footer>
@@ -230,13 +307,14 @@
     <a href="contact.html" data-i18n="footer.contact">Contact</a>
     <a href="about.html" data-i18n="footer.about">About</a>
     <a href="privacy.html" data-i18n="footer.privacy">Privacy Policy</a>
+    <a href="cookies.html" data-i18n="footer.cookies">Cookie Policy</a>
     <a href="terms.html" data-i18n="footer.terms">Terms of Use</a>
     <a href="sitemap.html" data-i18n="footer.sitemap">Sitemap</a>
   </div>
   <div class="fmeta" data-i18n="footer.copyright">&copy; 2026 CalculatorPro. Estimates only &mdash; not financial advice.</div>
 </footer>
 <script src="i18n.js?v=e292030092" defer></script>
-<script src="calc-engine.js?v=2cf3ac6608" defer></script>
+<script src="calc-engine.js?v=a83e1eb62b" defer></script>
 
 </body>
 </html>

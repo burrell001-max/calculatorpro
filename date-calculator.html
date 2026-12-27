@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+<script src="/gfc-consent.js"></script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5ZXCK26G"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -11,13 +12,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Date Calculator | CalculatorPro</title>
 <meta name="description" content="Add or subtract years, months and days from a date.">
+<meta name="google-adsense-account" content="ca-pub-5783852883880667">
     <link rel="canonical" id="canonical" href="https://calculatorpro.blog/date-calculator.html">
     <link rel="alternate" hreflang="en" href="https://calculatorpro.blog/date-calculator.html">
-    <link rel="alternate" hreflang="es" href="https://calculatorpro.blog/es/date-calculator.html">
-    <link rel="alternate" hreflang="fr" href="https://calculatorpro.blog/fr/date-calculator.html">
     <link rel="alternate" hreflang="de" href="https://calculatorpro.blog/de/date-calculator.html">
-    <link rel="alternate" hreflang="pt" href="https://calculatorpro.blog/pt/date-calculator.html">
-    <link rel="alternate" hreflang="ar" href="https://calculatorpro.blog/ar/date-calculator.html">
     <link rel="alternate" hreflang="x-default" href="https://calculatorpro.blog/date-calculator.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="CalculatorPro">
@@ -30,9 +28,9 @@
     <meta name="twitter:description" content="Add or subtract years, months and days from a date.">
     <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23003366'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='%2366cc33' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
-    <link rel="stylesheet" href="style.css?v=8711238ae9">
+    <link rel="stylesheet" href="style.css?v=5ebfc7a343">
 
-    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:f485ba6083,calc-es:50e4531479,fr:19ff6bb28b,calc-fr:225d9d17bf,de:4c9de6785e,calc-de:f1d6da8326,pt:ca95d0d979,calc-pt:9400c2c8b2,ar:04062d6e9e,calc-ar:1cde6eace0"></script>
+    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:948d451fbf,calc-es:89770838c8,fr:6855f5f5df,calc-fr:49456113d4,de:9f21505658,calc-de:8882292629,pt:93252d4415,calc-pt:d0d1a39eee,ar:9777c1cad3,calc-ar:3030e17a2b"></script>
     <script id="ld" type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -46,6 +44,11 @@
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://calculatorpro.blog/#website"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Kent Williams",
+        "url": "https://calculatorpro.blog/about.html"
       }
     },
     {
@@ -85,6 +88,44 @@
         "price": "0",
         "priceCurrency": "USD"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://calculatorpro.blog/date-calculator.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How does the calculator handle adding months to the end of a month?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "When the resulting month has fewer days than the start date, the date rolls into the next month. January 31 plus one month becomes March 2 or March 3 depending on the year."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I add years, months and days at the same time?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Enter any combination of years, months and days and the calculator applies them together to the start date."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it count the start date as day one?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The days-from-start row shows the number of full days between the two dates, so the start date itself counts as day zero."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can it subtract dates?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Choose Subtract instead of Add to move backward, and enter positive amounts for the years, months and days you want to remove."
+          }
+        }
+      ]
     }
   ]
 }
@@ -197,6 +238,7 @@
   <main id="app" data-calc-key="datecalc">
     <h1 id="ttl" data-calc="Date Calculator">Date Calculator</h1>
     <p id="desc" data-calc="Add or subtract years, months and days from a date.">Add or subtract years, months and days from a date.</p>
+    <p class="byline"><span data-i18n="blog.by">By</span> <a href="about.html" rel="author">Kent Williams</a></p>
     <div class="banner" data-i18n="calc.banner">Modify the values and click Calculate</div>
     <div class="calc">
       <div class="panel" id="panel"></div>
@@ -207,6 +249,27 @@
     </div>
     <div id="tb"></div>
     <p class="note" data-i18n="calc.note">Estimates only. Not financial advice.</p>
+  <div class="txt">
+<h2>Adding and subtracting dates</h2>
+<p>The date calculator takes a start date and moves it forward or backward by a number of years, months and days. Choose Add or Subtract, enter the amounts you want to shift, and the result appears as a full weekday and calendar date. It is useful for deadlines, notice periods, contract end dates, project schedules and countdowns.</p>
+<h2>How the math handles months</h2>
+<p>Years and months are applied first and days last. When the target day does not exist in the resulting month, the calendar rolls forward to the first day of the next month. For example, January 31 plus one month lands on March 3 in a non-leap year, because February has no 31st day. The result also shows the number of days between the start and the answer as a second row.</p>
+<h3>An example</h3>
+<p>If a notice period is 30 days and you send notice on March 1, 2026, add 30 days and the end date is March 31, 2026. Add one month instead, and you get April 1, 2026. The difference between 30 days and one calendar month matters when a contract specifies one or the other.</p>
+<h2>When to use a different tool</h2>
+<p>For an exact age in years, months and days, use the <a href="age-calculator.html">age calculator</a>. For working time, see the <a href="hours-calculator.html">hours calculator</a>. Always confirm legal deadlines with the wording of your contract, since some rules count business days rather than calendar days.</p>
+<h2>Frequently asked questions</h2>
+<dl class="faq">
+  <dt>How does the calculator handle adding months to the end of a month?</dt>
+  <dd>When the resulting month has fewer days than the start date, the date rolls into the next month. January 31 plus one month becomes March 2 or March 3 depending on the year.</dd>
+  <dt>Can I add years, months and days at the same time?</dt>
+  <dd>Yes. Enter any combination of years, months and days and the calculator applies them together to the start date.</dd>
+  <dt>Does it count the start date as day one?</dt>
+  <dd>No. The days-from-start row shows the number of full days between the two dates, so the start date itself counts as day zero.</dd>
+  <dt>Can it subtract dates?</dt>
+  <dd>Choose Subtract instead of Add to move backward, and enter positive amounts for the years, months and days you want to remove.</dd>
+</dl>
+</div>
   </main>
   <aside class="side"><h3 id="sh"></h3><div id="side" class="sidelist"></div></aside>
 </div>
@@ -221,13 +284,14 @@
     <a href="contact.html" data-i18n="footer.contact">Contact</a>
     <a href="about.html" data-i18n="footer.about">About</a>
     <a href="privacy.html" data-i18n="footer.privacy">Privacy Policy</a>
+    <a href="cookies.html" data-i18n="footer.cookies">Cookie Policy</a>
     <a href="terms.html" data-i18n="footer.terms">Terms of Use</a>
     <a href="sitemap.html" data-i18n="footer.sitemap">Sitemap</a>
   </div>
   <div class="fmeta" data-i18n="footer.copyright">&copy; 2026 CalculatorPro. Estimates only &mdash; not financial advice.</div>
 </footer>
 <script src="i18n.js?v=e292030092" defer></script>
-<script src="calc-engine.js?v=2cf3ac6608" defer></script>
+<script src="calc-engine.js?v=a83e1eb62b" defer></script>
 
 </body>
 </html>

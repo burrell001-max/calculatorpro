@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+<script src="/gfc-consent.js"></script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5ZXCK26G"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -11,13 +12,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Volume Calculator | CalculatorPro</title>
 <meta name="description" content="Volume and surface area of common shapes. Cube uses Dimension 1; sphere uses radius (1); cylinder and cone use radius (1) and height (2); box uses all three.">
+<meta name="google-adsense-account" content="ca-pub-5783852883880667">
     <link rel="canonical" id="canonical" href="https://calculatorpro.blog/volume-calculator.html">
     <link rel="alternate" hreflang="en" href="https://calculatorpro.blog/volume-calculator.html">
-    <link rel="alternate" hreflang="es" href="https://calculatorpro.blog/es/volume-calculator.html">
-    <link rel="alternate" hreflang="fr" href="https://calculatorpro.blog/fr/volume-calculator.html">
     <link rel="alternate" hreflang="de" href="https://calculatorpro.blog/de/volume-calculator.html">
-    <link rel="alternate" hreflang="pt" href="https://calculatorpro.blog/pt/volume-calculator.html">
-    <link rel="alternate" hreflang="ar" href="https://calculatorpro.blog/ar/volume-calculator.html">
     <link rel="alternate" hreflang="x-default" href="https://calculatorpro.blog/volume-calculator.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="CalculatorPro">
@@ -30,9 +28,9 @@
     <meta name="twitter:description" content="Volume and surface area of common shapes. Cube uses Dimension 1; sphere uses radius (1); cylinder and cone use radius (1) and height (2); box uses all three.">
     <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23003366'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='%2366cc33' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
-    <link rel="stylesheet" href="style.css?v=8711238ae9">
+    <link rel="stylesheet" href="style.css?v=5ebfc7a343">
 
-    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:f485ba6083,calc-es:50e4531479,fr:19ff6bb28b,calc-fr:225d9d17bf,de:4c9de6785e,calc-de:f1d6da8326,pt:ca95d0d979,calc-pt:9400c2c8b2,ar:04062d6e9e,calc-ar:1cde6eace0"></script>
+    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:948d451fbf,calc-es:89770838c8,fr:6855f5f5df,calc-fr:49456113d4,de:9f21505658,calc-de:8882292629,pt:93252d4415,calc-pt:d0d1a39eee,ar:9777c1cad3,calc-ar:3030e17a2b"></script>
     <script id="ld" type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -46,6 +44,11 @@
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://calculatorpro.blog/#website"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Kent Williams",
+        "url": "https://calculatorpro.blog/about.html"
       }
     },
     {
@@ -85,6 +88,44 @@
         "price": "0",
         "priceCurrency": "USD"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://calculatorpro.blog/volume-calculator.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the difference between volume and surface area?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Volume is the amount of space inside a shape, measured in cubic units. Surface area is the total area of the outside, measured in square units. The calculator reports both."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it convert feet to metres?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Enter every dimension in the same unit, such as feet or centimetres, and the results use that unit. The calculator only does the geometry."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I get the volume of a cone?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Choose Cone, enter the base radius as Dimension 1 and the height as Dimension 2. The result is one-third of a cylinder with the same radius and height."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use it for a sphere's surface area?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Choose Sphere and enter the radius as Dimension 1. The volume uses four-thirds π r³ and the surface area uses 4 π r²."
+          }
+        }
+      ]
     }
   ]
 }
@@ -197,6 +238,7 @@
   <main id="app" data-calc-key="volume">
     <h1 id="ttl" data-calc="Volume Calculator">Volume Calculator</h1>
     <p id="desc" data-calc="Volume and surface area of common shapes. Cube uses Dimension 1; sphere uses radius (1); cylinder and cone use radius (1) and height (2); box uses all three.">Volume and surface area of common shapes. Cube uses Dimension 1; sphere uses radius (1); cylinder and cone use radius (1) and height (2); box uses all three.</p>
+    <p class="byline"><span data-i18n="blog.by">By</span> <a href="about.html" rel="author">Kent Williams</a></p>
     <div class="banner" data-i18n="calc.banner">Modify the values and click Calculate</div>
     <div class="calc">
       <div class="panel" id="panel"></div>
@@ -207,6 +249,33 @@
     </div>
     <div id="tb"></div>
     <p class="note" data-i18n="calc.note">Estimates only. Not financial advice.</p>
+  <div class="txt">
+<h2>Volume and surface area of common shapes</h2>
+<p>This calculator handles five common shapes: cube, box, sphere, cylinder and cone. Pick the shape, then enter the dimensions it needs. The page shows the volume first and the surface area below it, both in the same units you typed.</p>
+<h2>Which dimensions to enter</h2>
+<ul>
+<li><strong>Cube:</strong> use Dimension 1 as the edge length.</li>
+<li><strong>Box:</strong> use all three fields for length, width and height.</li>
+<li><strong>Sphere:</strong> use Dimension 1 as the radius.</li>
+<li><strong>Cylinder and cone:</strong> use Dimension 1 as the radius and Dimension 2 as the height.</li>
+</ul>
+<h2>The formulas</h2>
+<p>A cube is the edge cubed, with surface area six times the edge squared. A box is length × width × height. A sphere is four-thirds π × r³. A cylinder is π × r² × height, and a cone is one-third of that. Surface area is the total area of the outside faces, which matters when you need to paint, wrap or coat the object.</p>
+<h2>A worked example</h2>
+<p>The default is a box with dimensions 3, 4 and 5. Its volume is 3 × 4 × 5 = 60 cubic units. Its surface area is 2 × (3×4 + 4×5 + 3×5) = 94 square units. If you switch to a cylinder with radius 3 and height 4, the volume becomes about 113.1 cubic units.</p>
+<p>The tool does not convert units, so keep all dimensions in the same unit. For a poured slab, the <a href="concrete-calculator.html">concrete calculator</a> turns volume into bags; for general arithmetic, use the <a href="scientific-calculator.html">scientific calculator</a>.</p>
+<h2>Frequently asked questions</h2>
+<dl class="faq">
+  <dt>What is the difference between volume and surface area?</dt>
+  <dd>Volume is the amount of space inside a shape, measured in cubic units. Surface area is the total area of the outside, measured in square units. The calculator reports both.</dd>
+  <dt>Does it convert feet to metres?</dt>
+  <dd>No. Enter every dimension in the same unit, such as feet or centimetres, and the results use that unit. The calculator only does the geometry.</dd>
+  <dt>How do I get the volume of a cone?</dt>
+  <dd>Choose Cone, enter the base radius as Dimension 1 and the height as Dimension 2. The result is one-third of a cylinder with the same radius and height.</dd>
+  <dt>Can I use it for a sphere's surface area?</dt>
+  <dd>Yes. Choose Sphere and enter the radius as Dimension 1. The volume uses four-thirds π r³ and the surface area uses 4 π r².</dd>
+</dl>
+</div>
   </main>
   <aside class="side"><h3 id="sh"></h3><div id="side" class="sidelist"></div></aside>
 </div>
@@ -221,13 +290,14 @@
     <a href="contact.html" data-i18n="footer.contact">Contact</a>
     <a href="about.html" data-i18n="footer.about">About</a>
     <a href="privacy.html" data-i18n="footer.privacy">Privacy Policy</a>
+    <a href="cookies.html" data-i18n="footer.cookies">Cookie Policy</a>
     <a href="terms.html" data-i18n="footer.terms">Terms of Use</a>
     <a href="sitemap.html" data-i18n="footer.sitemap">Sitemap</a>
   </div>
   <div class="fmeta" data-i18n="footer.copyright">&copy; 2026 CalculatorPro. Estimates only &mdash; not financial advice.</div>
 </footer>
 <script src="i18n.js?v=e292030092" defer></script>
-<script src="calc-engine.js?v=2cf3ac6608" defer></script>
+<script src="calc-engine.js?v=a83e1eb62b" defer></script>
 
 </body>
 </html>

@@ -159,6 +159,7 @@ window.CP_CALC = {
   "Enter height and weight": "Enter height and weight",
   "Enter hours per week and weeks per year greater than zero.": "Enter hours per week and weeks per year greater than zero.",
   "Enter numbers separated by commas or spaces.": "Enter numbers separated by commas or spaces.",
+  "Enter the exchange rate you want to use.": "Enter the exchange rate you want to use.",
   "Enter the weight of the final exam.": "Enter the weight of the final exam.",
   "Enter three side lengths to find the area, perimeter, angles and type.": "Enter three side lengths to find the area, perimeter, angles and type.",
   "Enter your gross monthly income to calculate the ratio.": "Enter your gross monthly income to calculate the ratio.",

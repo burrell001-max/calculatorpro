@@ -4,7 +4,7 @@ export default {
   desc: "Daily calorie needs depend on your body, your activity and your goal. Learn how the estimate is built, why the 3,500-calorie rule is rough and how to adjust without guessing.",
   date: "2026-12-06",
   dateLabel: "December 6, 2026",
-  author: "CalculatorPro Editorial Team",
+  author: "Kent Williams",
   section: "Health and fitness",
   sectionKey: "grp.fitness",
   tools: [
@@ -26,6 +26,11 @@ export default {
 <h3>A worked example</h3>
 <p>A 35-year-old woman who is 165 cm tall and weighs 65 kg has a BMR of about 1,370 calories. At a light activity level her maintenance estimate is roughly 1,880 calories a day. A 40-year-old man at 180 cm and 85 kg has a BMR near 1,780 and maintenance near 2,450 at the same activity level. The gap between them is mostly body size, not willpower.</p>
 <p>Those figures are estimates. The formula can be off by a few hundred calories in either direction, and individual metabolism, medication and health conditions move it further. Use the number for two weeks, track weight and intake honestly, and adjust from what actually happens.</p>
+
+<h2>How needs change with activity and age</h2>
+<p>Two people of the same height and weight can have very different maintenance levels. The difference sits mostly in the activity multiplier: a desk job with little exercise sits near 1.2 times BMR, while physical work and regular training can push it to 1.7 or higher. Moving from sedentary to moderately active can add several hundred calories a day to your needs, which is why walking, stairs and daily movement matter even without a formal workout plan.</p>
+<p>Age shifts needs in the other direction. Resting metabolism tends to decline slowly as muscle mass falls, and many people become less active over time. A twenty-something and a sixty-something of the same size may have estimates that differ by a couple of hundred calories. Because the formula uses age, it captures part of this effect, but the bigger driver is often activity and muscle mass. Strength training helps preserve muscle, which is one reason it supports weight maintenance as you get older.</p>
+<p>Pregnancy and breastfeeding also change needs substantially and should be handled with a clinician rather than a general calculator. For most other adults, the practical lesson is simple: when your routine changes, your estimate changes with it. Check the <a href="calorie-calculator.html">calorie calculator</a> again after a few months of a new activity level.</p>
 
 <h2>Why the 3,500-calorie rule is rough</h2>
 <p>A pound of fat stores roughly 3,500 calories, so a 500-calorie daily deficit is often said to produce a pound of loss a week. The arithmetic is real, but the body does not cooperate linearly. As weight falls, BMR falls with it; hunger and unconscious movement change; water and glycogen can shift the scale by kilos in the first weeks. Someone who cuts 500 calories may lose two kilos in the first fortnight and then plateau at half the predicted rate.</p>

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+<script src="/gfc-consent.js"></script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5ZXCK26G"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -11,13 +12,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Body Fat Calculator | CalculatorPro</title>
 <meta name="description" content="Estimate body fat percentage with the U.S. Navy tape-measure method.">
+<meta name="google-adsense-account" content="ca-pub-5783852883880667">
     <link rel="canonical" id="canonical" href="https://calculatorpro.blog/body-fat-calculator.html">
     <link rel="alternate" hreflang="en" href="https://calculatorpro.blog/body-fat-calculator.html">
-    <link rel="alternate" hreflang="es" href="https://calculatorpro.blog/es/body-fat-calculator.html">
-    <link rel="alternate" hreflang="fr" href="https://calculatorpro.blog/fr/body-fat-calculator.html">
     <link rel="alternate" hreflang="de" href="https://calculatorpro.blog/de/body-fat-calculator.html">
-    <link rel="alternate" hreflang="pt" href="https://calculatorpro.blog/pt/body-fat-calculator.html">
-    <link rel="alternate" hreflang="ar" href="https://calculatorpro.blog/ar/body-fat-calculator.html">
     <link rel="alternate" hreflang="x-default" href="https://calculatorpro.blog/body-fat-calculator.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="CalculatorPro">
@@ -30,9 +28,9 @@
     <meta name="twitter:description" content="Estimate body fat percentage with the U.S. Navy tape-measure method.">
     <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23003366'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='%2366cc33' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
-    <link rel="stylesheet" href="style.css?v=8711238ae9">
+    <link rel="stylesheet" href="style.css?v=5ebfc7a343">
 
-    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:f485ba6083,calc-es:50e4531479,fr:19ff6bb28b,calc-fr:225d9d17bf,de:4c9de6785e,calc-de:f1d6da8326,pt:ca95d0d979,calc-pt:9400c2c8b2,ar:04062d6e9e,calc-ar:1cde6eace0"></script>
+    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:948d451fbf,calc-es:89770838c8,fr:6855f5f5df,calc-fr:49456113d4,de:9f21505658,calc-de:8882292629,pt:93252d4415,calc-pt:d0d1a39eee,ar:9777c1cad3,calc-ar:3030e17a2b"></script>
     <script id="ld" type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -47,7 +45,12 @@
       "isPartOf": {
         "@id": "https://calculatorpro.blog/#website"
       },
-      "dateModified": "2026-12-06"
+      "dateModified": "2026-12-26",
+      "author": {
+        "@type": "Person",
+        "name": "Kent Williams",
+        "url": "https://calculatorpro.blog/about.html"
+      }
     },
     {
       "@type": "BreadcrumbList",
@@ -86,6 +89,44 @@
         "price": "0",
         "priceCurrency": "USD"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://calculatorpro.blog/body-fat-calculator.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is the Navy body fat method accurate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It is reasonably close on average but can be several points off for an individual, especially very muscular or very lean people. Its strength is that it is cheap, repeatable and needs only a tape. Use the same measuring routine each time and follow the trend."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do women need a hip measurement?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The female equation includes the hip circumference because women tend to store more fat around the hips and thighs. Adding that measurement gives the formula a better picture of body shape than the waist-to-neck difference alone."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What body fat percentage is healthy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The calculator uses common reference bands. For men that is roughly 14 percent for fitness, 18 percent for average and 25 percent for obese. For women the lines are higher, around 21, 25 and 32 percent. Health also depends on fitness, diet and medical history."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where exactly do I measure my waist?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Stand relaxed and measure horizontally at the navel, not at the narrowest point. Do not suck in your stomach. For the neck, measure just below the Adam's apple. Keep the tape snug and level all the way around."
+          }
+        }
+      ]
     }
   ]
 }
@@ -198,6 +239,7 @@
   <main id="app" data-calc-key="bodyfat">
     <h1 id="ttl" data-calc="Body Fat Calculator">Body Fat Calculator</h1>
     <p id="desc" data-calc="Estimate body fat percentage with the U.S. Navy tape-measure method.">Estimate body fat percentage with the U.S. Navy tape-measure method.</p>
+    <p class="byline"><span data-i18n="blog.by">By</span> <a href="about.html" rel="author">Kent Williams</a></p>
     <div class="banner" data-i18n="calc.banner">Modify the values and click Calculate</div>
     <div class="calc">
       <div class="panel" id="panel"></div>
@@ -208,12 +250,47 @@
     </div>
     <div id="tb"></div>
     <p class="note" data-i18n="calc.note">Estimates only. Not financial advice.</p>
+  <div class="txt">
+<h2>How the tape-measure method works</h2>
+<p>This calculator estimates body fat percentage with the U.S. Navy circumference formula. It needs your sex, height, neck and waist measurements, and for women also the hip measurement and weight. The method assumes a relationship between where fat sits on the body and how much of it there is. It uses a logarithm of those measurements rather than a simple ratio.</p>
+<h2>A worked example</h2>
+<p>Take a man 70 inches tall with a 15-inch neck and a 34-inch waist. His waist minus neck is 19 inches. The male equation is 86.01 x log10(19) - 70.041 x log10(70) + 36.76, which gives about 17.5 percent. That falls in the fitness band for men, below the 18 percent line. At 170 lb, the fat mass is about 29.8 lb and lean mass about 140.2 lb.</p>
+<h2>Measuring yourself correctly</h2>
+<p>Use a soft tape and keep it level and snug without pressing into the skin. Measure the neck just below the larynx, the waist at the navel, and for women the hips at the widest point. Take each measurement twice and use the average. A tape held at an angle can shift the result by a point or more.</p>
+<p>Compare the estimate with the <a href="bmi.html">BMI calculator</a>. BMI only uses height and weight, while this method tries to account for fat distribution. Neither replaces a scan or a clinician. Tape estimates can be off by several points, so follow the trend over weeks. For weight targets, see the <a href="ideal-weight-calculator.html">ideal weight calculator</a> and the <a href="blog-bmi-explained.html">BMI guide</a>. This is not medical advice.</p>
+<h2>Frequently asked questions</h2>
+<dl class="faq">
+  <dt>Is the Navy body fat method accurate?</dt>
+  <dd>It is reasonably close on average but can be several points off for an individual, especially very muscular or very lean people. Its strength is that it is cheap, repeatable and needs only a tape. Use the same measuring routine each time and follow the trend.</dd>
+  <dt>Why do women need a hip measurement?</dt>
+  <dd>The female equation includes the hip circumference because women tend to store more fat around the hips and thighs. Adding that measurement gives the formula a better picture of body shape than the waist-to-neck difference alone.</dd>
+  <dt>What body fat percentage is healthy?</dt>
+  <dd>The calculator uses common reference bands. For men that is roughly 14 percent for fitness, 18 percent for average and 25 percent for obese. For women the lines are higher, around 21, 25 and 32 percent. Health also depends on fitness, diet and medical history.</dd>
+  <dt>Where exactly do I measure my waist?</dt>
+  <dd>Stand relaxed and measure horizontally at the navel, not at the narrowest point. Do not suck in your stomach. For the neck, measure just below the Adam's apple. Keep the tape snug and level all the way around.</dd>
+</dl>
+</div>
   </main>
   <aside class="side"><h3 id="sh"></h3><div id="side" class="sidelist"></div></aside>
 </div><div class="srcbox">
       <h2 data-i18n="src.h2">Method</h2>
       <p data-i18n="src.method.bodyfat">Uses the U.S. Navy circumference formula, which estimates body fat from neck, waist and hip measurements.</p>
-      <p class="srcmeta"><span data-i18n="src.reviewed">Last reviewed:</span> <time datetime="2026-12-06">2026-12-06</time></p>
+      <h3>Formula</h3>
+      <p>Men: body fat % = 86.01 × log10(waist − neck) − 70.041 × log10(height) + 36.76. Women: 163.205 × log10(waist + hip − neck) − 97.684 × log10(height) − 78.387. Measurements are in inches.</p>
+      <h3>Assumptions</h3>
+      <ul>
+        <li>Uses the U.S. Navy circumference formula with a base-10 logarithm.</li>
+        <li>Tape measurements are easy to get wrong; one inch can move the result by about a point.</li>
+        <li>Estimates body fat for adults; not a diagnosis and not for children or pregnancy.</li>
+      </ul>
+      <h3>Worked example</h3>
+      <p>Man, 70 in tall, 15 in neck, 34 in waist, 170 lb: 86.01 × log10(34 − 15) − 70.041 × log10(70) + 36.76 ≈ 17.5% body fat (fitness band). Fat mass ≈ 29.8 lb; lean mass ≈ 140.2 lb.</p>
+      <h3 data-i18n="src.sources">Sources</h3>
+      <ul>
+        <li><a href="https://apps.dtic.mil/sti/tr/pdf/ADA143890.pdf" rel="noopener">Hodgdon &amp; Beckett (1984) — Prediction of Percent Body Fat for U.S. Navy Men from Body Circumferences and Height (Naval Health Research Center report, PDF)</a></li>
+        <li><a href="https://doi.org/10.3389/fphys.2022.868627" rel="noopener">Circumference-Based Predictions of Body Fat Revisited: Preliminary Results From a US Marine Corps Body Composition Survey (Frontiers in Physiology, 2022)</a></li>
+      </ul>
+      <p class="srcmeta"><span data-i18n="src.reviewed">Last reviewed:</span> <time datetime="2026-12-26">2026-12-26</time></p>
     </div>
 </div>
 <footer>
@@ -226,13 +303,14 @@
     <a href="contact.html" data-i18n="footer.contact">Contact</a>
     <a href="about.html" data-i18n="footer.about">About</a>
     <a href="privacy.html" data-i18n="footer.privacy">Privacy Policy</a>
+    <a href="cookies.html" data-i18n="footer.cookies">Cookie Policy</a>
     <a href="terms.html" data-i18n="footer.terms">Terms of Use</a>
     <a href="sitemap.html" data-i18n="footer.sitemap">Sitemap</a>
   </div>
   <div class="fmeta" data-i18n="footer.copyright">&copy; 2026 CalculatorPro. Estimates only &mdash; not financial advice.</div>
 </footer>
 <script src="i18n.js?v=e292030092" defer></script>
-<script src="calc-engine.js?v=2cf3ac6608" defer></script>
+<script src="calc-engine.js?v=a83e1eb62b" defer></script>
 
 </body>
 </html>

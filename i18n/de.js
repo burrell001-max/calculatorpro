@@ -1,6 +1,24 @@
 window.I18N = {
   "lang": "de",
   "ui": {
+    "footer.cookies": "Cookie-Richtlinie",
+    "h1.cookies": "Cookie-Richtlinie",
+    "about.h2Author": "Wer CalculatorPro schreibt",
+    "about.pAuthor": "CalculatorPro wird von Kent Williams geschrieben und gepflegt. Die Rechner und Ratgeber geben nur allgemeine Informationen und Schätzungen. Sie sind keine Finanz-, Steuer- oder Gesundheitsberatung, und es werden keine beruflichen Qualifikationen beansprucht.",
+    "cookies.updated": "Zuletzt aktualisiert: 26. Dezember 2026",
+    "cookies.lead": "Diese Cookie-Richtlinie erklärt, wie CalculatorPro Cookies und ähnliche Speichertechniken nutzt, welche Dritten Cookies auf unseren Seiten setzen und wie Sie sie kontrollieren können.",
+    "cookies.h2What": "Was Cookies sind",
+    "cookies.pWhat": "Cookies sind kleine Textdateien, die eine Website in Ihrem Browser speichert. Sie können Einstellungen merken oder helfen, Werbung zu messen und zu personalisieren. Einige setzt die Website, andere setzen Dritte wie Google.",
+    "cookies.h2Own": "Cookies und Speicher, die wir setzen",
+    "cookies.pOwn": "CalculatorPro setzt keine eigenen Cookies. Die Rechner laufen in Ihrem Browser und die eingegebenen Zahlen werden nie an uns gesendet. Ihre Zustimmung wird im lokalen Speicher Ihres Browsers gespeichert, nicht in einem Cookie, damit das Banner nicht auf jeder Seite erneut fragt.",
+    "cookies.h2Third": "Cookies von Dritten",
+    "cookies.pThird": "Google AdSense und Google Tag Manager werden auf unseren Seiten geladen. Google und seine Partner können Cookies wie __gads, __gpi und IDE setzen, um Anzeigen zu liefern, wiederholte Anzeigen zu begrenzen und Werbung zu messen. GoatCounter, unser Seitenzähler, setzt keine Cookies.",
+    "cookies.h2Consent": "Zustimmung für Besucher im EWR und im Vereinigten Königreich",
+    "cookies.pConsent": "Besucher im Europäischen Wirtschaftsraum (EWR) und im Vereinigten Königreich sehen ein Zustimmungsbanner, bevor Werbe-Cookies verwendet werden. Sie können nicht notwendige Cookies akzeptieren oder ablehnen, und Ihre Wahl wird über Google Consent Mode v2 angewendet. Im EWR, im Vereinigten Königreich und in der Schweiz kann auch die Google-Zustimmungsmeldung nach Ihrer Wahl fragen. Sie können Ihre Zustimmung jederzeit ändern oder widerrufen, indem Sie die Daten dieser Website in Ihrem Browser löschen oder die Datenschutzeinstellungen in der Google-Meldung nutzen.",
+    "cookies.h2Manage": "Cookies verwalten",
+    "cookies.pManage": "Sie können Cookies in Ihren Browsereinstellungen blockieren oder löschen. Das Blockieren von Cookies hindert die Rechner nicht an der Arbeit. Um personalisierte Werbung abzulehnen, nutzen Sie Google Ads Settings auf adssettings.google.com, aboutads.info oder youronlinechoices.eu.",
+    "cookies.h2More": "Weitere Informationen",
+    "cookies.pMore": "Lesen Sie unsere Datenschutzrichtlinie für die vollständige Beschreibung der verarbeiteten Daten, oder kontaktieren Sie uns bei Fragen.",
     "src.h2": "Methode",
     "src.sources": "Quellen",
     "src.reviewed": "Zuletzt geprüft:",
@@ -328,18 +346,18 @@ window.I18N = {
     "privacy.h2Rights": "Ihre Rechte",
     "privacy.h2Third": "Dritte",
     "privacy.linkContact": "Kontaktseite",
-    "privacy.pAds": "Auf CalculatorPro wird derzeit keine Werbung angezeigt, und es wird kein Werbeskript geladen. Deshalb erscheint auch kein Cookie-Hinweis: Es gibt nichts Nicht-Notwendiges, dem Sie zustimmen müssten. Wird später Werbung wie Google AdSense eingebunden, können Google und seine Partner Cookies verwenden, um Anzeigen auf Basis früherer Besuche dieser und anderer Websites zu schalten; Sie können personalisierte Werbung in den Anzeigeneinstellungen von Google oder unter aboutads.info und youronlinechoices.eu ablehnen, diese Seite wird vor der Umstellung aktualisiert, und wo das Gesetz es verlangt, einschließlich EWR, Vereinigtes Königreich und Schweiz, fragt ein Einwilligungshinweis vor der Nutzung nicht notwendiger Cookies nach Ihrer Entscheidung.",
-    "privacy.pAnalytics": "Die Seitenaufrufe zählt GoatCounter, ein schlanker Analysedienst ohne Cookies. Er setzt keine Cookies und keine Kennung, die Ihnen auf andere Websites folgen könnte, und speichert keine personenbezogenen Daten: Ihre IP-Adresse und Browserangaben werden nur im Arbeitsspeicher verwendet und nie gespeichert, und nichts, was Sie in einen Rechner eingeben, wird übertragen. Gespeichert werden nur anonyme Tagessummen: welche Seiten geöffnet wurden, wie oft ein BMI-Ergebnis berechnet wurde, die verweisende Website, Browsername, Bildschirmbreite und Land. Deshalb ist kein Einwilligungshinweis nötig, und das Blockieren des Zählers beeinträchtigt keinen Rechner.",
+    "privacy.pAds": "CalculatorPro ist kostenlos und wird durch Anzeigen von Google AdSense (Publisher-ID ca-pub-5783852883880667) finanziert; Anzeigen erscheinen jetzt auf den Seiten. Drittanbieter, einschließlich Google, verwenden Cookies, um Anzeigen auf der Grundlage Ihrer früheren Besuche auf dieser oder anderen Websites auszuliefern. Durch die Nutzung von Werbe-Cookies durch Google können Google und seine Partner Anzeigen auf der Grundlage Ihres Besuchs dieser Website und/oder anderer Websites im Internet ausliefern. Im EWR, im Vereinigten Königreich und in der Schweiz fragt eine von Google zertifizierte Einwilligungsnachricht von Google Privacy & messaging (Funding Choices) vor der Verwendung von Werbe-Cookies um Ihre Einwilligung. Werbe- und Analytik-Speicher sind in diesen Regionen gemäß Google Consent Mode v2 standardmäßig verweigert; Sie können Ihre Wahl jederzeit über die Datenschutzeinstellungen dieser Nachricht ändern oder widerrufen. Sie können personalisierte Werbung in den Google-Anzeigeneinstellungen (https://adssettings.google.com), unter www.aboutads.info oder unter www.youronlinechoices.eu deaktivieren und unter https://policies.google.com/technologies/partner-sites lesen, wie Google Daten von Websites verwendet, die seine Dienste nutzen. Das Blockieren von Cookies hindert die Rechner nicht an der Funktion. Ihre Eingaben werden nur in Ihrem Browser verarbeitet und nie an uns gesendet.",
+    "privacy.pAnalytics": "Die Seitenaufrufe zählt GoatCounter, ein schlanker Analysedienst ohne Cookies. Er setzt keine Cookies und keine Kennung, die Ihnen auf andere Websites folgen könnte, und speichert keine personenbezogenen Daten: Ihre IP-Adresse und Browserangaben werden nur im Arbeitsspeicher verwendet und nie gespeichert, und nichts, was Sie in einen Rechner eingeben, wird gesendet. Gespeichert werden nur anonyme Tagessummen: welche Seiten geöffnet wurden, wie oft ein BMI berechnet wurde, die verweisende Website, Browsername, Bildschirmbreite und Land. GoatCounter selbst benötigt keine Einwilligung, und sein Blockieren beeinträchtigt keinen Rechner. Auf der Website wird außerdem Google Tag Manager geladen, der die oben beschriebenen Google-Tags lädt; Werbe-Cookies von Google und seinen Partnern sind durch die Google-Einwilligungsnachricht abgedeckt.",
     "privacy.pCalc": "Alles, was Sie in einen Rechner eingeben, wird per JavaScript auf Ihrem Gerät verarbeitet. Wir erheben, übertragen und speichern Ihre Zahlen nicht, und es gibt kein Konto und keine Anmeldung.",
     "privacy.pChanges": "Wir können diese Erklärung anpassen, wenn sich die Website ändert, und aktualisieren dann das Datum oben. Wesentliche Änderungen, etwa ein neuer Werbe- oder Analysedienst, werden hier beschrieben, bevor sie wirksam werden.",
     "privacy.pChildren": "Die Website richtet sich nicht an Kinder unter 13 Jahren, und wir erheben wissentlich keine personenbezogenen Daten von ihnen. Wenn Sie glauben, dass ein Kind uns personenbezogene Daten gesendet hat, kontaktieren Sie uns, und wir löschen sie.",
     "privacy.pCollect": "Für die Nutzung der Website verlangen wir keine Namen, E-Mail-Adressen oder Zahlungsdaten. Die Seiten werden über GitHub Pages ausgeliefert, das übliche technische Protokolle wie IP-Adresse, Browsertyp und aufgerufene URL für Sicherheit und Zuverlässigkeit führen kann. Wenn Sie uns eine E-Mail schreiben, bewahren wir sie auf, um antworten zu können.",
     "privacy.pContact": "Fragen zu dieser Erklärung oder eine Datenanfrage richten Sie über die Kontaktseite oder per E-Mail an",
-    "privacy.pCookies": "CalculatorPro setzt keine Cookies. Das einzige Skript eines Drittanbieters auf der Seite ist der unten beschriebene Besucherzähler GoatCounter, und auch er setzt keine, daher setzt und liest nichts Cookies, während Sie die Website nutzen.",
+    "privacy.pCookies": "CalculatorPro setzt keine eigenen Cookies. Auf den Seiten werden Google AdSense und Google Tag Manager geladen. Google und seine Partner können Cookies wie __gads, __gpi und IDE setzen, um Anzeigen auszuliefern, wiederholte Anzeigen zu begrenzen und Werbung zu messen. GoatCounter, der Besucherzähler, setzt keine Cookies.",
     "privacy.pLocal": "Jede Übersetzung hat ihre eigene Adresse: Englisch auf der Hauptebene und Spanisch, Französisch, Deutsch, Portugiesisch und Arabisch unter /es/, /fr/, /de/, /pt/ und /ar/. Die gewählte Sprache steckt in der Adresse selbst; die Website speichert Ihre Wahl also nicht in Ihrem Browser, und nichts über Ihre Sprache folgt Ihnen weiter. Sie können sie jederzeit über das Menü in der Kopfzeile wechseln.",
     "privacy.pRights": "Je nach Wohnort haben Sie möglicherweise das Recht, die bei uns gespeicherten personenbezogenen Daten einzusehen, berichtigen oder löschen zu lassen, der Verarbeitung zu widersprechen und eine Einwilligung zu widerrufen. Da wir fast nichts speichern, beantworten wir die meisten Anfragen sofort. Schreiben Sie uns, und wir antworten innerhalb der gesetzlichen Frist, in der Regel binnen 30 Tagen. Sie können sich außerdem bei Ihrer Datenschutzaufsichtsbehörde beschweren.",
-    "privacy.pThird": "Die Website wird bei GitHub Pages gehostet, und Links zu anderen Websites dienen der Information; deren Datenschutzpraxis liegt bei ihnen. Außer GitHub Pages und dem von gc.zgo.at geladenen Besucherzähler GoatCounter ist derzeit kein weiterer Dienst Dritter in die Seiten eingebunden.",
-    "privacy.updated": "Zuletzt aktualisiert: 6. Dezember 2026",
+    "privacy.pThird": "Die Website wird bei GitHub Pages gehostet und bindet Google AdSense, Google Tag Manager sowie den von gc.zgo.at geladenen Besucherzähler GoatCounter ein. Links zu anderen Websites dienen der Information; deren Datenschutzpraxis liegt bei ihnen.",
+    "privacy.updated": "Zuletzt aktualisiert: 26. Dezember 2026",
     "rentbuy.a1": "Nein. Es ist eine Annahme, die Sie wählen. Probieren Sie 0 %, 3 % und 5 %, um zu sehen, wie stark das Ergebnis davon abhängt.",
     "rentbuy.a2": "Kurze Zeiträume, hohe Preise im Verhältnis zur Miete und hohe Opportunitätskosten der Anzahlung sprechen alle fürs Mieten. Beim Kaufen dauert es meist mehrere Jahre, bis die Anfangskosten aufgegangen sind.",
     "rentbuy.a3": "Nein. Beim Kaufen entsteht anfangs nur langsam Eigenkapital, weil die meisten frühen Raten Zinsen sind. Wer mietet und die Differenz investiert, kann am Ende vorne liegen – deshalb ist der Vergleich mit den investierten Ersparnissen wichtig.",
@@ -393,7 +411,7 @@ window.I18N = {
     "terms.linkContact": "Kontaktseite",
     "terms.linkPrivacy": "Datenschutzerklärung",
     "terms.pAccount": "Die Website wird so bereitgestellt, wie sie ist, ohne Gewährleistung jeglicher Art. Wir bemühen uns, die Rechner korrekt und verfügbar zu halten, garantieren aber weder fehlerfreie Ergebnisse noch ständige Erreichbarkeit.",
-    "terms.pAds": "Derzeit wird auf der Website keine Werbung angezeigt. Wird später auf einigen Seiten Werbung eingebunden, haben Werbetreibende keinen Einfluss auf Rechenergebnisse, Formeln oder redaktionelle Inhalte, und eine Anzeige ist keine Empfehlung des beworbenen Produkts.",
+    "terms.pAds": "Die Website zeigt Anzeigen, die von Google AdSense bereitgestellt werden. Werbetreibende haben keinen Einfluss auf Rechenergebnisse, Formeln oder redaktionelle Inhalte, und eine Anzeige ist keine Empfehlung des Werbetreibenden oder seines Produkts.",
     "terms.pChanges": "Wir können diese Bedingungen oder die Website jederzeit aktualisieren. Die weitere Nutzung nach einer Änderung gilt als Zustimmung. Das Datum oben zeigt, wann sie zuletzt geändert wurden.",
     "terms.pContact": "Fragen zu diesen Bedingungen richten Sie über die Kontaktseite an uns.",
     "terms.pEstimates": "Die Rechner liefern Schätzungen auf Basis Ihrer Eingaben. Ergebnisse können von echten Angeboten, Rechnungen oder medizinischen Befunden abweichen. Nichts auf dieser Website ist Finanz-, Rechts-, Steuer- oder Medizinberatung, und kein Ergebnis ist ein Kredit- oder Versicherungsangebot.",
@@ -462,9 +480,21 @@ window.I18N = {
     "tool.volume": "Volumenrechner"
   },
   "meta": {
+    "cookies": {
+      "title": "Cookie-Richtlinie | CalculatorPro",
+      "desc": "Welche Cookies und Speicher CalculatorPro und seine Werbepartner nutzen, wie die Zustimmung für Besucher im EWR und im Vereinigten Königreich funktioniert und wie Sie Cookies verwalten."
+    },
+    "blog-post:amortization-explained": {
+      "title": "Tilgung erklärt: So teilt sich jede Rate auf | CalculatorPro",
+      "desc": "Wegen der Tilgung bestehen frühe Raten fast nur aus Zinsen. Lesen Sie die Formel in Worten, ein Rechenbeispiel und wie Sondertilgungen den Plan verändern."
+    },
     "blog-post:bmi-explained": {
       "title": "BMI erklärt: Was die Zahl bedeutet und was sie nicht sieht | CalculatorPro",
       "desc": "Der Body-Mass-Index ist ein schnelles Screening-Instrument, keine Diagnose. Erfahren Sie, wie er berechnet wird, was die Kategorien bedeuten und wann Bauchumfang oder Körperfett mehr sagen."
+    },
+    "blog-post:compound-interest-explained": {
+      "title": "Wie der Zinseszins funktioniert (mit Beispielen) | CalculatorPro",
+      "desc": "Zinseszins zahlt Zinsen auf Ihre Zinsen. Lesen Sie die Formel, den Effekt der Zinskapitalisierung, die 72er-Regel und wie dasselbe Prinzip gegen Kreditnehmer wirkt."
     },
     "blog-post:how-many-calories-a-day": {
       "title": "Wie viele Kalorien am Tag? Ein praktischer Leitfaden zum Energiebedarf | CalculatorPro",
@@ -497,6 +527,10 @@ window.I18N = {
     "blog-post:how-extra-payments-cut-interest": {
       "title": "Wie Sondertilgungen die Hypothekenzinsen senken | CalculatorPro",
       "desc": "Ein kleiner Zusatzbetrag zur Tilgung verkürzt die Hypothek und senkt die Gesamtzinsen. So funktioniert die Rechnung und wann Sondertilgen keine gute Idee ist."
+    },
+    "blog-post:how-mortgages-work": {
+      "title": "Wie eine Hypothek funktioniert: einfach erklärt | CalculatorPro",
+      "desc": "Eine Hypothek macht aus dem Hauskauf eine Monatsrate. Lesen Sie, wie Tilgung, Zinsen, Treuhandkonto, Versicherung und Laufzeit zusammenspielen und wie Sie Angebote vergleichen."
     },
     "blog-post:how-much-house-can-you-afford": {
       "title": "Wie viel Haus können Sie sich leisten? | CalculatorPro",
@@ -560,14 +594,14 @@ window.I18N = {
     },
     "privacy": {
       "title": "Datenschutzerklärung | CalculatorPro",
-      "desc": "Wie CalculatorPro mit Ihren Daten umgeht: Rechnungen bleiben im Browser, jede Sprache hat ihre eigene Seitenadresse, es werden keine Cookies gesetzt, und Seitenaufrufe werden anonym ohne Cookies und ohne personenbezogene Daten gezählt."
+      "desc": "Wie CalculatorPro Ihre Daten behandelt: Berechnungen bleiben im Browser, jede Sprache hat ihre eigene Adresse, und Cookies von Google AdSense und Google Tag Manager sowie die Analyse GoatCounter werden mit Opt-out-Links erklärt."
     },
     "rent-vs-buy": {
       "title": "Mieten-oder-Kaufen-Rechner | CalculatorPro",
       "desc": "Vergleichen Sie die echten langfristigen Kosten von Mieten und Kaufen, inklusive Steuern, Versicherung, Instandhaltung, Wertsteigerung und Break-even-Jahr."
     },
     "sitemap": {
-      "title": "Sitemap | CalculatorPro",
+      "title": "Sitemap – alle Seiten | CalculatorPro",
       "desc": "Eine vollständige Liste aller Rechner, Ratgeber und Informationsseiten von CalculatorPro."
     },
     "terms": {

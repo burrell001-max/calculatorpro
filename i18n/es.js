@@ -1,6 +1,24 @@
 window.I18N = {
   "lang": "es",
   "ui": {
+    "footer.cookies": "Política de cookies",
+    "h1.cookies": "Política de cookies",
+    "about.h2Author": "Quién escribe CalculatorPro",
+    "about.pAuthor": "CalculatorPro lo escribe y mantiene Kent Williams. Las calculadoras y guías ofrecen solo información general y estimaciones. No son asesoramiento financiero, fiscal ni médico, y no se afirma ninguna titulación profesional.",
+    "cookies.updated": "Última actualización: 26 de diciembre de 2026",
+    "cookies.lead": "Esta Política de cookies explica cómo CalculatorPro usa cookies y almacenamiento similar, qué terceros instalan cookies en nuestras páginas y cómo puedes controlarlas.",
+    "cookies.h2What": "Qué son las cookies",
+    "cookies.pWhat": "Las cookies son pequeños archivos de texto que un sitio web guarda en tu navegador. Pueden recordar ajustes o ayudar a medir y personalizar la publicidad. Algunas las instala el sitio y otras terceros como Google.",
+    "cookies.h2Own": "Cookies y almacenamiento que usamos",
+    "cookies.pOwn": "CalculatorPro no instala cookies propias. Las calculadoras se ejecutan en tu navegador y los números que escribes nunca se nos envían. La elección de consentimiento se guarda en el almacenamiento local de tu navegador, no en una cookie, para que el aviso no vuelva a preguntar en cada página.",
+    "cookies.h2Third": "Cookies de terceros",
+    "cookies.pThird": "Google AdSense y Google Tag Manager se cargan en nuestras páginas. Google y sus socios pueden instalar cookies como __gads, __gpi e IDE para mostrar anuncios, limitar anuncios repetidos y medir publicidad. GoatCounter, nuestro contador de visitas, no usa cookies.",
+    "cookies.h2Consent": "Consentimiento para visitantes del EEE y el Reino Unido",
+    "cookies.pConsent": "Los visitantes del Espacio Económico Europeo (EEE) y el Reino Unido ven un aviso de consentimiento antes de que se usen cookies publicitarias. Puedes aceptar o rechazar las cookies no esenciales, y tu elección se aplica mediante Google Consent Mode v2. En el EEE, el Reino Unido y Suiza, el mensaje de consentimiento de Google también puede pedirte que elijas. Puedes cambiar o retirar tu consentimiento en cualquier momento borrando los datos de este sitio en tu navegador o usando el control de ajustes de privacidad del mensaje de Google.",
+    "cookies.h2Manage": "Cómo gestionar las cookies",
+    "cookies.pManage": "Puedes bloquear o borrar cookies en los ajustes de tu navegador. Bloquear cookies no impide que las calculadoras funcionen. Para excluirte de la publicidad personalizada puedes usar Google Ads Settings en adssettings.google.com, aboutads.info o youronlinechoices.eu.",
+    "cookies.h2More": "Más información",
+    "cookies.pMore": "Lee nuestra Política de privacidad para ver la descripción completa de los datos que tratamos, o contáctanos si tienes alguna pregunta.",
     "src.h2": "Método",
     "src.sources": "Fuentes",
     "src.reviewed": "Última revisión:",
@@ -328,18 +346,18 @@ window.I18N = {
     "privacy.h2Rights": "Tus derechos",
     "privacy.h2Third": "Terceros",
     "privacy.linkContact": "Página de contacto",
-    "privacy.pAds": "Hoy CalculatorPro no muestra publicidad y no carga ningún script publicitario. Por eso tampoco ves un aviso de cookies: no hay nada no esencial que aceptar. Si más adelante se añade publicidad como Google AdSense, Google y sus socios podrían usar cookies para mostrar anuncios basados en visitas anteriores a este y otros sitios web, podrás desactivar la publicidad personalizada en la configuración de anuncios de Google o en aboutads.info y youronlinechoices.eu, esta página se actualizará antes de que el cambio entre en vigor y, cuando la ley lo exija, incluidos el EEE, el Reino Unido y Suiza, un mensaje de consentimiento pedirá tu elección antes de usar cualquier cookie no esencial.",
-    "privacy.pAnalytics": "Las visitas se cuentan con GoatCounter, un servicio de analítica reducido que no usa cookies. No instala cookies ni ningún identificador que pueda seguirte a otros sitios, y no guarda datos personales: tu dirección IP y los datos del navegador solo se usan en memoria y nunca se almacenan, y no se envía nada de lo que escribes en una calculadora. Lo que se conserva son totales anónimos por día: qué páginas se abrieron, cuántas veces se calculó un resultado de IMC, el sitio de procedencia, el nombre del navegador, el ancho de pantalla y el país. Por eso no hace falta un aviso de consentimiento, y bloquear el contador no afecta a ninguna calculadora.",
+    "privacy.pAds": "CalculatorPro es gratuito y se financia con anuncios servidos por Google AdSense (ID de editor ca-pub-5783852883880667), y ahora los anuncios aparecen en las páginas. Los proveedores externos, incluido Google, usan cookies para mostrar anuncios basados en tus visitas anteriores a este sitio web o a otros sitios web. El uso de cookies publicitarias por parte de Google permite que Google y sus socios te muestren anuncios basados en tu visita a este sitio o a otros sitios de Internet. En el Espacio Económico Europeo, el Reino Unido y Suiza, un mensaje de consentimiento certificado por Google de Google Privacy & messaging (Funding Choices) pide tu consentimiento antes de usar cookies publicitarias. El almacenamiento de publicidad y de analítica está denegado por defecto en esas regiones según Google Consent Mode v2, y puedes cambiar o retirar tu elección en cualquier momento desde el control de configuración de privacidad de ese mensaje. Puedes desactivar la publicidad personalizada en la Configuración de anuncios de Google (https://adssettings.google.com), en www.aboutads.info o en www.youronlinechoices.eu, y leer cómo usa Google los datos de los sitios que utilizan sus servicios en https://policies.google.com/technologies/partner-sites. Bloquear las cookies no impide que las calculadoras funcionen. Tus datos se procesan solo en tu navegador y nunca se nos envían.",
+    "privacy.pAnalytics": "Las visitas se cuentan con GoatCounter, un servicio de analítica reducido que no usa cookies. No instala cookies ni ningún identificador que pueda seguirte a otros sitios, y no guarda datos personales: tu dirección IP y los datos del navegador solo se usan en memoria y nunca se almacenan, y no se envía nada de lo que escribes en una calculadora. Lo que se conserva son totales diarios anónimos: qué páginas se abrieron, con qué frecuencia se calculó un IMC, el sitio de referencia, el nombre del navegador, el ancho de pantalla y el país. GoatCounter no necesita una elección de consentimiento propia, y bloquearlo no afecta a ninguna calculadora. En el sitio también se carga Google Tag Manager, que carga las etiquetas de Google descritas arriba; las cookies publicitarias de Google y sus socios están cubiertas por el mensaje de consentimiento de Google.",
     "privacy.pCalc": "Todo lo que escribes en una calculadora se procesa en tu dispositivo con JavaScript. No recogemos, transmitimos ni almacenamos tus cifras, y no hay cuenta ni inicio de sesión.",
     "privacy.pChanges": "Podemos actualizar esta política a medida que cambie el sitio, y cambiaremos la fecha de arriba cuando lo hagamos. Los cambios importantes, como añadir un nuevo proveedor de publicidad o analítica, se describirán aquí antes de que entren en vigor.",
     "privacy.pChildren": "El sitio no está dirigido a menores de 13 años y no recogemos a sabiendas sus datos personales. Si crees que un menor nos ha enviado datos personales, contáctanos y los eliminaremos.",
     "privacy.pCollect": "No pedimos nombres, direcciones de correo ni datos de pago para usar el sitio. Las páginas se sirven desde GitHub Pages, que puede guardar registros técnicos estándar como la dirección IP, el tipo de navegador y la URL solicitada por seguridad y fiabilidad. Si nos escribes un correo, conservamos ese mensaje para poder responderte.",
     "privacy.pContact": "Puedes enviar preguntas sobre esta política o una solicitud de datos a través de la página de contacto o por correo a",
-    "privacy.pCookies": "CalculatorPro no instala cookies. El único script de terceros de la página es el contador de visitas GoatCounter que se describe más abajo, y tampoco instala ninguna, así que nada instala ni lee cookies mientras usas el sitio.",
+    "privacy.pCookies": "CalculatorPro no instala cookies propias. En las páginas se cargan Google AdSense y Google Tag Manager. Google y sus socios pueden instalar cookies como __gads, __gpi e IDE para mostrar anuncios, limitar los anuncios repetidos y medir la publicidad. GoatCounter, el contador de visitas, no instala cookies.",
     "privacy.pLocal": "Cada traducción tiene su propia dirección: el inglés en la raíz y el español, el francés, el alemán, el portugués y el árabe en /es/, /fr/, /de/, /pt/ y /ar/. El idioma que eliges forma parte de la propia dirección, así que el sitio no guarda tu elección en el navegador ni nada sobre tu idioma te acompaña. Puedes cambiarlo en cualquier momento desde el menú de la cabecera.",
     "privacy.pRights": "Según dónde vivas, puedes tener derecho a acceder, corregir o eliminar los datos personales que tengamos, a oponerte al tratamiento y a retirar el consentimiento. Como casi no guardamos nada, la mayoría de las solicitudes se responden de inmediato. Escríbenos y responderemos en el plazo que permita la ley, normalmente 30 días. También tienes derecho a reclamar ante tu autoridad de protección de datos.",
-    "privacy.pThird": "El sitio está alojado en GitHub Pages y los enlaces a otros sitios se ofrecen como referencia; sus prácticas de privacidad son propias. Aparte de GitHub Pages y del contador de visitas GoatCounter que se carga desde gc.zgo.at, hoy no hay ningún otro servicio de terceros integrado en las páginas.",
-    "privacy.updated": "Última actualización: 6 de diciembre de 2026",
+    "privacy.pThird": "El sitio está alojado en GitHub Pages e incorpora Google AdSense, Google Tag Manager y el contador de visitas GoatCounter cargado desde gc.zgo.at. Los enlaces a otros sitios se ofrecen como referencia; sus prácticas de privacidad son propias.",
+    "privacy.updated": "Última actualización: 26 de diciembre de 2026",
     "rentbuy.a1": "No. Es un supuesto que eliges tú. Prueba con 0 %, 3 % y 5 % para ver cuánto depende la respuesta de ese dato antes de decidir.",
     "rentbuy.a2": "Los horizontes cortos, los precios altos en relación con el alquiler y un alto coste de oportunidad de la entrada favorecen el alquiler. Comprar suele necesitar varios años para absorber los gastos iniciales.",
     "rentbuy.a3": "No. Comprar genera patrimonio despacio al principio porque la mayor parte de los primeros pagos son intereses. Un inquilino que invierte la diferencia puede acabar por delante, y por eso importa la comparación con el ahorro invertido.",
@@ -393,7 +411,7 @@ window.I18N = {
     "terms.linkContact": "Página de contacto",
     "terms.linkPrivacy": "Política de privacidad",
     "terms.pAccount": "El sitio se ofrece tal cual, sin garantías de ningún tipo. Intentamos que las calculadoras sean precisas y estén disponibles, pero no garantizamos que los resultados estén libres de errores ni que el sitio esté siempre en línea.",
-    "terms.pAds": "Hoy el sitio no muestra publicidad. Si más adelante se añade publicidad en algunas páginas, los anunciantes no influirán en los resultados, las fórmulas ni el contenido editorial, y un anuncio no será un respaldo del producto anunciado.",
+    "terms.pAds": "El sitio muestra anuncios servidos por Google AdSense. Los anunciantes no influyen en los resultados de las calculadoras, las fórmulas ni el contenido editorial, y un anuncio no implica que respaldemos al anunciante ni a su producto.",
     "terms.pChanges": "Podemos actualizar estas condiciones o el sitio en cualquier momento. El uso continuado tras un cambio implica que aceptas las condiciones actualizadas. La fecha de arriba muestra cuándo cambiaron por última vez.",
     "terms.pContact": "Puedes enviar preguntas sobre estas condiciones a través de la página de contacto.",
     "terms.pEstimates": "Las calculadoras ofrecen estimaciones basadas en los datos que introduces. Los resultados pueden diferir de presupuestos, facturas o resultados médicos reales. Nada en este sitio es asesoramiento financiero, legal, fiscal ni médico, y ningún resultado es una oferta de crédito o de seguro.",
@@ -462,9 +480,21 @@ window.I18N = {
     "tool.volume": "Calculadora de volumen"
   },
   "meta": {
+    "cookies": {
+      "title": "Política de cookies | CalculatorPro",
+      "desc": "Qué cookies y almacenamiento usan CalculatorPro y sus socios publicitarios, cómo funciona el consentimiento para visitantes del EEE y el Reino Unido y cómo gestionar las cookies."
+    },
+    "blog-post:amortization-explained": {
+      "title": "La amortización explicada: cómo se reparte cada cuota | CalculatorPro",
+      "desc": "La amortización explica por qué las primeras cuotas son casi todo intereses. Ve la fórmula en palabras, un ejemplo resuelto y cómo cambia el calendario al pagar capital extra."
+    },
     "blog-post:bmi-explained": {
       "title": "El IMC explicado: qué significa el número y qué no ve | CalculatorPro",
       "desc": "El índice de masa corporal es una herramienta de cribado rápida, no un diagnóstico. Aprende cómo se calcula, qué significan las categorías y cuándo la cintura o la grasa corporal dicen más."
+    },
+    "blog-post:compound-interest-explained": {
+      "title": "Cómo funciona el interés compuesto (con ejemplos) | CalculatorPro",
+      "desc": "El interés compuesto paga intereses sobre tus intereses. Descubre la fórmula, la frecuencia de capitalización, la regla del 72 y cómo las mismas matemáticas juegan en contra del deudor."
     },
     "blog-post:how-many-calories-a-day": {
       "title": "¿Cuántas calorías al día? Guía práctica de tus necesidades energéticas | CalculatorPro",
@@ -497,6 +527,10 @@ window.I18N = {
     "blog-post:how-extra-payments-cut-interest": {
       "title": "Cómo los pagos extra reducen los intereses de la hipoteca | CalculatorPro",
       "desc": "Pagar un poco más a capital acorta la hipoteca y reduce los intereses totales. Así funcionan las cuentas y cuándo no conviene pagar de más."
+    },
+    "blog-post:how-mortgages-work": {
+      "title": "Cómo funciona una hipoteca: guía sencilla | CalculatorPro",
+      "desc": "Una hipoteca convierte la compra de una vivienda en una cuota mensual. Descubre cómo encajan capital, intereses, escrow, seguro hipotecario y plazo, y cómo comparar ofertas."
     },
     "blog-post:how-much-house-can-you-afford": {
       "title": "¿Cuánta casa puedes permitirte? | CalculatorPro",
@@ -560,7 +594,7 @@ window.I18N = {
     },
     "privacy": {
       "title": "Política de privacidad | CalculatorPro",
-      "desc": "Cómo trata CalculatorPro tus datos: los cálculos se quedan en el navegador, cada idioma tiene su propia dirección, nunca se usan cookies y las visitas se cuentan de forma anónima, sin cookies ni datos personales."
+      "desc": "Cómo trata CalculatorPro tus datos: los cálculos se quedan en el navegador, cada idioma tiene su propia dirección y se explican las cookies de Google AdSense y Google Tag Manager y la analítica GoatCounter, con enlaces para desactivarlas."
     },
     "rent-vs-buy": {
       "title": "Calculadora de alquilar o comprar | CalculatorPro",

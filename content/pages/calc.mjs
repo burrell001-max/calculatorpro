@@ -79,7 +79,7 @@ const script = String.raw`document.addEventListener("DOMContentLoaded", function
     }),
     payment: CAL(T("Payment Calculator"), T("See how long it takes to pay off a balance with a fixed monthly payment."), {
       f: [["a", T("Loan balance"), 15000, "$"], ["r", T("Interest rate"), 6, "%"], ["p", T("Monthly payment"), 400, "$"]],
-      run: function (v) { var i = v.r / 1200; if (v.p <= v.a * i || v.p <= 0) return { err: T("The payment must be larger than the monthly interest ({0}).", [m(v.a * i)]) }; var n = i ? -Math.log(1 - i * v.a / v.p) / Math.log(1 + i) : v.a / v.p, N = Math.ceil(n); return { main: [T("Time to pay off"), yrs(n)], rows: [[T("Number of payments"), N], [T("Total of payments"), m(v.p * n)], [T("Total interest"), m(v.p * n - v.a)]] }; }
+      run: function (v) { var i = v.r / 1200; if (v.p <= v.a * i || v.p <= 0) return { err: T("The payment must be larger than the monthly interest ({0}).", [m(v.a * i)]) }; var n = i ? -Math.log(1 - i * v.a / v.p) / Math.log(1 + i) : v.a / v.p, N = Math.ceil(n); return { main: [T("Time to pay off"), yrs(N)], rows: [[T("Number of payments"), N], [T("Total of payments"), m(v.p * n)], [T("Total interest"), m(v.p * n - v.a)]] }; }
     }),
     retirement: CAL(T("Retirement Calculator"), T("Project your savings at retirement and a rough income from them."), {
       f: [["a", T("Current age"), 35, T("years")], ["ra", T("Retirement age"), 65, T("years")], ["s", T("Current savings"), 50000, "$"], ["d", T("Monthly contribution"), 800, "$"], ["r", T("Annual return"), 6.5, "%"], ["w", T("Withdrawal rate"), 4, "%"]],
@@ -90,8 +90,8 @@ const script = String.raw`document.addEventListener("DOMContentLoaded", function
       run: function (v) { var i = v.r / 1200, b = v.P, c = v.P, rows = []; for (var k = 0; k < v.y * 12; k++) { b = b * (1 + i) + v.d * Math.pow(1 + v.g / 100, Math.floor(k / 12)); c += v.d * Math.pow(1 + v.g / 100, Math.floor(k / 12)); if ((k + 1) % 12 === 0 || k === v.y * 12 - 1) rows.push([Math.ceil((k + 1) / 12), m0(c), m0(b - c), m0(b)]); } return { main: [T("Ending Balance"), m(b)], rows: [[T("Total contributed"), m(c)], [T("Total earnings"), m(b - c)]], table: { h: [T("Year"), T("Contributed"), T("Earnings"), T("Balance")], r: rows } }; }
     }),
     currency: CAL(T("Currency Calculator"), T("Convert an amount using an exchange rate you enter."), {
-      f: [["a", T("Amount"), 100, ""], ["f", T("From (code)"), "USD", "txt"], ["t", T("To (code)"), "EUR", "txt"], ["x", T("Exchange rate (1 from = ? to)"), 0.92, ""]],
-      run: function (v) { var conv = v.a * v.x === 0 ? "0" : num4(v.a * v.x) + " " + v.t.toUpperCase(); return { main: [T("Converted amount"), conv], rows: [[T("Rate"), "1 " + v.f.toUpperCase() + " = " + v.x + " " + v.t.toUpperCase()], [T("Reverse rate"), "1 " + v.t.toUpperCase() + " = " + (v.x ? fmtN(1 / v.x, { maximumFractionDigits: 6 }) : 0) + " " + v.f.toUpperCase()]], note: T("This site does not fetch live rates. Look up today's rate with your bank or a currency service and type it in.") }; }
+      f: [["a", T("Amount"), 100, ""], ["f", T("From (code)"), "USD", "txt"], ["t", T("To (code)"), "EUR", "txt"], ["x", T("Exchange rate (1 from = ? to)"), "", ""]],
+      run: function (v) { if (!(v.x > 0)) return { err: T("Enter the exchange rate you want to use.") }; var conv = v.a * v.x === 0 ? "0" : num4(v.a * v.x) + " " + v.t.toUpperCase(); return { main: [T("Converted amount"), conv], rows: [[T("Rate"), "1 " + v.f.toUpperCase() + " = " + v.x + " " + v.t.toUpperCase()], [T("Reverse rate"), "1 " + v.t.toUpperCase() + " = " + (v.x ? fmtN(1 / v.x, { maximumFractionDigits: 6 }) : 0) + " " + v.f.toUpperCase()]], note: T("This site does not fetch live rates. Look up today's rate with your bank or a currency service and type it in.") }; }
     }),
     inflation: CAL(T("Inflation Calculator"), T("See how rising prices change what money can buy over time."), {
       f: [["a", T("Amount"), 1000, "$"], ["r", T("Average yearly inflation"), 3, "%"], ["y", T("Years"), 10, T("years")]],
@@ -173,7 +173,7 @@ const script = String.raw`document.addEventListener("DOMContentLoaded", function
       run: function (v) {
         var L = pd(v.l), due = addD(L, 280 + (v.cl - 28)), d = Math.round((pd(dm(0)) - L) / 864e5);
         if (d < 0 || d > 300) return { main: [T("Due date"), fd(due)], rows: [], note: T("Choose a period start date within the last 10 months to see your progress.") };
-        var tri = [T("First"), T("Second"), T("Third")][Math.floor(d / 7) < 13 ? 0 : Math.floor(d / 7) < 27 ? 1 : 2];
+        var tri = [T("First"), T("Second"), T("Third")][Math.floor(d / 7) < 13 ? 0 : Math.floor(d / 7) < 28 ? 1 : 2];
         return { main: [T("Due date"), fd(due)], rows: [[T("Pregnant now"), T("{0} weeks, {1} days", [Math.floor(d / 7), d % 7])], [T("Trimester"), tri], [T("Days until due date"), Math.max(0, Math.round((due - pd(dm(0))) / 864e5))]] };
       }
     }),
@@ -270,13 +270,13 @@ const script = String.raw`document.addEventListener("DOMContentLoaded", function
     datecalc: CAL(T("Date Calculator"), T("Add or subtract years, months and days from a date."), {
       c: "oth",
       f: [["s", T("Start date"), dm(0), "date"], ["o", T("Operation"), 1, "sel", [[1, T("Add")], [-1, T("Subtract")]]], ["y", T("Years"), 0, ""], ["m", T("Months"), 1, ""], ["d", T("Days"), 0, ""]],
-      run: function (v) { var S = pd(v.s), R = new Date(S.getFullYear() + v.o * v.y, S.getMonth() + v.o * v.m, S.getDate() + v.o * v.d); return { main: [T("Result"), fd(R)], rows: [[T("Days from start"), Math.round((R - S) / 864e5)]] }; }
+      run: function (v) { var S = pd(v.s), Y = S.getFullYear() + v.o * v.y, M = S.getMonth() + v.o * v.m, D = S.getDate(); var last = new Date(Y, M + 1, 0).getDate(); if (D > last) D = last; var R = new Date(Y, M, D + v.o * v.d); return { main: [T("Result"), fd(R)], rows: [[T("Days from start"), Math.round((R - S) / 864e5)]] }; }
     }),
     timecalc: CAL(T("Time Calculator"), T("Add or subtract two lengths of time."), {
       c: "oth",
       f: [["h1", T("Time 1: hours"), 2, ""], ["m1", T("minutes"), 45, ""], ["s1", T("seconds"), 0, ""], ["o", T("Operation"), 1, "sel", [[1, T("Add")], [-1, T("Subtract")]]], ["h2", T("Time 2: hours"), 1, ""], ["m2", T("minutes"), 30, ""], ["s2", T("seconds"), 15, ""]],
       run: function (v) {
-        var t = v.h1 * 3600 + v.m1 * 60 + v.s1 + v.o * (v.h2 * 3600 + v.m2 * 60 + v.s2), a = Math.abs(t);
+        var t = Math.round(v.h1 * 3600 + v.m1 * 60 + v.s1 + v.o * (v.h2 * 3600 + v.m2 * 60 + v.s2)), a = Math.abs(t);
         var f = (t < 0 ? "-" : "") + Math.floor(a / 3600) + ":" + z(Math.floor(a % 3600 / 60)) + ":" + z(Math.round(a % 60));
         return { main: [T("Result (h:mm:ss)"), f], rows: [[T("Total seconds"), t], [T("Total minutes"), +(t / 60).toFixed(2)], [T("Total hours"), +(t / 3600).toFixed(4)]] };
       }

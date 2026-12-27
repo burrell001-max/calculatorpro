@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+<script src="/gfc-consent.js"></script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5ZXCK26G"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -11,13 +12,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Concrete Calculator | CalculatorPro</title>
 <meta name="description" content="Estimate concrete for a slab, patio or footing.">
+<meta name="google-adsense-account" content="ca-pub-5783852883880667">
     <link rel="canonical" id="canonical" href="https://calculatorpro.blog/concrete-calculator.html">
     <link rel="alternate" hreflang="en" href="https://calculatorpro.blog/concrete-calculator.html">
-    <link rel="alternate" hreflang="es" href="https://calculatorpro.blog/es/concrete-calculator.html">
-    <link rel="alternate" hreflang="fr" href="https://calculatorpro.blog/fr/concrete-calculator.html">
     <link rel="alternate" hreflang="de" href="https://calculatorpro.blog/de/concrete-calculator.html">
-    <link rel="alternate" hreflang="pt" href="https://calculatorpro.blog/pt/concrete-calculator.html">
-    <link rel="alternate" hreflang="ar" href="https://calculatorpro.blog/ar/concrete-calculator.html">
     <link rel="alternate" hreflang="x-default" href="https://calculatorpro.blog/concrete-calculator.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="CalculatorPro">
@@ -30,9 +28,9 @@
     <meta name="twitter:description" content="Estimate concrete for a slab, patio or footing.">
     <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23003366'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='%2366cc33' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
-    <link rel="stylesheet" href="style.css?v=8711238ae9">
+    <link rel="stylesheet" href="style.css?v=5ebfc7a343">
 
-    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:f485ba6083,calc-es:50e4531479,fr:19ff6bb28b,calc-fr:225d9d17bf,de:4c9de6785e,calc-de:f1d6da8326,pt:ca95d0d979,calc-pt:9400c2c8b2,ar:04062d6e9e,calc-ar:1cde6eace0"></script>
+    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:948d451fbf,calc-es:89770838c8,fr:6855f5f5df,calc-fr:49456113d4,de:9f21505658,calc-de:8882292629,pt:93252d4415,calc-pt:d0d1a39eee,ar:9777c1cad3,calc-ar:3030e17a2b"></script>
     <script id="ld" type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -46,6 +44,11 @@
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://calculatorpro.blog/#website"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Kent Williams",
+        "url": "https://calculatorpro.blog/about.html"
       }
     },
     {
@@ -85,6 +88,44 @@
         "price": "0",
         "priceCurrency": "USD"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://calculatorpro.blog/concrete-calculator.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How thick should a concrete slab be?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A patio or sidewalk is commonly 4 inches thick, while a driveway or slab that carries vehicles is often 5 to 6 inches. Follow local code or an engineer's advice for structural work."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much extra concrete should I order?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Around 5 to 10 percent extra is normal for a flat slab. Order more for irregular shapes or uneven subgrade, because running short mid-pour creates a cold joint."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How many cubic feet are in a cubic yard?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There are 27 cubic feet in one cubic yard. Divide your cubic feet by 27 to get yards, which is how ready-mix concrete is sold."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the calculator account for rebar or forms?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It estimates concrete volume only. Rebar, mesh, forms and labor are separate items you need to plan and budget for."
+          }
+        }
+      ]
     }
   ]
 }
@@ -197,6 +238,7 @@
   <main id="app" data-calc-key="concrete">
     <h1 id="ttl" data-calc="Concrete Calculator">Concrete Calculator</h1>
     <p id="desc" data-calc="Estimate concrete for a slab, patio or footing.">Estimate concrete for a slab, patio or footing.</p>
+    <p class="byline"><span data-i18n="blog.by">By</span> <a href="about.html" rel="author">Kent Williams</a></p>
     <div class="banner" data-i18n="calc.banner">Modify the values and click Calculate</div>
     <div class="calc">
       <div class="panel" id="panel"></div>
@@ -207,6 +249,27 @@
     </div>
     <div id="tb"></div>
     <p class="note" data-i18n="calc.note">Estimates only. Not financial advice.</p>
+  <div class="txt">
+<h2>Estimating concrete for a slab or footing</h2>
+<p>The concrete calculator works out how much concrete you need for a rectangular pour such as a patio slab, driveway section or footing. Enter length and width in feet and thickness in inches. The calculator multiplies them to get cubic feet, divides by 27 to convert to cubic yards, and then adds the waste percentage you choose. The default of 10% covers spills, uneven ground and over-pour.</p>
+<h2>From volume to bags</h2>
+<p>Concrete is ordered in cubic yards when delivered by truck, but small jobs often use bags from a hardware store. The calculator shows the number of 80-pound bags and 60-pound bags using standard coverage of about 0.6 and 0.45 cubic feet per bag. Bag counts are rounded up so you do not run short halfway through the pour.</p>
+<h3>A worked example</h3>
+<p>A 10-foot by 10-foot patio at 4 inches thick is 10 x 10 x 4/12 = 33.3 cubic feet, or about 1.23 cubic yards. With 10% extra that becomes about 1.36 cubic yards. In bags, the same pour needs roughly 62 of the 80-pound size or 82 of the 60-pound size after allowing for waste.</p>
+<h2>Before you pour</h2>
+<p>Check that length, width and thickness are in the right units and add more waste for irregular shapes. Plan your order so the whole pour arrives in one delivery if possible, and have enough help to level and finish the surface before it starts to set. For the volume of other shapes, use the <a href="volume-calculator.html">volume calculator</a>, and for converting waste or coverage rates use the <a href="percentage-calculator.html">percentage calculator</a>.</p>
+<h2>Frequently asked questions</h2>
+<dl class="faq">
+  <dt>How thick should a concrete slab be?</dt>
+  <dd>A patio or sidewalk is commonly 4 inches thick, while a driveway or slab that carries vehicles is often 5 to 6 inches. Follow local code or an engineer's advice for structural work.</dd>
+  <dt>How much extra concrete should I order?</dt>
+  <dd>Around 5 to 10 percent extra is normal for a flat slab. Order more for irregular shapes or uneven subgrade, because running short mid-pour creates a cold joint.</dd>
+  <dt>How many cubic feet are in a cubic yard?</dt>
+  <dd>There are 27 cubic feet in one cubic yard. Divide your cubic feet by 27 to get yards, which is how ready-mix concrete is sold.</dd>
+  <dt>Does the calculator account for rebar or forms?</dt>
+  <dd>No. It estimates concrete volume only. Rebar, mesh, forms and labor are separate items you need to plan and budget for.</dd>
+</dl>
+</div>
   </main>
   <aside class="side"><h3 id="sh"></h3><div id="side" class="sidelist"></div></aside>
 </div>
@@ -221,13 +284,14 @@
     <a href="contact.html" data-i18n="footer.contact">Contact</a>
     <a href="about.html" data-i18n="footer.about">About</a>
     <a href="privacy.html" data-i18n="footer.privacy">Privacy Policy</a>
+    <a href="cookies.html" data-i18n="footer.cookies">Cookie Policy</a>
     <a href="terms.html" data-i18n="footer.terms">Terms of Use</a>
     <a href="sitemap.html" data-i18n="footer.sitemap">Sitemap</a>
   </div>
   <div class="fmeta" data-i18n="footer.copyright">&copy; 2026 CalculatorPro. Estimates only &mdash; not financial advice.</div>
 </footer>
 <script src="i18n.js?v=e292030092" defer></script>
-<script src="calc-engine.js?v=2cf3ac6608" defer></script>
+<script src="calc-engine.js?v=a83e1eb62b" defer></script>
 
 </body>
 </html>

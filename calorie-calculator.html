@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+<script src="/gfc-consent.js"></script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5ZXCK26G"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -11,13 +12,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Calorie Calculator | CalculatorPro</title>
 <meta name="description" content="Estimate how many calories you burn each day and what to eat to lose or gain weight.">
+<meta name="google-adsense-account" content="ca-pub-5783852883880667">
     <link rel="canonical" id="canonical" href="https://calculatorpro.blog/calorie-calculator.html">
     <link rel="alternate" hreflang="en" href="https://calculatorpro.blog/calorie-calculator.html">
-    <link rel="alternate" hreflang="es" href="https://calculatorpro.blog/es/calorie-calculator.html">
-    <link rel="alternate" hreflang="fr" href="https://calculatorpro.blog/fr/calorie-calculator.html">
-    <link rel="alternate" hreflang="de" href="https://calculatorpro.blog/de/calorie-calculator.html">
-    <link rel="alternate" hreflang="pt" href="https://calculatorpro.blog/pt/calorie-calculator.html">
-    <link rel="alternate" hreflang="ar" href="https://calculatorpro.blog/ar/calorie-calculator.html">
     <link rel="alternate" hreflang="x-default" href="https://calculatorpro.blog/calorie-calculator.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="CalculatorPro">
@@ -30,9 +27,9 @@
     <meta name="twitter:description" content="Estimate how many calories you burn each day and what to eat to lose or gain weight.">
     <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23003366'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='%2366cc33' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
-    <link rel="stylesheet" href="style.css?v=8711238ae9">
+    <link rel="stylesheet" href="style.css?v=5ebfc7a343">
 
-    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:f485ba6083,calc-es:50e4531479,fr:19ff6bb28b,calc-fr:225d9d17bf,de:4c9de6785e,calc-de:f1d6da8326,pt:ca95d0d979,calc-pt:9400c2c8b2,ar:04062d6e9e,calc-ar:1cde6eace0"></script>
+    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:948d451fbf,calc-es:89770838c8,fr:6855f5f5df,calc-fr:49456113d4,de:9f21505658,calc-de:8882292629,pt:93252d4415,calc-pt:d0d1a39eee,ar:9777c1cad3,calc-ar:3030e17a2b"></script>
     <script id="ld" type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -47,7 +44,12 @@
       "isPartOf": {
         "@id": "https://calculatorpro.blog/#website"
       },
-      "dateModified": "2026-12-06"
+      "dateModified": "2026-12-26",
+      "author": {
+        "@type": "Person",
+        "name": "Kent Williams",
+        "url": "https://calculatorpro.blog/about.html"
+      }
     },
     {
       "@type": "BreadcrumbList",
@@ -86,6 +88,44 @@
         "price": "0",
         "priceCurrency": "USD"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://calculatorpro.blog/calorie-calculator.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is the calorie estimate the same for men and women?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The Mifflin-St Jeor equation adds 5 for men and subtracts 161 for women before applying the activity factor. That reflects average differences in resting metabolism. Individual results still vary with body composition, age, hormones and health conditions."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does my watch show a different number?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Wearables estimate energy from heart rate and motion, and their formulas differ. This calculator uses a published resting equation and a simple activity multiplier. Treat both as rough guides and compare them with your weight trend over several weeks."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much weight will a 500-calorie deficit lose?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A deficit of 500 calories a day is often described as about one pound a week, because a pound of body weight is roughly 3,500 calories. Real loss slows as you get lighter and can be masked by water shifts, so weekly averages matter more than daily readings."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I eat back the calories I exercise?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The activity factor already includes your usual training, so the total estimate covers it. Adding extra food for every workout can cancel the deficit. If your activity changes a lot from week to week, adjust the activity level instead."
+          }
+        }
+      ]
     }
   ]
 }
@@ -198,6 +238,7 @@
   <main id="app" data-calc-key="calorie">
     <h1 id="ttl" data-calc="Calorie Calculator">Calorie Calculator</h1>
     <p id="desc" data-calc="Estimate how many calories you burn each day and what to eat to lose or gain weight.">Estimate how many calories you burn each day and what to eat to lose or gain weight.</p>
+    <p class="byline"><span data-i18n="blog.by">By</span> <a href="about.html" rel="author">Kent Williams</a></p>
     <div class="banner" data-i18n="calc.banner">Modify the values and click Calculate</div>
     <div class="calc">
       <div class="panel" id="panel"></div>
@@ -208,16 +249,46 @@
     </div>
     <div id="tb"></div>
     <p class="note" data-i18n="calc.note">Estimates only. Not financial advice.</p>
+  <div class="txt">
+<h2>How many calories you burn in a day</h2>
+<p>This calculator estimates your total daily energy expenditure: the calories your body uses in a day at the activity level you choose. It first finds your resting energy with the Mifflin-St Jeor equation, using age, sex, height and weight. That resting figure is your basal metabolic rate, or BMR. It then multiplies the BMR by an activity factor between 1.2 for a mostly seated day and 1.9 for very heavy training or physical work.</p>
+<h2>An example with the default values</h2>
+<p>Take a 30-year-old man who is 5 ft 10 in (70 inches) tall and weighs 170 lb. Weight converts to about 77.1 kg and height to 177.8 cm. The Mifflin-St Jeor result is 10 x 77.1 + 6.25 x 177.8 - 5 x 30 + 5, which is about 1,737 calories at rest. With the default light activity factor of 1.375, the daily total is about 2,389 calories. The calculator also shows a plan with 500 calories less for gradual loss of about one pound a week, and 500 more for gradual gain.</p>
+<h2>What the activity factor means</h2>
+<p>Most people overestimate how active they are. A desk job with a short walk counts as light. Moderate means training three to five days a week. Very active covers hard training six or seven days a week, or a physical job. If weight is not moving the way the estimate predicts after three or four weeks, adjust the factor or portions rather than trusting one number.</p>
+<p>The 500-calorie offset comes from the rough rule that a pound of body weight is near 3,500 calories. It is a starting point, not a promise. Check the resting figure separately with the <a href="bmr-calculator.html">BMR calculator</a>, plan the macronutrient split with the <a href="macro-calculator.html">macro calculator</a>, and read more in the guide on <a href="blog-how-many-calories-a-day.html">how many calories a day you need</a>. Very low calorie diets should be supervised by a doctor. This is a general estimate, not medical advice.</p>
+<h2>Frequently asked questions</h2>
+<dl class="faq">
+  <dt>Is the calorie estimate the same for men and women?</dt>
+  <dd>The Mifflin-St Jeor equation adds 5 for men and subtracts 161 for women before applying the activity factor. That reflects average differences in resting metabolism. Individual results still vary with body composition, age, hormones and health conditions.</dd>
+  <dt>Why does my watch show a different number?</dt>
+  <dd>Wearables estimate energy from heart rate and motion, and their formulas differ. This calculator uses a published resting equation and a simple activity multiplier. Treat both as rough guides and compare them with your weight trend over several weeks.</dd>
+  <dt>How much weight will a 500-calorie deficit lose?</dt>
+  <dd>A deficit of 500 calories a day is often described as about one pound a week, because a pound of body weight is roughly 3,500 calories. Real loss slows as you get lighter and can be masked by water shifts, so weekly averages matter more than daily readings.</dd>
+  <dt>Should I eat back the calories I exercise?</dt>
+  <dd>The activity factor already includes your usual training, so the total estimate covers it. Adding extra food for every workout can cancel the deficit. If your activity changes a lot from week to week, adjust the activity level instead.</dd>
+</dl>
+</div>
   </main>
   <aside class="side"><h3 id="sh"></h3><div id="side" class="sidelist"></div></aside>
 </div><div class="srcbox">
       <h2 data-i18n="src.h2">Method</h2>
       <p data-i18n="src.method.calorie">Estimates resting energy with the Mifflin-St Jeor equation, then multiplies it by the activity factor you choose.</p>
+      <h3>Formula</h3>
+      <p>Mifflin-St Jeor resting energy (BMR) = 10 × kg + 6.25 × cm − 5 × age + 5 (men) or − 161 (women). Daily calories = BMR × activity factor (1.2 to 1.9).</p>
+      <h3>Assumptions</h3>
+      <ul>
+        <li>Adult Mifflin-St Jeor equation; not for children, pregnancy or people with very high muscle mass.</li>
+        <li>The activity factor is an estimate from your usual weekly activity.</li>
+        <li>The 500-calorie offset uses the rough 3,500-calorie-per-pound rule and is not a promise.</li>
+      </ul>
+      <h3>Worked example</h3>
+      <p>Man, age 30, 70 in (177.8 cm), 170 lb (77.11 kg): BMR = 10 × 77.11 + 6.25 × 177.8 − 5 × 30 + 5 ≈ 1,737 calories. At light activity (1.375), maintain ≈ 1,737 × 1.375 ≈ 2,389 calories a day.</p>
       <h3 data-i18n="src.sources">Sources</h3>
       <ul>
         <li><a href="https://doi.org/10.1093/ajcn/51.2.241" rel="noopener">Mifflin et al. — A new predictive equation for resting energy expenditure in healthy individuals (Am J Clin Nutr, 1990)</a></li>
       </ul>
-      <p class="srcmeta"><span data-i18n="src.reviewed">Last reviewed:</span> <time datetime="2026-12-06">2026-12-06</time></p>
+      <p class="srcmeta"><span data-i18n="src.reviewed">Last reviewed:</span> <time datetime="2026-12-26">2026-12-26</time></p>
     </div>
 </div>
 <footer>
@@ -230,13 +301,14 @@
     <a href="contact.html" data-i18n="footer.contact">Contact</a>
     <a href="about.html" data-i18n="footer.about">About</a>
     <a href="privacy.html" data-i18n="footer.privacy">Privacy Policy</a>
+    <a href="cookies.html" data-i18n="footer.cookies">Cookie Policy</a>
     <a href="terms.html" data-i18n="footer.terms">Terms of Use</a>
     <a href="sitemap.html" data-i18n="footer.sitemap">Sitemap</a>
   </div>
   <div class="fmeta" data-i18n="footer.copyright">&copy; 2026 CalculatorPro. Estimates only &mdash; not financial advice.</div>
 </footer>
 <script src="i18n.js?v=e292030092" defer></script>
-<script src="calc-engine.js?v=2cf3ac6608" defer></script>
+<script src="calc-engine.js?v=a83e1eb62b" defer></script>
 
 </body>
 </html>

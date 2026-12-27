@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+<script src="/gfc-consent.js"></script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5ZXCK26G"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -11,13 +12,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Retirement Calculator | CalculatorPro</title>
 <meta name="description" content="Project your savings at retirement and a rough income from them.">
+<meta name="google-adsense-account" content="ca-pub-5783852883880667">
     <link rel="canonical" id="canonical" href="https://calculatorpro.blog/retirement-calculator.html">
     <link rel="alternate" hreflang="en" href="https://calculatorpro.blog/retirement-calculator.html">
-    <link rel="alternate" hreflang="es" href="https://calculatorpro.blog/es/retirement-calculator.html">
-    <link rel="alternate" hreflang="fr" href="https://calculatorpro.blog/fr/retirement-calculator.html">
-    <link rel="alternate" hreflang="de" href="https://calculatorpro.blog/de/retirement-calculator.html">
-    <link rel="alternate" hreflang="pt" href="https://calculatorpro.blog/pt/retirement-calculator.html">
-    <link rel="alternate" hreflang="ar" href="https://calculatorpro.blog/ar/retirement-calculator.html">
     <link rel="alternate" hreflang="x-default" href="https://calculatorpro.blog/retirement-calculator.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="CalculatorPro">
@@ -30,9 +27,9 @@
     <meta name="twitter:description" content="Project your savings at retirement and a rough income from them.">
     <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23003366'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='%2366cc33' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
-    <link rel="stylesheet" href="style.css?v=8711238ae9">
+    <link rel="stylesheet" href="style.css?v=5ebfc7a343">
 
-    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:f485ba6083,calc-es:50e4531479,fr:19ff6bb28b,calc-fr:225d9d17bf,de:4c9de6785e,calc-de:f1d6da8326,pt:ca95d0d979,calc-pt:9400c2c8b2,ar:04062d6e9e,calc-ar:1cde6eace0"></script>
+    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:948d451fbf,calc-es:89770838c8,fr:6855f5f5df,calc-fr:49456113d4,de:9f21505658,calc-de:8882292629,pt:93252d4415,calc-pt:d0d1a39eee,ar:9777c1cad3,calc-ar:3030e17a2b"></script>
     <script id="ld" type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -47,7 +44,12 @@
       "isPartOf": {
         "@id": "https://calculatorpro.blog/#website"
       },
-      "dateModified": "2026-12-06"
+      "dateModified": "2026-12-26",
+      "author": {
+        "@type": "Person",
+        "name": "Kent Williams",
+        "url": "https://calculatorpro.blog/about.html"
+      }
     },
     {
       "@type": "BreadcrumbList",
@@ -86,6 +88,44 @@
         "price": "0",
         "priceCurrency": "USD"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://calculatorpro.blog/retirement-calculator.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What withdrawal rate should I use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Four percent is a common starting point from historical research, but it is not a guarantee. A lower rate is safer for a long retirement, and your mix of investments and spending pattern also matter."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the calculator account for inflation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The balance and income are shown in nominal terms. To see today's purchasing power, subtract expected inflation from the annual return you enter."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much should I save each month?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "There is no single figure that fits everyone. Aim to save a meaningful share of income, capture any employer match, and check the projection every year or two against your actual progress."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Social Security included in the income estimate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The tool covers only your own savings. Add any pension, Social Security or other income separately when you estimate the total you will have to live on."
+          }
+        }
+      ]
     }
   ]
 }
@@ -198,6 +238,7 @@
   <main id="app" data-calc-key="retirement">
     <h1 id="ttl" data-calc="Retirement Calculator">Retirement Calculator</h1>
     <p id="desc" data-calc="Project your savings at retirement and a rough income from them.">Project your savings at retirement and a rough income from them.</p>
+    <p class="byline"><span data-i18n="blog.by">By</span> <a href="about.html" rel="author">Kent Williams</a></p>
     <div class="banner" data-i18n="calc.banner">Modify the values and click Calculate</div>
     <div class="calc">
       <div class="panel" id="panel"></div>
@@ -208,16 +249,47 @@
     </div>
     <div id="tb"></div>
     <p class="note" data-i18n="calc.note">Estimates only. Not financial advice.</p>
+  <div class="txt">
+<h2>Projecting retirement savings</h2>
+<p>This tool gives a rough picture of your nest egg at retirement. Enter your current age, the age you plan to stop working, what you have saved, what you add each month, an expected annual return and a withdrawal rate. It compounds your current savings and monthly contributions until retirement, then estimates the yearly income your balance could support.</p>
+<h2>An example</h2>
+<p>A 35-year-old with $50,000 saved, adding $800 a month and earning 6.5% a year until age 65 has 30 years of growth. The projected balance is roughly $1.23 million. At a 4% withdrawal rate, that supports about $49,000 a year, or a little over $4,100 a month, before taxes. The tool also splits the total into the money you contributed and the growth you earned.</p>
+<h2>Assumptions that change everything</h2>
+<p>The return is a guess, not a promise. Real markets fall as well as rise, and a bad decade near the end of your career hurts more than a bad decade early on. The estimate also ignores inflation, taxes, fees and Social Security, so the income figure is in today's dollars only if you pick a return that is already after inflation.</p>
+<p>Try a lower return and a higher return to see the range of outcomes, then compare balances in the <a href="investment-calculator.html">investment calculator</a> and see what rising prices do in the <a href="inflation-calculator.html">inflation calculator</a>. Our guide <a href="blog-compound-interest-explained.html">how compound interest works</a> explains why starting early matters more than the amount you start with. This is an educational estimate, not financial advice.</p>
+<h2>Frequently asked questions</h2>
+<dl class="faq">
+  <dt>What withdrawal rate should I use?</dt>
+  <dd>Four percent is a common starting point from historical research, but it is not a guarantee. A lower rate is safer for a long retirement, and your mix of investments and spending pattern also matter.</dd>
+  <dt>Does the calculator account for inflation?</dt>
+  <dd>No. The balance and income are shown in nominal terms. To see today's purchasing power, subtract expected inflation from the annual return you enter.</dd>
+  <dt>How much should I save each month?</dt>
+  <dd>There is no single figure that fits everyone. Aim to save a meaningful share of income, capture any employer match, and check the projection every year or two against your actual progress.</dd>
+  <dt>Is Social Security included in the income estimate?</dt>
+  <dd>No. The tool covers only your own savings. Add any pension, Social Security or other income separately when you estimate the total you will have to live on.</dd>
+</dl>
+</div>
   </main>
   <aside class="side"><h3 id="sh"></h3><div id="side" class="sidelist"></div></aside>
 </div><div class="srcbox">
       <h2 data-i18n="src.h2">Method</h2>
       <p data-i18n="src.method.growth">Applies the monthly equivalent of the annual return you enter and adds contributions each month; fees and taxes are not modelled.</p>
+      <h3>Formula</h3>
+      <p>Balance = current savings × (1 + i)^n + monthly contribution × ((1 + i)^n − 1) ÷ i, where i = annual return ÷ 12 and n = months until retirement. Income per year = balance × withdrawal rate; income per month = income per year ÷ 12.</p>
+      <h3>Assumptions</h3>
+      <ul>
+        <li>The return is constant; real markets rise and fall.</li>
+        <li>Ignores inflation, taxes, fees and Social Security.</li>
+        <li>Contributions are made monthly at the end of each month.</li>
+      </ul>
+      <h3>Worked example</h3>
+      <p>Age 35 retiring at 65 (360 months), $50,000 saved, $800 a month, 6.5% return: savings at retirement ≈ $1,234,532. At a 4% withdrawal rate, income ≈ $49,381 a year (≈ $4,115 a month) before taxes.</p>
       <h3 data-i18n="src.sources">Sources</h3>
       <ul>
         <li><a href="https://www.irs.gov/retirement-plans" rel="noopener">Internal Revenue Service — Retirement plans</a></li>
+        <li><a href="https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator" rel="noopener">U.S. Securities and Exchange Commission, Investor.gov — Compound Interest Calculator</a></li>
       </ul>
-      <p class="srcmeta"><span data-i18n="src.reviewed">Last reviewed:</span> <time datetime="2026-12-06">2026-12-06</time></p>
+      <p class="srcmeta"><span data-i18n="src.reviewed">Last reviewed:</span> <time datetime="2026-12-26">2026-12-26</time></p>
     </div>
 </div>
 <footer>
@@ -230,13 +302,14 @@
     <a href="contact.html" data-i18n="footer.contact">Contact</a>
     <a href="about.html" data-i18n="footer.about">About</a>
     <a href="privacy.html" data-i18n="footer.privacy">Privacy Policy</a>
+    <a href="cookies.html" data-i18n="footer.cookies">Cookie Policy</a>
     <a href="terms.html" data-i18n="footer.terms">Terms of Use</a>
     <a href="sitemap.html" data-i18n="footer.sitemap">Sitemap</a>
   </div>
   <div class="fmeta" data-i18n="footer.copyright">&copy; 2026 CalculatorPro. Estimates only &mdash; not financial advice.</div>
 </footer>
 <script src="i18n.js?v=e292030092" defer></script>
-<script src="calc-engine.js?v=2cf3ac6608" defer></script>
+<script src="calc-engine.js?v=a83e1eb62b" defer></script>
 
 </body>
 </html>

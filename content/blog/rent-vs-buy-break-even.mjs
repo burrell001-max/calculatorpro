@@ -4,7 +4,7 @@ export default {
   desc: "Break-even is the year owning beats renting. See which costs move it and how to estimate your own crossover point.",
   date: "2026-11-25",
   dateLabel: "November 25, 2026",
-  author: "CalculatorPro Editorial Team",
+  author: "Kent Williams",
   section: "Mortgage guides",
   body: `<p>Buying a home is often described as the obvious long-term win, but the honest answer depends on how long you stay. The break-even year is the point where the total cost of owning the home drops below the total cost of renting a similar one. Before that year, renting can leave you ahead. After it, owning usually pulls away. The catch is that the break-even year is not fixed: it moves with your down payment, your interest rate, local taxes, how fast rents rise, and how long you plan to stay put.</p>
 
@@ -31,6 +31,13 @@ export default {
 
 <h3>What moves the break-even year</h3>
 <p>A bigger down payment lowers the monthly payment but ties up cash that could be invested. A lower interest rate shortens the crossover. Faster home appreciation and faster rent growth both favor buying. A short planned stay does the opposite, because closing costs and selling costs are spread over fewer years.</p>
+<p>It helps to test the sensitivity of the result rather than trust a single number. If a half-point higher mortgage rate, or home prices that grow one or two percentage points a year more slowly, pushes the break-even past the years you plan to stay, the decision is fragile. In that case the honest answer is that buying is not clearly better on money alone, and flexibility or stability may be the stronger reason to choose it.</p>
+
+<h3>The price-to-rent shortcut</h3>
+<p>Before running a full comparison, a quick check can flag an obviously lopsided market. Divide the home price by one year of rent for a similar place. A result around 15 or below has historically favored buying in many markets; a result above 20 or 25 suggests that owning is expensive relative to renting and the break-even will be long. The ratio is a rough screen, not a decision rule, because it ignores rates, taxes and how long you stay, but it is a fast way to see whether a market is priced for patience.</p>
+
+<h3>What renting and investing the difference looks like</h3>
+<p>Suppose the costs above are close each month, so the renter invests the 80,000 dollar down payment instead and adds the difference between the two monthly costs whenever owning would have been more expensive. Over ten years, the renter's portfolio and the buyer's equity move in different directions: equity grows slowly at first because early mortgage payments are mostly interest, while the portfolio grows at whatever return the market gives. This is why the break-even year is often later than people expect, and why the <a href="blog-compound-interest-explained.html">compound interest guide</a> is useful reading before you assume one side wins easily.</p>
 
 <h2>How to use your own numbers</h2>
 <p>Start with a realistic rent for the kind of home you would actually buy, not the cheapest apartment in town. Then run both scenarios through the <a href="rent-vs-buy-calculator.html">rent vs. buy calculator</a>, which lets you set appreciation, rent growth, maintenance and the return you expect on invested cash. Pair the result with the <a href="home-affordability-calculator.html">home affordability calculator</a> to confirm the purchase price fits your income, and read the <a href="blog-closing-costs-explained.html">closing costs guide</a> so the upfront number is not a surprise.</p>

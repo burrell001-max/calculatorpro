@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+<script src="/gfc-consent.js"></script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5ZXCK26G"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -11,13 +12,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Loan Calculator | CalculatorPro</title>
 <meta name="description" content="Estimate the monthly payment, total cost and interest for a fixed-rate loan.">
+<meta name="google-adsense-account" content="ca-pub-5783852883880667">
     <link rel="canonical" id="canonical" href="https://calculatorpro.blog/loan-calculator.html">
     <link rel="alternate" hreflang="en" href="https://calculatorpro.blog/loan-calculator.html">
-    <link rel="alternate" hreflang="es" href="https://calculatorpro.blog/es/loan-calculator.html">
-    <link rel="alternate" hreflang="fr" href="https://calculatorpro.blog/fr/loan-calculator.html">
     <link rel="alternate" hreflang="de" href="https://calculatorpro.blog/de/loan-calculator.html">
-    <link rel="alternate" hreflang="pt" href="https://calculatorpro.blog/pt/loan-calculator.html">
-    <link rel="alternate" hreflang="ar" href="https://calculatorpro.blog/ar/loan-calculator.html">
     <link rel="alternate" hreflang="x-default" href="https://calculatorpro.blog/loan-calculator.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="CalculatorPro">
@@ -30,9 +28,9 @@
     <meta name="twitter:description" content="Estimate the monthly payment, total cost and interest for a fixed-rate loan.">
     <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23003366'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='%2366cc33' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
-    <link rel="stylesheet" href="style.css?v=8711238ae9">
+    <link rel="stylesheet" href="style.css?v=5ebfc7a343">
 
-    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:f485ba6083,calc-es:50e4531479,fr:19ff6bb28b,calc-fr:225d9d17bf,de:4c9de6785e,calc-de:f1d6da8326,pt:ca95d0d979,calc-pt:9400c2c8b2,ar:04062d6e9e,calc-ar:1cde6eace0"></script>
+    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:948d451fbf,calc-es:89770838c8,fr:6855f5f5df,calc-fr:49456113d4,de:9f21505658,calc-de:8882292629,pt:93252d4415,calc-pt:d0d1a39eee,ar:9777c1cad3,calc-ar:3030e17a2b"></script>
     <script id="ld" type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -47,7 +45,12 @@
       "isPartOf": {
         "@id": "https://calculatorpro.blog/#website"
       },
-      "dateModified": "2026-12-06"
+      "dateModified": "2026-12-26",
+      "author": {
+        "@type": "Person",
+        "name": "Kent Williams",
+        "url": "https://calculatorpro.blog/about.html"
+      }
     },
     {
       "@type": "BreadcrumbList",
@@ -86,6 +89,44 @@
         "price": "0",
         "priceCurrency": "USD"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://calculatorpro.blog/loan-calculator.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Does the loan calculator include fees or insurance?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It returns principal and interest only. Origination fees, insurance products and late charges change the real cost, so ask your lender for the annual percentage rate, which folds fees into one number."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What happens if I choose a shorter term?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The monthly payment goes up because the same balance is spread over fewer months. Total interest falls, often by a lot, because you borrow the money for less time."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use it for a personal loan or a student loan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, for any fixed-rate loan repaid in equal monthly installments. For a mortgage with taxes and insurance, use the main mortgage calculator, and for a car, the auto loan calculator has sales tax fields."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is the payment different from what my bank quoted?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Small differences come from rounding, the exact day your payment is due, and any fees financed into the loan. Treat the result as an estimate and compare it with the lender's truth-in-lending disclosure."
+          }
+        }
+      ]
     }
   ]
 }
@@ -198,6 +239,7 @@
   <main id="app" data-calc-key="loan">
     <h1 id="ttl" data-calc="Loan Calculator">Loan Calculator</h1>
     <p id="desc" data-calc="Estimate the monthly payment, total cost and interest for a fixed-rate loan.">Estimate the monthly payment, total cost and interest for a fixed-rate loan.</p>
+    <p class="byline"><span data-i18n="blog.by">By</span> <a href="about.html" rel="author">Kent Williams</a></p>
     <div class="banner" data-i18n="calc.banner">Modify the values and click Calculate</div>
     <div class="calc">
       <div class="panel" id="panel"></div>
@@ -208,12 +250,46 @@
     </div>
     <div id="tb"></div>
     <p class="note" data-i18n="calc.note">Estimates only. Not financial advice.</p>
+  <div class="txt">
+<h2>How the loan calculator works</h2>
+<p>This tool estimates the monthly payment on a fixed-rate loan. Enter the amount you borrow, the yearly interest rate and the term in years. It uses the standard amortizing payment formula: the monthly rate is the yearly rate divided by twelve, and the payment equals the amount times the monthly rate divided by one minus the rate compounded over the number of payments.</p>
+<h2>An example</h2>
+<p>Borrow $20,000 at 6.5% for 5 years. The monthly rate is about 0.54%, the term is 60 payments, and the estimated payment is roughly $391. Across the term you would pay back about $23,480, so roughly $3,480 of that is interest. Change the term to 3 years and the payment rises, while the total interest falls.</p>
+<h2>What to keep in mind</h2>
+<p>The result covers principal and interest only. Fees, insurance and late charges are not included. A fixed rate keeps the payment the same every month, which makes budgeting simple. Use the <a href="amortization-calculator.html">amortization calculator</a> to see how each payment splits between interest and principal, and the <a href="payment-calculator.html">payment calculator</a> to do the reverse: start from a payment and see how long it takes to clear a balance. For background on how loans are structured, read <a href="blog-how-mortgages-work.html">how mortgages work</a>. Rates change over time, so compare the result with a real quote before you commit. Figures are estimates only and not a loan offer.</p>
+<h2>Frequently asked questions</h2>
+<dl class="faq">
+  <dt>Does the loan calculator include fees or insurance?</dt>
+  <dd>No. It returns principal and interest only. Origination fees, insurance products and late charges change the real cost, so ask your lender for the annual percentage rate, which folds fees into one number.</dd>
+  <dt>What happens if I choose a shorter term?</dt>
+  <dd>The monthly payment goes up because the same balance is spread over fewer months. Total interest falls, often by a lot, because you borrow the money for less time.</dd>
+  <dt>Can I use it for a personal loan or a student loan?</dt>
+  <dd>Yes, for any fixed-rate loan repaid in equal monthly installments. For a mortgage with taxes and insurance, use the main mortgage calculator, and for a car, the auto loan calculator has sales tax fields.</dd>
+  <dt>Why is the payment different from what my bank quoted?</dt>
+  <dd>Small differences come from rounding, the exact day your payment is due, and any fees financed into the loan. Treat the result as an estimate and compare it with the lender's truth-in-lending disclosure.</dd>
+</dl>
+</div>
   </main>
   <aside class="side"><h3 id="sh"></h3><div id="side" class="sidelist"></div></aside>
 </div><div class="srcbox">
       <h2 data-i18n="src.h2">Method</h2>
       <p data-i18n="src.method.amort">Uses the standard fixed-rate amortization formula: payment = principal × monthly rate ÷ (1 − (1 + monthly rate)^−payments).</p>
-      <p class="srcmeta"><span data-i18n="src.reviewed">Last reviewed:</span> <time datetime="2026-12-06">2026-12-06</time></p>
+      <h3>Formula</h3>
+      <p>Payment = P × r ÷ (1 − (1 + r)^−n), where P is the loan amount, r is the annual interest rate ÷ 12 and n is the term in months. Total paid = payment × n; total interest = total paid − P.</p>
+      <h3>Assumptions</h3>
+      <ul>
+        <li>Fixed interest rate for the whole term.</li>
+        <li>Equal monthly payments; fees, insurance and late charges are not included.</li>
+        <li>No extra payments or changes to the rate.</li>
+      </ul>
+      <h3>Worked example</h3>
+      <p>Borrow $20,000 at 6.5% for 5 years (60 payments). r = 0.065 ÷ 12 = 0.0054167. Payment = 20,000 × 0.0054167 ÷ (1 − 1.0054167^−60) ≈ $391.32. Total paid ≈ $23,479.38; total interest ≈ $3,479.38.</p>
+      <h3 data-i18n="src.sources">Sources</h3>
+      <ul>
+        <li><a href="https://www.consumerfinance.gov/ask-cfpb/what-is-amortization-and-how-does-it-affect-my-loan-en-1943/" rel="noopener">Consumer Financial Protection Bureau — How does paying down a mortgage work?</a></li>
+        <li><a href="https://www.consumerfinance.gov/ask-cfpb/how-do-mortgage-lenders-calculate-monthly-payments-en-1965/" rel="noopener">Consumer Financial Protection Bureau — How do mortgage lenders calculate monthly payments?</a></li>
+      </ul>
+      <p class="srcmeta"><span data-i18n="src.reviewed">Last reviewed:</span> <time datetime="2026-12-26">2026-12-26</time></p>
     </div>
 </div>
 <footer>
@@ -226,13 +302,14 @@
     <a href="contact.html" data-i18n="footer.contact">Contact</a>
     <a href="about.html" data-i18n="footer.about">About</a>
     <a href="privacy.html" data-i18n="footer.privacy">Privacy Policy</a>
+    <a href="cookies.html" data-i18n="footer.cookies">Cookie Policy</a>
     <a href="terms.html" data-i18n="footer.terms">Terms of Use</a>
     <a href="sitemap.html" data-i18n="footer.sitemap">Sitemap</a>
   </div>
   <div class="fmeta" data-i18n="footer.copyright">&copy; 2026 CalculatorPro. Estimates only &mdash; not financial advice.</div>
 </footer>
 <script src="i18n.js?v=e292030092" defer></script>
-<script src="calc-engine.js?v=2cf3ac6608" defer></script>
+<script src="calc-engine.js?v=a83e1eb62b" defer></script>
 
 </body>
 </html>

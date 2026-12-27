@@ -1,6 +1,24 @@
 window.I18N = {
   "lang": "fr",
   "ui": {
+    "footer.cookies": "Politique de cookies",
+    "h1.cookies": "Politique de cookies",
+    "about.h2Author": "Qui écrit CalculatorPro",
+    "about.pAuthor": "CalculatorPro est écrit et maintenu par Kent Williams. Les calculateurs et les guides donnent uniquement des informations générales et des estimations. Ils ne constituent pas un conseil financier, fiscal ou médical, et aucune qualification professionnelle n'est revendiquée.",
+    "cookies.updated": "Dernière mise à jour : 26 décembre 2026",
+    "cookies.lead": "Cette Politique de cookies explique comment CalculatorPro utilise les cookies et un stockage similaire, quels tiers déposent des cookies sur nos pages et comment vous pouvez les contrôler.",
+    "cookies.h2What": "Qu'est-ce qu'un cookie ?",
+    "cookies.pWhat": "Les cookies sont de petits fichiers texte qu'un site web enregistre dans votre navigateur. Ils peuvent mémoriser des réglages ou aider à mesurer et personnaliser la publicité. Certains sont déposés par le site, d'autres par des tiers comme Google.",
+    "cookies.h2Own": "Cookies et stockage que nous utilisons",
+    "cookies.pOwn": "CalculatorPro ne dépose aucun cookie propriétaire. Les calculateurs fonctionnent dans votre navigateur et les nombres que vous saisissez ne nous sont jamais envoyés. Votre choix de consentement est enregistré dans le stockage local de votre navigateur, pas dans un cookie, pour que la bannière ne redemande pas à chaque page.",
+    "cookies.h2Third": "Cookies de tiers",
+    "cookies.pThird": "Google AdSense et Google Tag Manager sont chargés sur nos pages. Google et ses partenaires peuvent déposer des cookies comme __gads, __gpi et IDE pour afficher des annonces, limiter les annonces répétées et mesurer la publicité. GoatCounter, notre compteur de pages vues, ne dépose aucun cookie.",
+    "cookies.h2Consent": "Consentement des visiteurs de l'EEE et du Royaume-Uni",
+    "cookies.pConsent": "Les visiteurs de l'Espace économique européen (EEE) et du Royaume-Uni voient une bannière de consentement avant l'utilisation des cookies publicitaires. Vous pouvez accepter ou refuser les cookies non essentiels, et votre choix est appliqué via Google Consent Mode v2. Dans l'EEE, au Royaume-Uni et en Suisse, le message de consentement de Google peut aussi vous demander vos choix. Vous pouvez modifier ou retirer votre consentement à tout moment en effaçant les données de ce site dans votre navigateur ou avec les réglages de confidentialité du message de Google.",
+    "cookies.h2Manage": "Comment gérer les cookies",
+    "cookies.pManage": "Vous pouvez bloquer ou supprimer les cookies dans les réglages de votre navigateur. Bloquer les cookies n'empêche pas les calculateurs de fonctionner. Pour refuser la publicité personnalisée, utilisez Google Ads Settings sur adssettings.google.com, aboutads.info ou youronlinechoices.eu.",
+    "cookies.h2More": "Plus d'informations",
+    "cookies.pMore": "Lisez notre Politique de confidentialité pour la description complète des données que nous traitons, ou contactez-nous pour toute question.",
     "src.h2": "Méthode",
     "src.sources": "Sources",
     "src.reviewed": "Dernière révision :",
@@ -328,18 +346,18 @@ window.I18N = {
     "privacy.h2Rights": "Vos droits",
     "privacy.h2Third": "Tiers",
     "privacy.linkContact": "Page de contact",
-    "privacy.pAds": "CalculatorPro n'affiche aujourd'hui aucune publicité et ne charge aucun script publicitaire. C'est aussi pourquoi vous ne voyez pas de bandeau cookies : il n'y a rien de non essentiel à accepter. Si une régie publicitaire comme Google AdSense est ajoutée plus tard, Google et ses partenaires pourront utiliser des cookies pour diffuser des annonces fondées sur des visites antérieures de ce site et d'autres sites, vous pourrez refuser la publicité personnalisée dans les paramètres des annonces de Google ou sur aboutads.info et youronlinechoices.eu, cette page sera mise à jour avant la mise en service du changement et, lorsque la loi l'exige, notamment dans l'EEE, au Royaume-Uni et en Suisse, un message de consentement vous demandera votre choix avant tout cookie non essentiel.",
-    "privacy.pAnalytics": "Les visites sont comptées avec GoatCounter, un service de mesure d'audience léger et sans cookies. Il ne dépose aucun cookie ni identifiant permettant de vous suivre sur d'autres sites, et ne conserve aucune donnée personnelle : votre adresse IP et les informations du navigateur ne servent qu'en mémoire et ne sont jamais enregistrées, et rien de ce que vous saisissez dans une calculatrice n'est transmis. Seuls des totaux anonymes par jour sont conservés : pages ouvertes, nombre de fois qu'un résultat d'IMC a été calculé, site d'origine, nom du navigateur, largeur d'écran et pays. Aucun bandeau de consentement n'est donc nécessaire, et bloquer ce compteur ne gêne aucune calculatrice.",
+    "privacy.pAds": "CalculatorPro est gratuit et financé par des annonces diffusées par Google AdSense (ID d'éditeur ca-pub-5783852883880667), et des annonces apparaissent maintenant sur les pages. Des prestataires tiers, dont Google, utilisent des cookies pour diffuser des annonces en fonction de vos visites antérieures sur ce site ou sur d'autres sites. L'utilisation des cookies publicitaires par Google permet à Google et à ses partenaires de vous diffuser des annonces en fonction de votre visite sur ce site et/ou sur d'autres sites Internet. Dans l'Espace économique européen, au Royaume-Uni et en Suisse, un message de consentement certifié par Google, fourni par Google Privacy & messaging (Funding Choices), demande votre consentement avant l'utilisation de cookies publicitaires. Le stockage publicitaire et analytique est refusé par défaut dans ces régions selon Google Consent Mode v2, et vous pouvez modifier ou retirer votre choix à tout moment via le contrôle des paramètres de confidentialité de ce message. Vous pouvez désactiver la publicité personnalisée dans les Paramètres des annonces Google (https://adssettings.google.com), sur www.aboutads.info ou sur www.youronlinechoices.eu, et lire comment Google utilise les données des sites qui utilisent ses services à l'adresse https://policies.google.com/technologies/partner-sites. Bloquer les cookies n'empêche pas les calculatrices de fonctionner. Vos saisies sont traitées uniquement dans votre navigateur et ne nous sont jamais envoyées.",
+    "privacy.pAnalytics": "Les visites sont comptées avec GoatCounter, un service de mesure d'audience léger et sans cookies. Il ne dépose aucun cookie ni identifiant permettant de vous suivre sur d'autres sites, et ne conserve aucune donnée personnelle : votre adresse IP et les informations du navigateur ne servent qu'en mémoire et ne sont jamais enregistrées, et rien de ce que vous saisissez dans une calculatrice n'est envoyé. Seuls des totaux quotidiens anonymes sont conservés : pages ouvertes, fréquence des calculs d'IMC, site référent, nom du navigateur, largeur d'écran et pays. GoatCounter n'a pas besoin de choix de consentement propre, et le bloquer n'affecte aucune calculatrice. Google Tag Manager est aussi chargé sur le site et charge les balises Google décrites plus haut ; les cookies publicitaires de Google et de ses partenaires sont couverts par le message de consentement Google.",
     "privacy.pCalc": "Tout ce que vous saisissez dans un calculateur est traité sur votre appareil par JavaScript. Nous ne collectons, ne transmettons ni ne stockons vos chiffres, et il n'y a ni compte ni connexion.",
     "privacy.pChanges": "Nous pouvons mettre à jour cette politique au fil de l'évolution du site et modifierons la date en haut lorsqu'elle change. Les changements importants, comme l'ajout d'un nouveau prestataire publicitaire ou de mesure d'audience, seront décrits ici avant leur entrée en vigueur.",
     "privacy.pChildren": "Le site ne s'adresse pas aux enfants de moins de 13 ans et nous ne collectons pas sciemment leurs données personnelles. Si vous pensez qu'un enfant nous a transmis des données personnelles, contactez-nous et nous les supprimerons.",
     "privacy.pCollect": "Nous ne demandons ni nom, ni adresse e-mail, ni coordonnées bancaires pour utiliser le site. Les pages sont hébergées par GitHub Pages, qui peut conserver des journaux techniques standards (adresse IP, type de navigateur, URL demandée) à des fins de sécurité et de fiabilité. Si vous nous écrivez, nous conservons ce message pour pouvoir répondre.",
     "privacy.pContact": "Les questions concernant cette politique ou une demande relative aux données peuvent être envoyées via la page de contact ou par e-mail à",
-    "privacy.pCookies": "CalculatorPro ne dépose aucun cookie. Le seul script tiers de la page est le compteur de visites GoatCounter décrit plus bas, et il n'en dépose pas non plus : rien ne dépose ni ne lit de cookies pendant votre visite.",
+    "privacy.pCookies": "CalculatorPro ne dépose aucun cookie propre. Les pages chargent Google AdSense et Google Tag Manager. Google et ses partenaires peuvent déposer des cookies tels que __gads, __gpi et IDE pour diffuser des annonces, limiter la répétition des annonces et mesurer la publicité. GoatCounter, le compteur de visites, ne dépose aucun cookie.",
     "privacy.pLocal": "Chaque traduction a sa propre adresse : l'anglais à la racine, puis l'espagnol, le français, l'allemand, le portugais et l'arabe sous /es/, /fr/, /de/, /pt/ et /ar/. La langue choisie fait partie de l'adresse elle-même : le site n'enregistre donc pas votre choix dans votre navigateur et rien concernant votre langue ne vous suit. Vous pouvez en changer à tout moment avec le menu de l'en-tête.",
     "privacy.pRights": "Selon votre lieu de résidence, vous pouvez disposer d'un droit d'accès, de rectification ou d'effacement des données personnelles que nous détenons, d'un droit d'opposition au traitement et d'un droit de retirer votre consentement. Comme nous ne détenons presque rien, la plupart des demandes trouvent une réponse immédiate. Écrivez-nous et nous répondrons dans le délai légal, généralement 30 jours. Vous pouvez aussi saisir votre autorité locale de protection des données.",
-    "privacy.pThird": "Le site est hébergé sur GitHub Pages et les liens vers d'autres sites sont fournis à titre de référence ; leurs pratiques de confidentialité leur appartiennent. Hormis GitHub Pages et le compteur de visites GoatCounter chargé depuis gc.zgo.at, aucun autre service tiers n'est intégré aux pages aujourd'hui.",
-    "privacy.updated": "Dernière mise à jour : 6 décembre 2026",
+    "privacy.pThird": "Le site est hébergé sur GitHub Pages et intègre Google AdSense, Google Tag Manager ainsi que le compteur de visites GoatCounter chargé depuis gc.zgo.at. Les liens vers d'autres sites sont fournis à titre de référence ; leurs pratiques de confidentialité leur appartiennent.",
+    "privacy.updated": "Dernière mise à jour : 26 décembre 2026",
     "rentbuy.a1": "Non. C'est une hypothèse que vous choisissez. Essayez 0 %, 3 % et 5 % pour voir à quel point la réponse en dépend avant de décider.",
     "rentbuy.a2": "Les horizons courts, des prix élevés par rapport au loyer et un coût d'opportunité élevé pour l'apport favorisent la location. L'achat a généralement besoin de plusieurs années pour absorber les frais initiaux.",
     "rentbuy.a3": "Non. L'achat construit du patrimoine lentement au début, car les premières échéances sont surtout des intérêts. Un locataire qui investit la différence peut s'en sortir mieux, d'où l'importance de la comparaison avec l'épargne investie.",
@@ -393,7 +411,7 @@ window.I18N = {
     "terms.linkContact": "Page de contact",
     "terms.linkPrivacy": "Politique de confidentialité",
     "terms.pAccount": "Le site est fourni en l'état, sans garantie d'aucune sorte. Nous nous efforçons de maintenir les calculateurs exacts et disponibles, mais nous ne garantissons pas que les résultats soient exempts d'erreurs ni que le site soit toujours en ligne.",
-    "terms.pAds": "Le site n'affiche aujourd'hui aucune publicité. Si de la publicité est ajoutée sur certaines pages plus tard, les annonceurs n'influenceront ni les résultats des calculateurs, ni les formules, ni le contenu éditorial, et une annonce ne vaudra pas recommandation du produit présenté.",
+    "terms.pAds": "Le site affiche des annonces fournies par Google AdSense. Les annonceurs n'influencent ni les résultats des calculateurs, ni les formules, ni le contenu éditorial, et une annonce ne constitue pas une recommandation de l'annonceur ou de son produit.",
     "terms.pChanges": "Nous pouvons modifier ces conditions ou le site à tout moment. L'utilisation ultérieure vaut acceptation des conditions mises à jour. La date en haut indique la dernière modification.",
     "terms.pContact": "Les questions relatives à ces conditions peuvent être adressées via la page de contact.",
     "terms.pEstimates": "Les calculateurs fournissent des estimations fondées sur les chiffres que vous saisissez. Les résultats peuvent différer de devis, de factures ou de résultats médicaux réels. Rien sur ce site ne constitue un conseil financier, juridique, fiscal ou médical, et aucun résultat n'est une offre de crédit ou d'assurance.",
@@ -462,9 +480,21 @@ window.I18N = {
     "tool.volume": "Calculateur de volume"
   },
   "meta": {
+    "cookies": {
+      "title": "Politique de cookies | CalculatorPro",
+      "desc": "Quels cookies et stockages CalculatorPro et ses partenaires publicitaires utilisent, comment fonctionne le consentement pour les visiteurs de l'EEE et du Royaume-Uni et comment gérer les cookies."
+    },
+    "blog-post:amortization-explained": {
+      "title": "L'amortissement expliqué : comment se répartit chaque mensualité | CalculatorPro",
+      "desc": "L'amortissement explique pourquoi les premières mensualités sont surtout des intérêts. Découvrez la formule en mots, un exemple chiffré et l'effet d'un remboursement anticipé."
+    },
     "blog-post:bmi-explained": {
       "title": "L'IMC expliqué : ce que le chiffre veut dire et ce qu'il ignore | CalculatorPro",
       "desc": "L'indice de masse corporelle est un outil de dépistage rapide, pas un diagnostic. Découvrez comment il se calcule, ce que signifient les catégories et quand le tour de taille ou la masse grasse en disent plus."
+    },
+    "blog-post:compound-interest-explained": {
+      "title": "Comment fonctionnent les intérêts composés (avec exemples) | CalculatorPro",
+      "desc": "Les intérêts composés paient des intérêts sur vos intérêts. Découvrez la formule, la fréquence de capitalisation, la règle de 72 et comment ce mécanisme joue aussi contre l'emprunteur."
     },
     "blog-post:how-many-calories-a-day": {
       "title": "Combien de calories par jour ? Guide pratique de vos besoins | CalculatorPro",
@@ -497,6 +527,10 @@ window.I18N = {
     "blog-post:how-extra-payments-cut-interest": {
       "title": "Comment les remboursements anticipés réduisent les intérêts | CalculatorPro",
       "desc": "Verser un peu plus au capital raccourcit le prêt et réduit les intérêts totaux. Voici le calcul et les cas où cela ne vaut pas la peine."
+    },
+    "blog-post:how-mortgages-work": {
+      "title": "Comment fonctionne un crédit immobilier : guide simple | CalculatorPro",
+      "desc": "Un crédit immobilier transforme l'achat d'un logement en mensualité. Découvrez comment s'articulent capital, intérêts, escrow, assurance et durée, et comment comparer les offres."
     },
     "blog-post:how-much-house-can-you-afford": {
       "title": "Quel prix de logement pouvez-vous financer ? | CalculatorPro",
@@ -560,7 +594,7 @@ window.I18N = {
     },
     "privacy": {
       "title": "Politique de confidentialité | CalculatorPro",
-      "desc": "Comment CalculatorPro traite vos données : les calculs restent dans le navigateur, chaque langue a sa propre adresse, aucun cookie n'est utilisé et les pages vues sont comptées de façon anonyme, sans cookie ni donnée personnelle."
+      "desc": "Comment CalculatorPro traite vos données : les calculs restent dans le navigateur, chaque langue a sa propre adresse, et les cookies de Google AdSense et Google Tag Manager ainsi que la mesure d'audience GoatCounter sont expliqués avec des liens de désactivation."
     },
     "rent-vs-buy": {
       "title": "Calculateur louer ou acheter | CalculatorPro",

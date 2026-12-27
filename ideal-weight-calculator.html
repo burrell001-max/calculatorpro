@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+<script src="/gfc-consent.js"></script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5ZXCK26G"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -11,13 +12,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ideal Weight Calculator | CalculatorPro</title>
 <meta name="description" content="Compare four common formulas for an ideal body weight.">
+<meta name="google-adsense-account" content="ca-pub-5783852883880667">
     <link rel="canonical" id="canonical" href="https://calculatorpro.blog/ideal-weight-calculator.html">
     <link rel="alternate" hreflang="en" href="https://calculatorpro.blog/ideal-weight-calculator.html">
-    <link rel="alternate" hreflang="es" href="https://calculatorpro.blog/es/ideal-weight-calculator.html">
-    <link rel="alternate" hreflang="fr" href="https://calculatorpro.blog/fr/ideal-weight-calculator.html">
     <link rel="alternate" hreflang="de" href="https://calculatorpro.blog/de/ideal-weight-calculator.html">
-    <link rel="alternate" hreflang="pt" href="https://calculatorpro.blog/pt/ideal-weight-calculator.html">
-    <link rel="alternate" hreflang="ar" href="https://calculatorpro.blog/ar/ideal-weight-calculator.html">
     <link rel="alternate" hreflang="x-default" href="https://calculatorpro.blog/ideal-weight-calculator.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="CalculatorPro">
@@ -30,9 +28,9 @@
     <meta name="twitter:description" content="Compare four common formulas for an ideal body weight.">
     <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23003366'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='%2366cc33' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
-    <link rel="stylesheet" href="style.css?v=8711238ae9">
+    <link rel="stylesheet" href="style.css?v=5ebfc7a343">
 
-    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:f485ba6083,calc-es:50e4531479,fr:19ff6bb28b,calc-fr:225d9d17bf,de:4c9de6785e,calc-de:f1d6da8326,pt:ca95d0d979,calc-pt:9400c2c8b2,ar:04062d6e9e,calc-ar:1cde6eace0"></script>
+    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:948d451fbf,calc-es:89770838c8,fr:6855f5f5df,calc-fr:49456113d4,de:9f21505658,calc-de:8882292629,pt:93252d4415,calc-pt:d0d1a39eee,ar:9777c1cad3,calc-ar:3030e17a2b"></script>
     <script id="ld" type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -47,7 +45,12 @@
       "isPartOf": {
         "@id": "https://calculatorpro.blog/#website"
       },
-      "dateModified": "2026-12-06"
+      "dateModified": "2026-12-26",
+      "author": {
+        "@type": "Person",
+        "name": "Kent Williams",
+        "url": "https://calculatorpro.blog/about.html"
+      }
     },
     {
       "@type": "BreadcrumbList",
@@ -86,6 +89,44 @@
         "price": "0",
         "priceCurrency": "USD"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://calculatorpro.blog/ideal-weight-calculator.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why do the four formulas disagree?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Each was built from different datasets and clinical goals. Devine and Hamwi came from drug dosing, Robinson adjusted that work, and Miller used a different population. The differences are small, usually a few pounds, which is why the page shows all four."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do these formulas work for children?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. These equations are for adults and assume a height of at least 5 feet. Children and teenagers are assessed with growth charts that track height, weight and age together. Ask a pediatrician for the right chart."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if I am taller than average?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The formulas add a fixed number of pounds per inch above 5 feet, so they still give a result for tall adults. However, tall people vary a lot in frame and lean mass. Treat the output as a rough clinical reference, not a personal target."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is ideal weight the same as a healthy weight?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Ideal weight formulas give a single reference number for dosing or planning. Healthy weight is a range shaped by muscle, bone, age and health. BMI and body fat estimates, plus a doctor's view, tell you more than any single formula."
+          }
+        }
+      ]
     }
   ]
 }
@@ -198,6 +239,7 @@
   <main id="app" data-calc-key="idealweight">
     <h1 id="ttl" data-calc="Ideal Weight Calculator">Ideal Weight Calculator</h1>
     <p id="desc" data-calc="Compare four common formulas for an ideal body weight.">Compare four common formulas for an ideal body weight.</p>
+    <p class="byline"><span data-i18n="blog.by">By</span> <a href="about.html" rel="author">Kent Williams</a></p>
     <div class="banner" data-i18n="calc.banner">Modify the values and click Calculate</div>
     <div class="calc">
       <div class="panel" id="panel"></div>
@@ -208,12 +250,46 @@
     </div>
     <div id="tb"></div>
     <p class="note" data-i18n="calc.note">Estimates only. Not financial advice.</p>
+  <div class="txt">
+<h2>Four formulas, one range</h2>
+<p>There is no single ideal body weight. Researchers have proposed several formulas over the last century, each based on height and sex. This calculator shows four of them side by side: Devine, Robinson, Miller and Hamwi. All four assume a height of 5 feet or more, add a set amount for each inch above 5 feet, and give different baselines for men and women. Seeing them together is more useful than trusting one.</p>
+<h2>An example at 5 ft 8 in</h2>
+<p>For a man 68 inches tall, that is 8 inches above 5 feet. The formulas give kilograms: Devine is 50 + 2.3 x 8 = 68.4 kg, Robinson is 52 + 1.9 x 8 = 67.2 kg, Miller is 56.2 + 1.41 x 8 = 67.5 kg, and Hamwi is 48 + 2.7 x 8 = 69.6 kg. The calculator converts each result to pounds, so the page shows about 148 to 153 lb, a spread of roughly five pounds. For a woman of the same height the baselines are lower and the results fall around 138 to 141 lb.</p>
+<h2>How to read the result</h2>
+<p>These formulas were designed for clinical dosing, such as adjusting drug doses or planning ventilation, not for setting a personal goal. A healthy body weight depends on frame, muscle, age and overall health. Use the number as one reference point, not a target to chase. The <a href="bmi.html">BMI calculator</a> gives a healthy weight range for your height, and the <a href="body-fat-calculator.html">body fat calculator</a> adds body composition.</p>
+<p>People with a larger or smaller frame can be healthy outside the formula result. Talk with a doctor before starting a major weight change. The <a href="blog-bmi-explained.html">BMI guide</a> explains why one number never tells the whole story. This page gives estimates only, not medical advice.</p>
+<h2>Frequently asked questions</h2>
+<dl class="faq">
+  <dt>Why do the four formulas disagree?</dt>
+  <dd>Each was built from different datasets and clinical goals. Devine and Hamwi came from drug dosing, Robinson adjusted that work, and Miller used a different population. The differences are small, usually a few pounds, which is why the page shows all four.</dd>
+  <dt>Do these formulas work for children?</dt>
+  <dd>No. These equations are for adults and assume a height of at least 5 feet. Children and teenagers are assessed with growth charts that track height, weight and age together. Ask a pediatrician for the right chart.</dd>
+  <dt>What if I am taller than average?</dt>
+  <dd>The formulas add a fixed number of pounds per inch above 5 feet, so they still give a result for tall adults. However, tall people vary a lot in frame and lean mass. Treat the output as a rough clinical reference, not a personal target.</dd>
+  <dt>Is ideal weight the same as a healthy weight?</dt>
+  <dd>No. Ideal weight formulas give a single reference number for dosing or planning. Healthy weight is a range shaped by muscle, bone, age and health. BMI and body fat estimates, plus a doctor's view, tell you more than any single formula.</dd>
+</dl>
+</div>
   </main>
   <aside class="side"><h3 id="sh"></h3><div id="side" class="sidelist"></div></aside>
 </div><div class="srcbox">
       <h2 data-i18n="src.h2">Method</h2>
       <p data-i18n="src.method.idealweight">Applies the Devine, Robinson, Miller and Hamwi formulas, which assume a height of 5 ft or more.</p>
-      <p class="srcmeta"><span data-i18n="src.reviewed">Last reviewed:</span> <time datetime="2026-12-06">2026-12-06</time></p>
+      <h3>Formula</h3>
+      <p>Let h be inches over 5 ft (60 in). Men: Devine 50 + 2.3h kg; Robinson 52 + 1.9h kg; Miller 56.2 + 1.41h kg; Hamwi 48 + 2.7h kg. Women: Devine 45.5 + 2.3h kg; Robinson 49 + 1.7h kg; Miller 53.1 + 1.36h kg; Hamwi 45.5 + 2.2h kg.</p>
+      <h3>Assumptions</h3>
+      <ul>
+        <li>Four adult formulas that assume a height of 5 ft or more.</li>
+        <li>Kilogram results are converted to pounds and rounded to whole pounds.</li>
+        <li>These formulas were built for clinical dosing references, not personal weight targets.</li>
+      </ul>
+      <h3>Worked example</h3>
+      <p>Man 5 ft 8 in (h = 8): Devine = 50 + 2.3 × 8 = 68.4 kg (151 lb); Robinson = 52 + 1.9 × 8 = 67.2 kg (148 lb); Miller = 56.2 + 1.41 × 8 = 67.48 kg (149 lb); Hamwi = 48 + 2.7 × 8 = 69.6 kg (153 lb).</p>
+      <h3 data-i18n="src.sources">Sources</h3>
+      <ul>
+        <li><a href="https://doi.org/10.1345/aph.19381" rel="noopener">Pai &amp; Paloucek — The origin of the &quot;ideal&quot; body weight equations (Ann Pharmacother, 2000)</a></li>
+      </ul>
+      <p class="srcmeta"><span data-i18n="src.reviewed">Last reviewed:</span> <time datetime="2026-12-26">2026-12-26</time></p>
     </div>
 </div>
 <footer>
@@ -226,13 +302,14 @@
     <a href="contact.html" data-i18n="footer.contact">Contact</a>
     <a href="about.html" data-i18n="footer.about">About</a>
     <a href="privacy.html" data-i18n="footer.privacy">Privacy Policy</a>
+    <a href="cookies.html" data-i18n="footer.cookies">Cookie Policy</a>
     <a href="terms.html" data-i18n="footer.terms">Terms of Use</a>
     <a href="sitemap.html" data-i18n="footer.sitemap">Sitemap</a>
   </div>
   <div class="fmeta" data-i18n="footer.copyright">&copy; 2026 CalculatorPro. Estimates only &mdash; not financial advice.</div>
 </footer>
 <script src="i18n.js?v=e292030092" defer></script>
-<script src="calc-engine.js?v=2cf3ac6608" defer></script>
+<script src="calc-engine.js?v=a83e1eb62b" defer></script>
 
 </body>
 </html>

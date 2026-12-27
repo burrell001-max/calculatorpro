@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+<script src="/gfc-consent.js"></script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5ZXCK26G"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -11,13 +12,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Amortization Calculator | CalculatorPro</title>
 <meta name="description" content="See how each loan payment splits between interest and principal, year by year.">
+<meta name="google-adsense-account" content="ca-pub-5783852883880667">
     <link rel="canonical" id="canonical" href="https://calculatorpro.blog/amortization-calculator.html">
     <link rel="alternate" hreflang="en" href="https://calculatorpro.blog/amortization-calculator.html">
-    <link rel="alternate" hreflang="es" href="https://calculatorpro.blog/es/amortization-calculator.html">
-    <link rel="alternate" hreflang="fr" href="https://calculatorpro.blog/fr/amortization-calculator.html">
     <link rel="alternate" hreflang="de" href="https://calculatorpro.blog/de/amortization-calculator.html">
-    <link rel="alternate" hreflang="pt" href="https://calculatorpro.blog/pt/amortization-calculator.html">
-    <link rel="alternate" hreflang="ar" href="https://calculatorpro.blog/ar/amortization-calculator.html">
     <link rel="alternate" hreflang="x-default" href="https://calculatorpro.blog/amortization-calculator.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="CalculatorPro">
@@ -30,9 +28,9 @@
     <meta name="twitter:description" content="See how each loan payment splits between interest and principal, year by year.">
     <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23003366'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='%2366cc33' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
-    <link rel="stylesheet" href="style.css?v=8711238ae9">
+    <link rel="stylesheet" href="style.css?v=5ebfc7a343">
 
-    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:f485ba6083,calc-es:50e4531479,fr:19ff6bb28b,calc-fr:225d9d17bf,de:4c9de6785e,calc-de:f1d6da8326,pt:ca95d0d979,calc-pt:9400c2c8b2,ar:04062d6e9e,calc-ar:1cde6eace0"></script>
+    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:948d451fbf,calc-es:89770838c8,fr:6855f5f5df,calc-fr:49456113d4,de:9f21505658,calc-de:8882292629,pt:93252d4415,calc-pt:d0d1a39eee,ar:9777c1cad3,calc-ar:3030e17a2b"></script>
     <script id="ld" type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -47,7 +45,12 @@
       "isPartOf": {
         "@id": "https://calculatorpro.blog/#website"
       },
-      "dateModified": "2026-12-06"
+      "dateModified": "2026-12-26",
+      "author": {
+        "@type": "Person",
+        "name": "Kent Williams",
+        "url": "https://calculatorpro.blog/about.html"
+      }
     },
     {
       "@type": "BreadcrumbList",
@@ -86,6 +89,44 @@
         "price": "0",
         "priceCurrency": "USD"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://calculatorpro.blog/amortization-calculator.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Why does interest take most of my early payments?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Interest is charged on what you still owe. When the balance is close to the full loan amount, the interest cost of one month is large relative to the payment, leaving only a small slice for principal."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the annual table match my lender's statement exactly?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not always. Lenders differ on rounding, payment dates and whether interest accrues daily. The totals should be close, but small gaps of a few dollars can appear over a year."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I see how a lump-sum payment changes the schedule?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Enter the new balance and a shorter remaining term to approximate it, or use the extra payment calculator, which reruns the schedule with a recurring additional principal amount."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is the schedule valid for an adjustable-rate loan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It assumes one fixed rate for the whole term. An adjustable-rate mortgage resets, so each new rate needs a fresh schedule."
+          }
+        }
+      ]
     }
   ]
 }
@@ -198,6 +239,7 @@
   <main id="app" data-calc-key="amortization">
     <h1 id="ttl" data-calc="Amortization Calculator">Amortization Calculator</h1>
     <p id="desc" data-calc="See how each loan payment splits between interest and principal, year by year.">See how each loan payment splits between interest and principal, year by year.</p>
+    <p class="byline"><span data-i18n="blog.by">By</span> <a href="about.html" rel="author">Kent Williams</a></p>
     <div class="banner" data-i18n="calc.banner">Modify the values and click Calculate</div>
     <div class="calc">
       <div class="panel" id="panel"></div>
@@ -208,12 +250,46 @@
     </div>
     <div id="tb"></div>
     <p class="note" data-i18n="calc.note">Estimates only. Not financial advice.</p>
+  <div class="txt">
+<h2>What amortization means</h2>
+<p>Amortization is the process of paying off a loan in equal installments where part of each payment covers interest and part reduces the balance. Early in the loan most of the payment is interest; later, more goes to principal. This page lays out the split year by year so you can see the balance shrink.</p>
+<h2>How the schedule is built</h2>
+<p>The calculator first finds the monthly payment from the loan amount, rate and term. Each month it charges interest on the remaining balance at one twelfth of the yearly rate, subtracts that from the payment and applies the rest to principal. The annual rows add up the interest and principal paid in each year and show the ending balance. The defaults use a $250,000 loan at 6.5% over 30 years.</p>
+<h2>Why the table matters</h2>
+<p>Reading the schedule shows why extra payments early are so effective. Every dollar of principal removed early also removes all future interest that dollar would have generated. To test that, try the <a href="extra-payment-calculator.html">extra payment calculator</a> and compare the payoff date with the <a href="index.html">mortgage calculator</a>. Our guide to <a href="blog-amortization-explained.html">amortization</a> explains the curve in more detail, and <a href="blog-how-extra-payments-cut-interest.html">how extra payments cut interest</a> covers practical ways to pay faster. The numbers are estimates for a fixed-rate loan and ignore fees and escrow. Your lender can send a full amortization schedule for the exact loan you sign.</p>
+<h2>Frequently asked questions</h2>
+<dl class="faq">
+  <dt>Why does interest take most of my early payments?</dt>
+  <dd>Interest is charged on what you still owe. When the balance is close to the full loan amount, the interest cost of one month is large relative to the payment, leaving only a small slice for principal.</dd>
+  <dt>Does the annual table match my lender's statement exactly?</dt>
+  <dd>Not always. Lenders differ on rounding, payment dates and whether interest accrues daily. The totals should be close, but small gaps of a few dollars can appear over a year.</dd>
+  <dt>Can I see how a lump-sum payment changes the schedule?</dt>
+  <dd>Enter the new balance and a shorter remaining term to approximate it, or use the extra payment calculator, which reruns the schedule with a recurring additional principal amount.</dd>
+  <dt>Is the schedule valid for an adjustable-rate loan?</dt>
+  <dd>No. It assumes one fixed rate for the whole term. An adjustable-rate mortgage resets, so each new rate needs a fresh schedule.</dd>
+</dl>
+</div>
   </main>
   <aside class="side"><h3 id="sh"></h3><div id="side" class="sidelist"></div></aside>
 </div><div class="srcbox">
       <h2 data-i18n="src.h2">Method</h2>
       <p data-i18n="src.method.amort">Uses the standard fixed-rate amortization formula: payment = principal × monthly rate ÷ (1 − (1 + monthly rate)^−payments).</p>
-      <p class="srcmeta"><span data-i18n="src.reviewed">Last reviewed:</span> <time datetime="2026-12-06">2026-12-06</time></p>
+      <h3>Formula</h3>
+      <p>Monthly payment = P × r ÷ (1 − (1 + r)^−n). Each month interest = remaining balance × r and principal = payment − interest. Annual rows add the interest and principal paid in that year and show the ending balance.</p>
+      <h3>Assumptions</h3>
+      <ul>
+        <li>Fixed interest rate for the whole term.</li>
+        <li>Monthly payments are equal; interest is charged monthly on the remaining balance.</li>
+        <li>No fees, escrow or extra payments.</li>
+      </ul>
+      <h3>Worked example</h3>
+      <p>$250,000 at 6.5% for 30 years (360 payments): monthly payment ≈ $1,580.17, total paid ≈ $568,861.22 and total interest ≈ $318,861.22.</p>
+      <h3 data-i18n="src.sources">Sources</h3>
+      <ul>
+        <li><a href="https://www.consumerfinance.gov/ask-cfpb/what-is-amortization-and-how-does-it-affect-my-loan-en-1943/" rel="noopener">Consumer Financial Protection Bureau — How does paying down a mortgage work?</a></li>
+        <li><a href="https://www.consumerfinance.gov/ask-cfpb/how-do-mortgage-lenders-calculate-monthly-payments-en-1965/" rel="noopener">Consumer Financial Protection Bureau — How do mortgage lenders calculate monthly payments?</a></li>
+      </ul>
+      <p class="srcmeta"><span data-i18n="src.reviewed">Last reviewed:</span> <time datetime="2026-12-26">2026-12-26</time></p>
     </div>
 </div>
 <footer>
@@ -226,13 +302,14 @@
     <a href="contact.html" data-i18n="footer.contact">Contact</a>
     <a href="about.html" data-i18n="footer.about">About</a>
     <a href="privacy.html" data-i18n="footer.privacy">Privacy Policy</a>
+    <a href="cookies.html" data-i18n="footer.cookies">Cookie Policy</a>
     <a href="terms.html" data-i18n="footer.terms">Terms of Use</a>
     <a href="sitemap.html" data-i18n="footer.sitemap">Sitemap</a>
   </div>
   <div class="fmeta" data-i18n="footer.copyright">&copy; 2026 CalculatorPro. Estimates only &mdash; not financial advice.</div>
 </footer>
 <script src="i18n.js?v=e292030092" defer></script>
-<script src="calc-engine.js?v=2cf3ac6608" defer></script>
+<script src="calc-engine.js?v=a83e1eb62b" defer></script>
 
 </body>
 </html>

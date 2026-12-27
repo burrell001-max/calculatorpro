@@ -4,7 +4,7 @@ export default {
   desc: "Body mass index is a quick screening tool, not a diagnosis. Learn how BMI is calculated, what the categories mean and when waist size or body fat tells you more.",
   date: "2026-12-06",
   dateLabel: "December 6, 2026",
-  author: "CalculatorPro Editorial Team",
+  author: "Kent Williams",
   section: "Health and fitness",
   sectionKey: "grp.fitness",
   tools: [
@@ -36,6 +36,10 @@ export default {
 <p>BMI knows your mass, not what that mass is made of. Muscle is denser than fat, so a strength athlete can post a BMI of 27 with very little body fat, while someone with the same number and a sedentary life can carry a lot. Bone structure, age, sex and where fat sits all change the picture. Pregnancy makes the number meaningless for screening. In older adults, muscle loss can hide excess fat at a normal BMI.</p>
 <p>This is why clinicians pair BMI with a tape measure. Waist circumference reflects abdominal fat, which is more closely linked to metabolic risk than fat stored elsewhere. Body-fat percentage adds another view. Our <a href="body-fat-calculator.html">body fat calculator</a> uses the U.S. Navy tape method, and the <a href="bmr-calculator.html">BMR calculator</a> shows what your body burns at rest, which is the number that matters once you start changing how much you eat.</p>
 
+<h3>Simple alternatives that add detail</h3>
+<p>If you want a fuller picture without a clinic visit, two measurements are more informative than BMI alone. A waist-to-height ratio divides your waist circumference by your height; keeping it below about half is a widely used rule of thumb for adults. Waist-to-hip ratio compares the same waist measurement with the hips. Neither replaces a clinician's assessment, but both capture where fat sits, which BMI ignores. Body-fat percentage, estimated with a tape or calipers, tells you what share of your weight is lean mass.</p>
+<p>A bathroom scale and a tape measure, recorded once a week under the same conditions, will show more about your health direction than any single BMI reading. Pair them with a strength or step-count log and you can see whether a changing weight is muscle or fat.</p>
+
 <h2>How to use the number well</h2>
 <ol>
 <li><strong>Treat it as a trend, not a snapshot.</strong> One reading means little; the direction over months is what tells you something.</li>
@@ -44,6 +48,14 @@ export default {
 <li><strong>Do not chase the lowest band.</strong> The healthy range is a range; being at 21 rather than 23 is not automatically better.</li>
 </ol>
 <p>If the goal is to change weight, the next number to work out is daily energy needs. The <a href="calorie-calculator.html">calorie calculator</a> estimates how much you burn and what a moderate deficit or surplus looks like, and our guide to <a href="blog-how-many-calories-a-day.html">how many calories a day</a> explains how to use it without guessing.</p>
+
+<h2>Common myths about BMI</h2>
+<ul>
+<li><strong>"Normal BMI means healthy."</strong> A normal number can still sit alongside high waist fat, low fitness or poor blood markers.</li>
+<li><strong>"Overweight means unhealthy."</strong> Fitness, blood pressure, blood sugar and waist size often predict health better than the band alone.</li>
+<li><strong>"BMI works the same at every age."</strong> Body composition shifts with age, and children need percentile charts rather than adult cut-offs.</li>
+</ul>
+<p>Use BMI as one input in a set, not as the set itself. It is quick, free and consistent, which is exactly why it is still the first screening question.</p>
 
 <h2>When to ask a professional</h2>
 <p>BMI is a screening tool, not medical advice. Speak to a clinician if your weight has changed quickly without trying, if you have a condition affected by weight, if you are pregnant, or if food and body image have become difficult. For children, use the pediatric percentile charts rather than the adult bands.</p>

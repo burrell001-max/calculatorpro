@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+<script src="/gfc-consent.js"></script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5ZXCK26G"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -11,13 +12,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Macro Calculator | CalculatorPro</title>
 <meta name="description" content="Split your daily calories into protein, carbs and fat.">
+<meta name="google-adsense-account" content="ca-pub-5783852883880667">
     <link rel="canonical" id="canonical" href="https://calculatorpro.blog/macro-calculator.html">
     <link rel="alternate" hreflang="en" href="https://calculatorpro.blog/macro-calculator.html">
-    <link rel="alternate" hreflang="es" href="https://calculatorpro.blog/es/macro-calculator.html">
-    <link rel="alternate" hreflang="fr" href="https://calculatorpro.blog/fr/macro-calculator.html">
-    <link rel="alternate" hreflang="de" href="https://calculatorpro.blog/de/macro-calculator.html">
-    <link rel="alternate" hreflang="pt" href="https://calculatorpro.blog/pt/macro-calculator.html">
-    <link rel="alternate" hreflang="ar" href="https://calculatorpro.blog/ar/macro-calculator.html">
     <link rel="alternate" hreflang="x-default" href="https://calculatorpro.blog/macro-calculator.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="CalculatorPro">
@@ -30,9 +27,9 @@
     <meta name="twitter:description" content="Split your daily calories into protein, carbs and fat.">
     <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23003366'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='%2366cc33' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
-    <link rel="stylesheet" href="style.css?v=8711238ae9">
+    <link rel="stylesheet" href="style.css?v=5ebfc7a343">
 
-    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:f485ba6083,calc-es:50e4531479,fr:19ff6bb28b,calc-fr:225d9d17bf,de:4c9de6785e,calc-de:f1d6da8326,pt:ca95d0d979,calc-pt:9400c2c8b2,ar:04062d6e9e,calc-ar:1cde6eace0"></script>
+    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:948d451fbf,calc-es:89770838c8,fr:6855f5f5df,calc-fr:49456113d4,de:9f21505658,calc-de:8882292629,pt:93252d4415,calc-pt:d0d1a39eee,ar:9777c1cad3,calc-ar:3030e17a2b"></script>
     <script id="ld" type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -47,7 +44,12 @@
       "isPartOf": {
         "@id": "https://calculatorpro.blog/#website"
       },
-      "dateModified": "2026-12-06"
+      "dateModified": "2026-12-26",
+      "author": {
+        "@type": "Person",
+        "name": "Kent Williams",
+        "url": "https://calculatorpro.blog/about.html"
+      }
     },
     {
       "@type": "BreadcrumbList",
@@ -86,6 +88,44 @@
         "price": "0",
         "priceCurrency": "USD"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://calculatorpro.blog/macro-calculator.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Do I have to hit my macros exactly?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The numbers are targets, not rules. Getting within ten or twenty grams on most days is enough for most people. The calorie total and food quality matter more than perfect precision on any single day."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much protein is safe?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For healthy adults, higher protein intakes within these plans are generally considered safe. People with kidney disease or other medical conditions should ask a doctor before increasing protein. The calculator's plan options are not a prescription."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does fat have more calories per gram?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Fat contains 9 calories per gram, while protein and carbohydrate each contain 4. That is why a smaller weight of fat carries more energy. The calculator divides accordingly, so the grams add up to your calorie target."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use the keto plan without a doctor?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A keto plan is very low in carbohydrate and changes how the body makes energy. Some people do well on it, but it can interact with medications and health conditions. Talk with a clinician first if you take medicine for diabetes, blood pressure or kidney function."
+          }
+        }
+      ]
     }
   ]
 }
@@ -198,6 +238,7 @@
   <main id="app" data-calc-key="macro">
     <h1 id="ttl" data-calc="Macro Calculator">Macro Calculator</h1>
     <p id="desc" data-calc="Split your daily calories into protein, carbs and fat.">Split your daily calories into protein, carbs and fat.</p>
+    <p class="byline"><span data-i18n="blog.by">By</span> <a href="about.html" rel="author">Kent Williams</a></p>
     <div class="banner" data-i18n="calc.banner">Modify the values and click Calculate</div>
     <div class="calc">
       <div class="panel" id="panel"></div>
@@ -208,16 +249,46 @@
     </div>
     <div id="tb"></div>
     <p class="note" data-i18n="calc.note">Estimates only. Not financial advice.</p>
+  <div class="txt">
+<h2>Turning calories into protein, carbs and fat</h2>
+<p>Calories tell you how much energy you eat. Macronutrients tell you where that energy comes from. This calculator splits a daily calorie target into grams of protein, carbohydrate and fat using the plan you select. It counts 4 calories per gram of protein, 4 per gram of carbohydrate and 9 per gram of fat, which are the standard energy values used on food labels.</p>
+<h2>An example at 2,200 calories</h2>
+<p>The balanced plan is 30 percent protein, 40 percent carbohydrate and 30 percent fat. Protein is 2,200 x 0.30 / 4, or 165 grams. Carbohydrate is 2,200 x 0.40 / 4, or 220 grams. Fat is 2,200 x 0.30 / 9, or about 73 grams. The high-protein plan moves the split to 40/30/30, while the keto option is 25 percent protein, 5 percent carbohydrate and 70 percent fat, which gives about 28 grams of carbohydrate.</p>
+<h2>Choosing a plan</h2>
+<p>The balanced split suits most people eating a wide range of foods. A higher protein share can help with appetite and muscle repair, and the lower-carbohydrate plan can help some people control hunger. Keto is a specialized very low carbohydrate approach that a doctor or dietitian should guide, especially for people with diabetes or kidney disease. No split cancels the need to stay near your calorie total.</p>
+<p>Get the calorie figure from the <a href="calorie-calculator.html">calorie calculator</a>, estimate your resting burn with the <a href="bmr-calculator.html">BMR calculator</a>, and read the <a href="blog-how-many-calories-a-day.html">daily calorie guide</a> for context. Track how you feel after two or three weeks and adjust with a professional if needed. This is general information, not medical advice.</p>
+<h2>Frequently asked questions</h2>
+<dl class="faq">
+  <dt>Do I have to hit my macros exactly?</dt>
+  <dd>No. The numbers are targets, not rules. Getting within ten or twenty grams on most days is enough for most people. The calorie total and food quality matter more than perfect precision on any single day.</dd>
+  <dt>How much protein is safe?</dt>
+  <dd>For healthy adults, higher protein intakes within these plans are generally considered safe. People with kidney disease or other medical conditions should ask a doctor before increasing protein. The calculator's plan options are not a prescription.</dd>
+  <dt>Why does fat have more calories per gram?</dt>
+  <dd>Fat contains 9 calories per gram, while protein and carbohydrate each contain 4. That is why a smaller weight of fat carries more energy. The calculator divides accordingly, so the grams add up to your calorie target.</dd>
+  <dt>Can I use the keto plan without a doctor?</dt>
+  <dd>A keto plan is very low in carbohydrate and changes how the body makes energy. Some people do well on it, but it can interact with medications and health conditions. Talk with a clinician first if you take medicine for diabetes, blood pressure or kidney function.</dd>
+</dl>
+</div>
   </main>
   <aside class="side"><h3 id="sh"></h3><div id="side" class="sidelist"></div></aside>
 </div><div class="srcbox">
       <h2 data-i18n="src.h2">Method</h2>
       <p data-i18n="src.method.macro">Splits your daily calories by the selected ratio, counting 4 calories per gram of protein and carbohydrate and 9 per gram of fat.</p>
+      <h3>Formula</h3>
+      <p>Protein grams = calories × protein % ÷ 400; carbohydrate grams = calories × carbohydrate % ÷ 400; fat grams = calories × fat % ÷ 900. This uses 4 calories per gram of protein and carbohydrate and 9 calories per gram of fat.</p>
+      <h3>Assumptions</h3>
+      <ul>
+        <li>Splits the calorie total you enter by the selected ratio; it does not set your calorie target.</li>
+        <li>Uses the standard 4/4/9 calories per gram values shown on food labels.</li>
+        <li>General information only; special diets need a doctor or dietitian.</li>
+      </ul>
+      <h3>Worked example</h3>
+      <p>2,200 calories on the balanced 30/40/30 plan: protein = 2,200 × 0.30 ÷ 4 = 165 g; carbohydrate = 2,200 × 0.40 ÷ 4 = 220 g; fat = 2,200 × 0.30 ÷ 9 ≈ 73 g.</p>
       <h3 data-i18n="src.sources">Sources</h3>
       <ul>
         <li><a href="https://www.dietaryguidelines.gov/" rel="noopener">U.S. Departments of Agriculture and Health and Human Services — Dietary Guidelines for Americans</a></li>
       </ul>
-      <p class="srcmeta"><span data-i18n="src.reviewed">Last reviewed:</span> <time datetime="2026-12-06">2026-12-06</time></p>
+      <p class="srcmeta"><span data-i18n="src.reviewed">Last reviewed:</span> <time datetime="2026-12-26">2026-12-26</time></p>
     </div>
 </div>
 <footer>
@@ -230,13 +301,14 @@
     <a href="contact.html" data-i18n="footer.contact">Contact</a>
     <a href="about.html" data-i18n="footer.about">About</a>
     <a href="privacy.html" data-i18n="footer.privacy">Privacy Policy</a>
+    <a href="cookies.html" data-i18n="footer.cookies">Cookie Policy</a>
     <a href="terms.html" data-i18n="footer.terms">Terms of Use</a>
     <a href="sitemap.html" data-i18n="footer.sitemap">Sitemap</a>
   </div>
   <div class="fmeta" data-i18n="footer.copyright">&copy; 2026 CalculatorPro. Estimates only &mdash; not financial advice.</div>
 </footer>
 <script src="i18n.js?v=e292030092" defer></script>
-<script src="calc-engine.js?v=2cf3ac6608" defer></script>
+<script src="calc-engine.js?v=a83e1eb62b" defer></script>
 
 </body>
 </html>

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+<script src="/gfc-consent.js"></script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5ZXCK26G"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -11,13 +12,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Salary Calculator | CalculatorPro</title>
 <meta name="description" content="Convert pay between hourly, weekly, monthly and yearly amounts.">
+<meta name="google-adsense-account" content="ca-pub-5783852883880667">
     <link rel="canonical" id="canonical" href="https://calculatorpro.blog/salary-calculator.html">
     <link rel="alternate" hreflang="en" href="https://calculatorpro.blog/salary-calculator.html">
-    <link rel="alternate" hreflang="es" href="https://calculatorpro.blog/es/salary-calculator.html">
-    <link rel="alternate" hreflang="fr" href="https://calculatorpro.blog/fr/salary-calculator.html">
-    <link rel="alternate" hreflang="de" href="https://calculatorpro.blog/de/salary-calculator.html">
-    <link rel="alternate" hreflang="pt" href="https://calculatorpro.blog/pt/salary-calculator.html">
-    <link rel="alternate" hreflang="ar" href="https://calculatorpro.blog/ar/salary-calculator.html">
     <link rel="alternate" hreflang="x-default" href="https://calculatorpro.blog/salary-calculator.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="CalculatorPro">
@@ -30,9 +27,9 @@
     <meta name="twitter:description" content="Convert pay between hourly, weekly, monthly and yearly amounts.">
     <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23003366'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='%2366cc33' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
-    <link rel="stylesheet" href="style.css?v=8711238ae9">
+    <link rel="stylesheet" href="style.css?v=5ebfc7a343">
 
-    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:f485ba6083,calc-es:50e4531479,fr:19ff6bb28b,calc-fr:225d9d17bf,de:4c9de6785e,calc-de:f1d6da8326,pt:ca95d0d979,calc-pt:9400c2c8b2,ar:04062d6e9e,calc-ar:1cde6eace0"></script>
+    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:948d451fbf,calc-es:89770838c8,fr:6855f5f5df,calc-fr:49456113d4,de:9f21505658,calc-de:8882292629,pt:93252d4415,calc-pt:d0d1a39eee,ar:9777c1cad3,calc-ar:3030e17a2b"></script>
     <script id="ld" type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -47,7 +44,12 @@
       "isPartOf": {
         "@id": "https://calculatorpro.blog/#website"
       },
-      "dateModified": "2026-12-06"
+      "dateModified": "2026-12-26",
+      "author": {
+        "@type": "Person",
+        "name": "Kent Williams",
+        "url": "https://calculatorpro.blog/about.html"
+      }
     },
     {
       "@type": "BreadcrumbList",
@@ -86,6 +88,44 @@
         "price": "0",
         "priceCurrency": "USD"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://calculatorpro.blog/salary-calculator.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is the difference between bi-weekly and semi-monthly pay?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bi-weekly means every two weeks, giving 26 paychecks a year. Semi-monthly means twice a month, usually on the 15th and the last day, giving 24 slightly larger paychecks."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I convert salary to an hourly rate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Divide the annual salary by the hours you work in a year. For 40 hours a week over 52 weeks, that is 2,080 hours, so $52,000 a year is $25 an hour."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I use 52 weeks if I get unpaid vacation?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If you are paid hourly and take unpaid time off, enter the number of weeks you actually work. For a salaried employee, 52 weeks matches how many employers set the yearly figure."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is overtime included?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. The tool uses the hours per week you enter as a single rate. For overtime at a higher rate, calculate the regular pay and overtime separately, then add them."
+          }
+        }
+      ]
     }
   ]
 }
@@ -198,6 +238,7 @@
   <main id="app" data-calc-key="salary">
     <h1 id="ttl" data-calc="Salary Calculator">Salary Calculator</h1>
     <p id="desc" data-calc="Convert pay between hourly, weekly, monthly and yearly amounts.">Convert pay between hourly, weekly, monthly and yearly amounts.</p>
+    <p class="byline"><span data-i18n="blog.by">By</span> <a href="about.html" rel="author">Kent Williams</a></p>
     <div class="banner" data-i18n="calc.banner">Modify the values and click Calculate</div>
     <div class="calc">
       <div class="panel" id="panel"></div>
@@ -208,12 +249,46 @@
     </div>
     <div id="tb"></div>
     <p class="note" data-i18n="calc.note">Estimates only. Not financial advice.</p>
+  <div class="txt">
+<h2>Converting pay between periods</h2>
+<p>This calculator turns a pay figure into its equivalent for other periods: hourly, daily, weekly, bi-weekly, semi-monthly, monthly, quarterly and yearly. Enter the amount, choose the period it is paid for, and set how many hours you work each week and how many weeks you work each year. It then annualizes the figure and divides it back down.</p>
+<h2>An example</h2>
+<p>At $25 an hour for 40 hours a week and 52 weeks a year, the annual salary is $52,000. That equals about $1,000 a week, $2,000 bi-weekly and $4,333 a month. A $60,000 salary over the same schedule works out to about $28.85 an hour. If you work 48 weeks rather than 52, the same hourly rate gives a lower annual figure.</p>
+<h2>Gross versus take-home</h2>
+<p>These numbers are gross pay, before tax, retirement contributions, health insurance premiums and other deductions. Your actual paycheck will be lower. Two people with the same salary can take home different amounts because of where they live and what benefits they choose.</p>
+<p>Use the <a href="income-tax-calculator.html">income tax calculator</a> to estimate federal tax on the yearly figure, and the <a href="hours-calculator.html">hours calculator</a> to total time worked in a week or shift. Compare pay with rising prices using the <a href="inflation-calculator.html">inflation calculator</a>, or see whether a mortgage fits your budget with the <a href="home-affordability-calculator.html">home affordability calculator</a>. Figures are estimates, not a job offer.</p>
+<h2>Frequently asked questions</h2>
+<dl class="faq">
+  <dt>What is the difference between bi-weekly and semi-monthly pay?</dt>
+  <dd>Bi-weekly means every two weeks, giving 26 paychecks a year. Semi-monthly means twice a month, usually on the 15th and the last day, giving 24 slightly larger paychecks.</dd>
+  <dt>How do I convert salary to an hourly rate?</dt>
+  <dd>Divide the annual salary by the hours you work in a year. For 40 hours a week over 52 weeks, that is 2,080 hours, so $52,000 a year is $25 an hour.</dd>
+  <dt>Should I use 52 weeks if I get unpaid vacation?</dt>
+  <dd>If you are paid hourly and take unpaid time off, enter the number of weeks you actually work. For a salaried employee, 52 weeks matches how many employers set the yearly figure.</dd>
+  <dt>Is overtime included?</dt>
+  <dd>No. The tool uses the hours per week you enter as a single rate. For overtime at a higher rate, calculate the regular pay and overtime separately, then add them.</dd>
+</dl>
+</div>
   </main>
   <aside class="side"><h3 id="sh"></h3><div id="side" class="sidelist"></div></aside>
 </div><div class="srcbox">
       <h2 data-i18n="src.h2">Method</h2>
       <p data-i18n="src.method.salary">Annualizes the pay you enter using hours per week × weeks per year, then divides it into each pay period.</p>
-      <p class="srcmeta"><span data-i18n="src.reviewed">Last reviewed:</span> <time datetime="2026-12-06">2026-12-06</time></p>
+      <h3>Formula</h3>
+      <p>Annual pay = amount × hours per week × weeks per year for hourly pay; amount × weeks per year for weekly; amount × weeks per year ÷ 2 for bi-weekly; amount × 12 for monthly; as entered for annual. Each other period = annual pay ÷ periods per year (2,080 hours for 40 hours × 52 weeks).</p>
+      <h3>Assumptions</h3>
+      <ul>
+        <li>Gross pay before tax, retirement contributions, insurance and other deductions.</li>
+        <li>Uses the hours per week and weeks per year you enter; no overtime premium.</li>
+        <li>Daily pay assumes 5 working days per week.</li>
+      </ul>
+      <h3>Worked example</h3>
+      <p>$25 an hour, 40 hours a week, 52 weeks a year: annual = 25 × 40 × 52 = $52,000.00; weekly $1,000.00; bi-weekly $2,000.00; monthly $4,333.33; hourly $25.00; daily = 52,000 ÷ 260 = $200.00.</p>
+      <h3 data-i18n="src.sources">Sources</h3>
+      <ul>
+        <li><a href="https://www.dol.gov/agencies/whd/fact-sheets/22-flsa-hours-worked" rel="noopener">U.S. Department of Labor, Wage and Hour Division — Fact Sheet #22: Hours Worked Under the Fair Labor Standards Act</a></li>
+      </ul>
+      <p class="srcmeta"><span data-i18n="src.reviewed">Last reviewed:</span> <time datetime="2026-12-26">2026-12-26</time></p>
     </div>
 </div>
 <footer>
@@ -226,13 +301,14 @@
     <a href="contact.html" data-i18n="footer.contact">Contact</a>
     <a href="about.html" data-i18n="footer.about">About</a>
     <a href="privacy.html" data-i18n="footer.privacy">Privacy Policy</a>
+    <a href="cookies.html" data-i18n="footer.cookies">Cookie Policy</a>
     <a href="terms.html" data-i18n="footer.terms">Terms of Use</a>
     <a href="sitemap.html" data-i18n="footer.sitemap">Sitemap</a>
   </div>
   <div class="fmeta" data-i18n="footer.copyright">&copy; 2026 CalculatorPro. Estimates only &mdash; not financial advice.</div>
 </footer>
 <script src="i18n.js?v=e292030092" defer></script>
-<script src="calc-engine.js?v=2cf3ac6608" defer></script>
+<script src="calc-engine.js?v=a83e1eb62b" defer></script>
 
 </body>
 </html>

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+<script src="/gfc-consent.js"></script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5ZXCK26G"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -11,13 +12,9 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Investment Calculator | CalculatorPro</title>
 <meta name="description" content="Project the growth of an investment with monthly contributions that can rise each year.">
+<meta name="google-adsense-account" content="ca-pub-5783852883880667">
     <link rel="canonical" id="canonical" href="https://calculatorpro.blog/investment-calculator.html">
     <link rel="alternate" hreflang="en" href="https://calculatorpro.blog/investment-calculator.html">
-    <link rel="alternate" hreflang="es" href="https://calculatorpro.blog/es/investment-calculator.html">
-    <link rel="alternate" hreflang="fr" href="https://calculatorpro.blog/fr/investment-calculator.html">
-    <link rel="alternate" hreflang="de" href="https://calculatorpro.blog/de/investment-calculator.html">
-    <link rel="alternate" hreflang="pt" href="https://calculatorpro.blog/pt/investment-calculator.html">
-    <link rel="alternate" hreflang="ar" href="https://calculatorpro.blog/ar/investment-calculator.html">
     <link rel="alternate" hreflang="x-default" href="https://calculatorpro.blog/investment-calculator.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="CalculatorPro">
@@ -30,9 +27,9 @@
     <meta name="twitter:description" content="Project the growth of an investment with monthly contributions that can rise each year.">
     <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23003366'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='%2366cc33' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
-    <link rel="stylesheet" href="style.css?v=8711238ae9">
+    <link rel="stylesheet" href="style.css?v=5ebfc7a343">
 
-    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:f485ba6083,calc-es:50e4531479,fr:19ff6bb28b,calc-fr:225d9d17bf,de:4c9de6785e,calc-de:f1d6da8326,pt:ca95d0d979,calc-pt:9400c2c8b2,ar:04062d6e9e,calc-ar:1cde6eace0"></script>
+    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:948d451fbf,calc-es:89770838c8,fr:6855f5f5df,calc-fr:49456113d4,de:9f21505658,calc-de:8882292629,pt:93252d4415,calc-pt:d0d1a39eee,ar:9777c1cad3,calc-ar:3030e17a2b"></script>
     <script id="ld" type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -47,7 +44,12 @@
       "isPartOf": {
         "@id": "https://calculatorpro.blog/#website"
       },
-      "dateModified": "2026-12-06"
+      "dateModified": "2026-12-26",
+      "author": {
+        "@type": "Person",
+        "name": "Kent Williams",
+        "url": "https://calculatorpro.blog/about.html"
+      }
     },
     {
       "@type": "BreadcrumbList",
@@ -86,6 +88,44 @@
         "price": "0",
         "priceCurrency": "USD"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://calculatorpro.blog/investment-calculator.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What annual return is realistic?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Long-run stock market returns have averaged around 7% a year before inflation in the United States, but returns vary widely from decade to decade. A range from 4% to 8% is useful for planning."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the calculator include fees and taxes?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Fund fees and taxes reduce the real result. A fee of 0.5% a year sounds small but can cut a large share of growth over several decades, so subtract it from your return assumption."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I include the yearly contribution increase?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use it if you plan to raise your savings as income grows. Even a 2% annual increase can meaningfully lift the final balance over a long period."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can the balance go down in real life?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. This tool shows a smooth average path. Market drops are normal, and the value of an investment can fall as well as rise."
+          }
+        }
+      ]
     }
   ]
 }
@@ -198,6 +238,7 @@
   <main id="app" data-calc-key="investment">
     <h1 id="ttl" data-calc="Investment Calculator">Investment Calculator</h1>
     <p id="desc" data-calc="Project the growth of an investment with monthly contributions that can rise each year.">Project the growth of an investment with monthly contributions that can rise each year.</p>
+    <p class="byline"><span data-i18n="blog.by">By</span> <a href="about.html" rel="author">Kent Williams</a></p>
     <div class="banner" data-i18n="calc.banner">Modify the values and click Calculate</div>
     <div class="calc">
       <div class="panel" id="panel"></div>
@@ -208,16 +249,46 @@
     </div>
     <div id="tb"></div>
     <p class="note" data-i18n="calc.note">Estimates only. Not financial advice.</p>
+  <div class="txt">
+<h2>Growing an investment over time</h2>
+<p>This calculator projects how a lump sum and regular monthly contributions can grow. It differs from the simple interest tool because you can raise your contribution each year, which models pay rises or a habit of increasing savings. Enter a starting amount, a monthly contribution, a yearly increase percentage, an expected return and a number of years.</p>
+<h2>How the projection is calculated</h2>
+<p>Each month the balance earns one twelfth of the annual return, then the contribution for that month is added. Once a year the contribution steps up by the percentage you set. The yearly table shows how much you put in, how much came from earnings and the ending balance. The defaults assume $10,000 to start, $500 a month, a 7% return, no annual increase and 20 years.</p>
+<h2>Reading the result honestly</h2>
+<p>The difference between the contributed total and the ending balance is the power of compounding: earnings themselves earn more over time. But a steady 7% every year is a simplification. Real investments move up and down, fees take a slice, and taxes depend on the account. A lower return assumption, such as 5%, gives a more cautious range.</p>
+<p>Use the tool to compare scenarios, not to predict the future. See the effect of inflation in the <a href="inflation-calculator.html">inflation calculator</a>, test a savings plan for retirement in the <a href="retirement-calculator.html">retirement calculator</a>, and read <a href="blog-compound-interest-explained.html">how compound interest works</a> for the underlying math. Results are illustrative and not investment advice.</p>
+<h2>Frequently asked questions</h2>
+<dl class="faq">
+  <dt>What annual return is realistic?</dt>
+  <dd>Long-run stock market returns have averaged around 7% a year before inflation in the United States, but returns vary widely from decade to decade. A range from 4% to 8% is useful for planning.</dd>
+  <dt>Does the calculator include fees and taxes?</dt>
+  <dd>No. Fund fees and taxes reduce the real result. A fee of 0.5% a year sounds small but can cut a large share of growth over several decades, so subtract it from your return assumption.</dd>
+  <dt>Should I include the yearly contribution increase?</dt>
+  <dd>Use it if you plan to raise your savings as income grows. Even a 2% annual increase can meaningfully lift the final balance over a long period.</dd>
+  <dt>Can the balance go down in real life?</dt>
+  <dd>Yes. This tool shows a smooth average path. Market drops are normal, and the value of an investment can fall as well as rise.</dd>
+</dl>
+</div>
   </main>
   <aside class="side"><h3 id="sh"></h3><div id="side" class="sidelist"></div></aside>
 </div><div class="srcbox">
       <h2 data-i18n="src.h2">Method</h2>
       <p data-i18n="src.method.growth">Applies the monthly equivalent of the annual return you enter and adds contributions each month; fees and taxes are not modelled.</p>
+      <h3>Formula</h3>
+      <p>Each month: balance = balance × (1 + annual return ÷ 12) + contribution. The contribution rises once a year by the yearly contribution increase percentage.</p>
+      <h3>Assumptions</h3>
+      <ul>
+        <li>The annual return is applied as an equal monthly rate and stays constant.</li>
+        <li>Contributions happen at the end of each month.</li>
+        <li>Fees, taxes and inflation are not modelled.</li>
+      </ul>
+      <h3>Worked example</h3>
+      <p>$10,000 start, $500 a month, no yearly increase, 7% return, 20 years: ending balance ≈ $300,850.72; total contributed $130,000; total earnings ≈ $170,850.72.</p>
       <h3 data-i18n="src.sources">Sources</h3>
       <ul>
         <li><a href="https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator" rel="noopener">U.S. Securities and Exchange Commission, Investor.gov — Compound Interest Calculator</a></li>
       </ul>
-      <p class="srcmeta"><span data-i18n="src.reviewed">Last reviewed:</span> <time datetime="2026-12-06">2026-12-06</time></p>
+      <p class="srcmeta"><span data-i18n="src.reviewed">Last reviewed:</span> <time datetime="2026-12-26">2026-12-26</time></p>
     </div>
 </div>
 <footer>
@@ -230,13 +301,14 @@
     <a href="contact.html" data-i18n="footer.contact">Contact</a>
     <a href="about.html" data-i18n="footer.about">About</a>
     <a href="privacy.html" data-i18n="footer.privacy">Privacy Policy</a>
+    <a href="cookies.html" data-i18n="footer.cookies">Cookie Policy</a>
     <a href="terms.html" data-i18n="footer.terms">Terms of Use</a>
     <a href="sitemap.html" data-i18n="footer.sitemap">Sitemap</a>
   </div>
   <div class="fmeta" data-i18n="footer.copyright">&copy; 2026 CalculatorPro. Estimates only &mdash; not financial advice.</div>
 </footer>
 <script src="i18n.js?v=e292030092" defer></script>
-<script src="calc-engine.js?v=2cf3ac6608" defer></script>
+<script src="calc-engine.js?v=a83e1eb62b" defer></script>
 
 </body>
 </html>

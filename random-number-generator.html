@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+<script src="/gfc-consent.js"></script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5ZXCK26G"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -11,13 +12,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Random Number Generator | CalculatorPro</title>
 <meta name="description" content="Pick random numbers in a range. Press Calculate for a new set.">
+<meta name="google-adsense-account" content="ca-pub-5783852883880667">
     <link rel="canonical" id="canonical" href="https://calculatorpro.blog/random-number-generator.html">
     <link rel="alternate" hreflang="en" href="https://calculatorpro.blog/random-number-generator.html">
-    <link rel="alternate" hreflang="es" href="https://calculatorpro.blog/es/random-number-generator.html">
-    <link rel="alternate" hreflang="fr" href="https://calculatorpro.blog/fr/random-number-generator.html">
     <link rel="alternate" hreflang="de" href="https://calculatorpro.blog/de/random-number-generator.html">
-    <link rel="alternate" hreflang="pt" href="https://calculatorpro.blog/pt/random-number-generator.html">
-    <link rel="alternate" hreflang="ar" href="https://calculatorpro.blog/ar/random-number-generator.html">
     <link rel="alternate" hreflang="x-default" href="https://calculatorpro.blog/random-number-generator.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="CalculatorPro">
@@ -30,9 +28,9 @@
     <meta name="twitter:description" content="Pick random numbers in a range. Press Calculate for a new set.">
     <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23003366'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='%2366cc33' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
-    <link rel="stylesheet" href="style.css?v=8711238ae9">
+    <link rel="stylesheet" href="style.css?v=5ebfc7a343">
 
-    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:f485ba6083,calc-es:50e4531479,fr:19ff6bb28b,calc-fr:225d9d17bf,de:4c9de6785e,calc-de:f1d6da8326,pt:ca95d0d979,calc-pt:9400c2c8b2,ar:04062d6e9e,calc-ar:1cde6eace0"></script>
+    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:948d451fbf,calc-es:89770838c8,fr:6855f5f5df,calc-fr:49456113d4,de:9f21505658,calc-de:8882292629,pt:93252d4415,calc-pt:d0d1a39eee,ar:9777c1cad3,calc-ar:3030e17a2b"></script>
     <script id="ld" type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -46,6 +44,11 @@
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://calculatorpro.blog/#website"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Kent Williams",
+        "url": "https://calculatorpro.blog/about.html"
       }
     },
     {
@@ -85,6 +88,44 @@
         "price": "0",
         "priceCurrency": "USD"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://calculatorpro.blog/random-number-generator.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Are the random numbers truly random?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "They come from your browser's secure random generator, which is designed for unpredictability. For casual draws, games and raffles that is more than enough randomness."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can the same number appear twice?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Each pick is independent, so repetition is possible. If you need unique numbers, draw one at a time and skip any value you have already selected."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is the largest range I can use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The range can span any two numbers as long as the highest is not below the lowest. The number of results per run is limited to between 1 and 100."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I get decimal results?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Set Whole numbers only to No. The generator then returns values within the bounds, rounded to a maximum of four decimal places."
+          }
+        }
+      ]
     }
   ]
 }
@@ -197,6 +238,7 @@
   <main id="app" data-calc-key="random">
     <h1 id="ttl" data-calc="Random Number Generator">Random Number Generator</h1>
     <p id="desc" data-calc="Pick random numbers in a range. Press Calculate for a new set.">Pick random numbers in a range. Press Calculate for a new set.</p>
+    <p class="byline"><span data-i18n="blog.by">By</span> <a href="about.html" rel="author">Kent Williams</a></p>
     <div class="banner" data-i18n="calc.banner">Modify the values and click Calculate</div>
     <div class="calc">
       <div class="panel" id="panel"></div>
@@ -207,6 +249,27 @@
     </div>
     <div id="tb"></div>
     <p class="note" data-i18n="calc.note">Estimates only. Not financial advice.</p>
+  <div class="txt">
+<h2>Pick random numbers in any range</h2>
+<p>This tool generates random numbers between a lowest and a highest value. Set the range, choose how many numbers you want and decide whether the results should be whole numbers, then press Calculate for a fresh set. It is handy for drawing raffle winners, picking teams, choosing practice questions or simulating a simple game.</p>
+<h2>How the numbers are made</h2>
+<p>The generator asks your browser for cryptographically secure random values and maps them into the range you set. For whole numbers, it uses the inclusive bounds, so a lowest of 1 and a highest of 100 can both appear. For decimals, it returns values with up to four decimal places between the bounds. Each press starts from fresh random bits, so results are not predictable and are independent of earlier draws.</p>
+<h2>Defaults and limits</h2>
+<p>The default run picks 5 whole numbers between 1 and 100. You can request up to 100 numbers at once, and the count is rounded to a whole number and kept between 1 and 100. If the highest value is lower than the lowest, the calculator shows an error rather than returning an empty or reversed range.</p>
+<h2>Good to know</h2>
+<p>Numbers are not checked for repeats, so the same value can appear twice in one list. If you need distinct winners, generate extra numbers or draw one at a time and cross off the ones already used. The randomness is local to your browser and nothing is sent to a server. For the probability behind a draw, the <a href="percentage-calculator.html">percentage calculator</a> helps turn odds into percents; for weighted grades or scores, use the <a href="grade-calculator.html">grade calculator</a>.</p>
+<h2>Frequently asked questions</h2>
+<dl class="faq">
+  <dt>Are the random numbers truly random?</dt>
+  <dd>They come from your browser's secure random generator, which is designed for unpredictability. For casual draws, games and raffles that is more than enough randomness.</dd>
+  <dt>Can the same number appear twice?</dt>
+  <dd>Yes. Each pick is independent, so repetition is possible. If you need unique numbers, draw one at a time and skip any value you have already selected.</dd>
+  <dt>What is the largest range I can use?</dt>
+  <dd>The range can span any two numbers as long as the highest is not below the lowest. The number of results per run is limited to between 1 and 100.</dd>
+  <dt>How do I get decimal results?</dt>
+  <dd>Set Whole numbers only to No. The generator then returns values within the bounds, rounded to a maximum of four decimal places.</dd>
+</dl>
+</div>
   </main>
   <aside class="side"><h3 id="sh"></h3><div id="side" class="sidelist"></div></aside>
 </div>
@@ -221,13 +284,14 @@
     <a href="contact.html" data-i18n="footer.contact">Contact</a>
     <a href="about.html" data-i18n="footer.about">About</a>
     <a href="privacy.html" data-i18n="footer.privacy">Privacy Policy</a>
+    <a href="cookies.html" data-i18n="footer.cookies">Cookie Policy</a>
     <a href="terms.html" data-i18n="footer.terms">Terms of Use</a>
     <a href="sitemap.html" data-i18n="footer.sitemap">Sitemap</a>
   </div>
   <div class="fmeta" data-i18n="footer.copyright">&copy; 2026 CalculatorPro. Estimates only &mdash; not financial advice.</div>
 </footer>
 <script src="i18n.js?v=e292030092" defer></script>
-<script src="calc-engine.js?v=2cf3ac6608" defer></script>
+<script src="calc-engine.js?v=a83e1eb62b" defer></script>
 
 </body>
 </html>

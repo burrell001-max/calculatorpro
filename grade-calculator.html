@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr">
 <head>
+<script src="/gfc-consent.js"></script>
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5ZXCK26G"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -11,13 +12,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Grade Calculator | CalculatorPro</title>
 <meta name="description" content="Find the score you need on a final exam to reach a target grade.">
+<meta name="google-adsense-account" content="ca-pub-5783852883880667">
     <link rel="canonical" id="canonical" href="https://calculatorpro.blog/grade-calculator.html">
     <link rel="alternate" hreflang="en" href="https://calculatorpro.blog/grade-calculator.html">
-    <link rel="alternate" hreflang="es" href="https://calculatorpro.blog/es/grade-calculator.html">
-    <link rel="alternate" hreflang="fr" href="https://calculatorpro.blog/fr/grade-calculator.html">
     <link rel="alternate" hreflang="de" href="https://calculatorpro.blog/de/grade-calculator.html">
-    <link rel="alternate" hreflang="pt" href="https://calculatorpro.blog/pt/grade-calculator.html">
-    <link rel="alternate" hreflang="ar" href="https://calculatorpro.blog/ar/grade-calculator.html">
     <link rel="alternate" hreflang="x-default" href="https://calculatorpro.blog/grade-calculator.html">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="CalculatorPro">
@@ -30,9 +28,9 @@
     <meta name="twitter:description" content="Find the score you need on a final exam to reach a target grade.">
     <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23003366'/%3E%3Ctext x='32' y='44' font-family='Arial' font-size='34' font-weight='bold' fill='%2366cc33' text-anchor='middle'%3EC%3C/text%3E%3C/svg%3E">
-    <link rel="stylesheet" href="style.css?v=8711238ae9">
+    <link rel="stylesheet" href="style.css?v=5ebfc7a343">
 
-    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:f485ba6083,calc-es:50e4531479,fr:19ff6bb28b,calc-fr:225d9d17bf,de:4c9de6785e,calc-de:f1d6da8326,pt:ca95d0d979,calc-pt:9400c2c8b2,ar:04062d6e9e,calc-ar:1cde6eace0"></script>
+    <script src="i18n-boot.js?v=2585183708" data-extra="calc" data-dicts="es:948d451fbf,calc-es:89770838c8,fr:6855f5f5df,calc-fr:49456113d4,de:9f21505658,calc-de:8882292629,pt:93252d4415,calc-pt:d0d1a39eee,ar:9777c1cad3,calc-ar:3030e17a2b"></script>
     <script id="ld" type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -46,6 +44,11 @@
       "inLanguage": "en",
       "isPartOf": {
         "@id": "https://calculatorpro.blog/#website"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Kent Williams",
+        "url": "https://calculatorpro.blog/about.html"
       }
     },
     {
@@ -85,6 +88,44 @@
         "price": "0",
         "priceCurrency": "USD"
       }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://calculatorpro.blog/grade-calculator.html#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What if the final is worth more than 100 percent?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The weight should be the share of the total grade that the final represents, so it must be between 0 and 100. Enter the correct weight from your syllabus before reading the result."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does the calculator say the score needed is above 100?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Your current grade is not high enough to reach the target with a perfect final. You would need extra credit or a lower target grade."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What does a negative result mean?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "You have already earned enough points to reach the target even with a zero on the final, so the grade is secured."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use it for a midterm instead of a final?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Enter the weight of any remaining assessment and your target grade. The math is the same for any single weighted item."
+          }
+        }
+      ]
     }
   ]
 }
@@ -197,6 +238,7 @@
   <main id="app" data-calc-key="grade">
     <h1 id="ttl" data-calc="Grade Calculator">Grade Calculator</h1>
     <p id="desc" data-calc="Find the score you need on a final exam to reach a target grade.">Find the score you need on a final exam to reach a target grade.</p>
+    <p class="byline"><span data-i18n="blog.by">By</span> <a href="about.html" rel="author">Kent Williams</a></p>
     <div class="banner" data-i18n="calc.banner">Modify the values and click Calculate</div>
     <div class="calc">
       <div class="panel" id="panel"></div>
@@ -207,6 +249,27 @@
     </div>
     <div id="tb"></div>
     <p class="note" data-i18n="calc.note">Estimates only. Not financial advice.</p>
+  <div class="txt">
+<h2>Finding the score you need on the final</h2>
+<p>The grade calculator answers one question: what score do I need on the final exam to finish the course at the grade I want? It uses the current grade you have earned so far, the weight of the final as a percentage of the course, and your target grade. Everything is weighted exactly as a standard gradebook does.</p>
+<h2>The formula behind it</h2>
+<p>The final score is the missing piece in a weighted average. The calculator subtracts the part of the target already covered by your current grade, then divides by the final's weight. For example, if your current grade is 85, the final is worth 20% and you want 87, the required final score is (87 minus 85 x 0.8) divided by 0.2, which comes to 95. A score of 95 on the final gets you there.</p>
+<h3>Reading the note</h3>
+<p>If the answer is above 100, the target needs extra credit or is out of reach with this exam alone. If the answer is below zero, you have already earned enough to reach the target. The calculator tells you which case applies instead of just printing an odd number.</p>
+<h2>Planning ahead</h2>
+<p>Run the numbers before the final to see how much each point is worth, and try a few target grades to find a realistic range. If a score matters for your GPA, estimate the effect with the <a href="gpa-calculator.html">GPA calculator</a>, or work out score changes with the <a href="percentage-calculator.html">percentage calculator</a>.</p>
+<h2>Frequently asked questions</h2>
+<dl class="faq">
+  <dt>What if the final is worth more than 100 percent?</dt>
+  <dd>The weight should be the share of the total grade that the final represents, so it must be between 0 and 100. Enter the correct weight from your syllabus before reading the result.</dd>
+  <dt>Why does the calculator say the score needed is above 100?</dt>
+  <dd>Your current grade is not high enough to reach the target with a perfect final. You would need extra credit or a lower target grade.</dd>
+  <dt>What does a negative result mean?</dt>
+  <dd>You have already earned enough points to reach the target even with a zero on the final, so the grade is secured.</dd>
+  <dt>Can I use it for a midterm instead of a final?</dt>
+  <dd>Yes. Enter the weight of any remaining assessment and your target grade. The math is the same for any single weighted item.</dd>
+</dl>
+</div>
   </main>
   <aside class="side"><h3 id="sh"></h3><div id="side" class="sidelist"></div></aside>
 </div>
@@ -221,13 +284,14 @@
     <a href="contact.html" data-i18n="footer.contact">Contact</a>
     <a href="about.html" data-i18n="footer.about">About</a>
     <a href="privacy.html" data-i18n="footer.privacy">Privacy Policy</a>
+    <a href="cookies.html" data-i18n="footer.cookies">Cookie Policy</a>
     <a href="terms.html" data-i18n="footer.terms">Terms of Use</a>
     <a href="sitemap.html" data-i18n="footer.sitemap">Sitemap</a>
   </div>
   <div class="fmeta" data-i18n="footer.copyright">&copy; 2026 CalculatorPro. Estimates only &mdash; not financial advice.</div>
 </footer>
 <script src="i18n.js?v=e292030092" defer></script>
-<script src="calc-engine.js?v=2cf3ac6608" defer></script>
+<script src="calc-engine.js?v=a83e1eb62b" defer></script>
 
 </body>
 </html>
